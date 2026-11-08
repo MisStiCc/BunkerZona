@@ -35,6 +35,8 @@ const AUTO_ATTACK_CD := 1.2
 const EXIT_REACH := 6.0
 const ENGAGE_RADIUS := 16.0   # мутанты ближе - босс стоит и дерётся
 const AGGRO_RADIUS := 40.0    # мутанты дальше - босс идёт к ним сам
+const ARENA_BOUND := 145.0    # граница арен боссов (спавн-кольцо 140): блинки/
+                              # рывки не выносят босса за Зону к краю карты
 var _side_step_time: float = 0.0
 var _blink_cd: float = 0.0
 var dash_dir: Vector3 = Vector3.ZERO
@@ -155,6 +157,7 @@ func _physics_process(delta: float) -> void:
 				var dir_b: Vector3 = (nearest.global_position - global_position)
 				dir_b.y = 0.0
 				global_position += dir_b.normalized() * (nearest.global_position.distance_to(global_position) - 18.0)
+				_clamp_to_arena()
 		return
 	if move_speed > 0.01:
 		var walk_target := Vector3.ZERO
@@ -190,6 +193,14 @@ func _physics_process(delta: float) -> void:
 				_side_step_time = 0.0
 		else:
 			velocity = Vector3.ZERO
+
+
+## Кламп позиции босса к круглой арене охоты (XZ, центр 0,0)
+func _clamp_to_arena() -> void:
+	var xz := Vector2(global_position.x, global_position.z)
+	if xz.length() > ARENA_BOUND:
+		xz = xz.normalized() * ARENA_BOUND
+		global_position = Vector3(xz.x, global_position.y, xz.y)
 
 
 func _make_bar_material(col: Color, ratio: float, priority: int) -> ShaderMaterial:
@@ -317,6 +328,9 @@ func _cast(s: Dictionary) -> void:
 				centroid /= mutants.size()
 				away = global_position + (global_position - centroid).normalized() * 12.0
 			global_position = Vector3(away.x, global_position.y, away.z)
+			# Кайт не выпускает босса из Зоны (баг 09.11: Туманницу блинками
+			# выносило к границе карты, рейд по ней умирает)
+			_clamp_to_arena()
 		"dot_zone":
 			_spawn_dot(global_position, float(s.get("r", 4.0)), float(s.get("dmg", 8.0)), float(s.get("t", 6.0)))
 		"summon":
