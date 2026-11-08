@@ -842,6 +842,10 @@ const STRINGS := {
         "guild.tab_boss": {"ru": "БОСС", "en": "BOSS"},
         "guild.tab_chat": {"ru": "ЧАТ", "en": "CHAT"},
         "guild.tab_shop": {"ru": "МАГАЗИН", "en": "SHOP"},
+        "guild.shop_rolls": {"ru": "КРУТКИ", "en": "ROLLS"},
+        "guild.shop_bio": {"ru": "БИОМАССА", "en": "BIOMASS"},
+        "guild.shop_sparks": {"ru": "ИСКРЫ ПРОБУЖДЕНИЯ", "en": "AWAKENING SPARKS"},
+        "guild.shop_rare": {"ru": "РЕДКОЕ", "en": "RARE"},
                         # ==== Итоги ОХОТЫ ====
         "hunt.result_title": {"ru": "ОХОТА", "en": "THE HUNT"},
         "hunt.result_win": {"ru": "ДОБЫЧА ВЗЯТА", "en": "PREY TAKEN"},

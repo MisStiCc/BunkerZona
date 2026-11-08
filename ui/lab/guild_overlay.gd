@@ -382,6 +382,25 @@ func _page_shop(body: Control) -> void:
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(SwipeHelper.attach(scroll, false))
+	# Витрина - исключение из правила SwipeHelper «скроллбары скрыты»:
+	# attach() зануляет полосу (размер 0 + modulate.a 0), из-за этого
+	# владелец не видел что товаров 13, а не 6 (жалоба 09.11). Стилизуем
+	# ПОСЛЕ attach и возвращаем видимость.
+	var vsb := scroll.get_v_scroll_bar()
+	vsb.custom_minimum_size = Vector2(10, 0)
+	vsb.modulate = Color(1, 1, 1, 1)
+	var track := StyleBoxFlat.new()
+	track.bg_color = Color(0.08, 0.06, 0.12, 0.7)
+	track.set_corner_radius_all(5)
+	vsb.add_theme_stylebox_override("scroll", track)
+	var grabber := StyleBoxFlat.new()
+	grabber.bg_color = Color(0.55, 0.42, 0.16, 0.95)
+	grabber.set_corner_radius_all(5)
+	vsb.add_theme_stylebox_override("grabber", grabber)
+	var grabber_hl := StyleBoxFlat.new()
+	grabber_hl.bg_color = COL_GOLD
+	grabber_hl.set_corner_radius_all(5)
+	vsb.add_theme_stylebox_override("grabber_highlight", grabber_hl)
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	list.add_theme_constant_override("separation", 6)
@@ -420,7 +439,28 @@ func _page_shop(body: Control) -> void:
 		"star_feed_3": ["hourglass_artifact", false], "star_feed_5": ["energy_artifact", false],
 		"excl_choice": ["controller_mutant", true],
 	}
+	# Секции витрины: заголовок перед первым товаром группы (скролл длинный,
+	# без заголовков не видно что ниже есть биомасса/Искры/редкое)
+	var shop_sections := {
+		"rolls_mut_3": "guild.shop_rolls", "bio_50k": "guild.shop_bio",
+		"star_feed_1": "guild.shop_sparks", "excl_choice": "guild.shop_rare",
+	}
+	var cur_section := ""
 	for sku in GuildData.SHOP:
+		var sec: String = str(shop_sections.get(sku, ""))
+		if sec != "" and sec != cur_section:
+			cur_section = sec
+			var s_head := Label.new()
+			s_head.text = Loc.t(sec)
+			s_head.add_theme_font_override("font", BunkerUI.font_mono())
+			s_head.add_theme_font_size_override("font_size", 15)
+			s_head.add_theme_color_override("font_color", COL_GOLD)
+			list.add_child(s_head)
+			var s_line := ColorRect.new()
+			s_line.custom_minimum_size = Vector2(0, 1)
+			s_line.color = Color(COL_GOLD, 0.35)
+			s_line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			list.add_child(s_line)
 		var info: Dictionary = GuildData.SHOP[sku]
 		var card := PanelContainer.new()
 		# D-добивка: золотая 9-патч рамка вместо плоского StyleBox
