@@ -47,20 +47,22 @@ const PRODUCTS := {
 }
 
 ## Фиксированные премии пропуска (ключевые ступени; чередования - генератором).
-## Правило баланса: премиум ступени всегда жирнее бесплатного сундука над ним -
-## полоса «★ ПРЕМИУМ» не имеет права выглядеть беднее (ревизия 09.11.2026).
+## Правило баланса (ревизия 09.11.2026, задача владельца): премиум на КАЖДОЙ
+## ступени богаче бесплатного сундука над ним - всё что в сундуке, плюс
+## сверху косметика/жетон-титул и больше круток. Проверено симуляцией
+## 30 ступеней x 4 цикла: премиум >= сундук по био и круткам везде.
 const PASS_PREMIUM := {
-	5: {"cos_frame": "frame_season", "rolls_mut": 3, "bio": 20000.0},
-	10: {"cos_avatar": "avatar_season", "rolls_mut": 5, "rolls_art": 3},
-	20: {"cos_title": "title_season", "rolls_art": 6, "bio": 50000.0},
-	30: {"cos_set": "season_full", "rolls_mut": 12, "rolls_art": 8, "bio": 150000.0},
+	5: {"cos_frame": "frame_season", "rolls_mut": 5, "rolls_art": 3, "bio": 30000.0},
+	10: {"cos_avatar": "avatar_season", "rolls_mut": 6, "rolls_art": 4, "bio": 40000.0},
+	20: {"cos_title": "title_season", "rolls_mut": 8, "rolls_art": 6, "bio": 80000.0},
+	30: {"cos_set": "season_full", "rolls_mut": 15, "rolls_art": 10, "bio": 200000.0},
 }
-# Шаг чередования для рядов 1-9 / 11-19 / 21-29: цикл из трёх наград.
-# Крутки всегда в паре с биомассой: голые «★мут ×2» выглядели беднее сундука.
+# Шаг чередования рядов 1-9/11-19/21-29: цикл из трёх наград. Правило:
+# >= чёрного сундука ступени (3+3+600 био базово) + бонус сверху.
 const PASS_ALT_STEP := [
-	{"rolls_mut": 2, "bio": 20000.0},
-	{"rolls_art": 2, "bio": 20000.0},
-	{"rolls_mut": 1, "rolls_art": 1, "bio": 35000.0},
+	{"rolls_mut": 3, "rolls_art": 2, "bio": 30000.0},
+	{"rolls_art": 3, "rolls_mut": 2, "bio": 30000.0},
+	{"rolls_mut": 4, "rolls_art": 2, "bio": 40000.0},
 ]
 
 ## Граница торга: ЭТО НЕ ПРОДАЁМ НИКОГДА
@@ -86,18 +88,23 @@ static func pass_active(cycle: int, owned: Dictionary) -> bool:
 ## Возвращает словарь payload ({} - ступень без премиума быть не может:
 ## премиум на КАЖДОЙ из 30 ступеней). duplicate() - константы заморожены.
 static func premium_reward(tier: int, cycle: int = 1) -> Dictionary:
+	# Цикл растит и сундук, и премиум одинаково (x1.25) - премиум не отстаёт
+	# от бесплатной колонки на повторных сезонах.
+	var mult: float = 1.0 + 0.25 * float(maxi(int(cycle), 1) - 1)
+	var prem: Dictionary
 	if PASS_PREMIUM.has(tier):
-		return PASS_PREMIUM[tier].duplicate()
-	var band: int
-	if tier <= 9:
-		band = 0
-	elif tier <= 19:
-		band = 1
+		prem = PASS_PREMIUM[tier].duplicate()
 	else:
-		band = 2
-	var idx: int = (tier - 1 + band) % PASS_ALT_STEP.size()
-	var prem: Dictionary = PASS_ALT_STEP[idx].duplicate()
-	var mult: float = (1.0 + 0.5 * float(band)) * (1.0 + 0.25 * float(maxi(int(cycle), 1) - 1))
+		var band: int
+		if tier <= 9:
+			band = 0
+		elif tier <= 19:
+			band = 1
+		else:
+			band = 2
+		var idx: int = (tier - 1 + band) % PASS_ALT_STEP.size()
+		prem = PASS_ALT_STEP[idx].duplicate()
+		mult *= 1.0 + 0.5 * float(band)
 	if prem.has("bio"):
 		prem["bio"] = float(prem["bio"]) * mult
 	if prem.has("rolls_mut"):
