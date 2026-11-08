@@ -4576,28 +4576,26 @@ func _on_arena_claim(kind: String, idx: int):
 								lab_data.gacha_rolls_mutants += 15
 								msg = "Медаль «Монолит»: +15 круток!"
 		else:
-				match idx:
-						0:
-								lab_data.gacha_rolls_mutants += 10
-								msg = "Задача сезона: +10 круток!"
-						1:
-								lab_data.gacha_rolls_mutants += 15
-								msg = "Задача сезона: +15 круток!"
-						2:
-								lab_data.gacha_rolls_mutants += 5
-								msg = "Задача сезона: +5 круток!"
-						3:
-								lab_data.biomass += 50000.0
-								msg = "Задача сезона: +50 000 биомассы!"
+				# Награда задачи сезона - по таблице ArenaTasksData (mut/ano/bio)
+				if idx >= 0 and idx < ArenaTasksData.TASKS.size():
+						var tsk: Dictionary = ArenaTasksData.TASKS[idx]
+						match str(tsk["rew"]):
+								"bio":
+										lab_data.biomass += float(int(tsk["n"]))
+										msg = "Задача сезона: +%s биомассы!" % ArenaTasksData.fmt_num(int(tsk["n"]))
+								"ano":
+										lab_data.gacha_rolls_artifacts += int(tsk["n"])
+										msg = "Задача сезона: +%d аном-круток!" % int(tsk["n"])
+								_:
+										lab_data.gacha_rolls_mutants += int(tsk["n"])
+										msg = "Задача сезона: +%d круток!" % int(tsk["n"])
 		var sp_bonus := 0
 		if kind == "medal":
 				var medal_sp := [25, 10, 10, 10, 10, 5, 5, 5, 15]
 				if idx >= 0 and idx < medal_sp.size():
 						sp_bonus = medal_sp[idx]
-		else:
-				var task_sp := [10, 15, 5, 10]
-				if idx >= 0 and idx < task_sp.size():
-						sp_bonus = task_sp[idx]
+		elif idx >= 0 and idx < ArenaTasksData.TASKS.size():
+				sp_bonus = int(ArenaTasksData.TASKS[idx].get("sp", 0))
 		if sp_bonus > 0:
 				lab_data.season_points += sp_bonus
 				msg += " · +" + str(sp_bonus) + " СП"
@@ -4719,21 +4717,32 @@ func _rebuild_arena_panel():
 						if lab_data.unlocked_mutants.is_empty():
 								_arena_board_box.add_child(_make_arena_board_row("Отряд пуст", "крутите Гачу Зоны"))
 				_:
+						# Задачи сезона: таблица ArenaTasksData.TASKS (одно место
+						# правки баланса), UI рисует генериком (пополнение 09.11: 14 задач)
 						title.text = Loc.t("arena.tasks")
-						var season_wins: int = lab_data.arena_wins_challenge + lab_data.arena_wins_defense
-						var season_wave: int = int(lab_data.arena_season_waves) if "arena_season_waves" in lab_data else 0
-						var st_names := [Loc.t("arena.task_wins"), Loc.t("arena.task_wave"), Loc.t("arena.task_calls"), Loc.t("arena.task_kills")]
-						var st_rew := [Loc.t("arena.rew_rolls", {"n": 10}), Loc.t("arena.rew_rolls", {"n": 15}), Loc.t("arena.rew_rolls", {"n": 5}), Loc.t("arena.rew_bio")]
-						var st_prog := ["%d / 10" % mini(season_wins, 10), "%d / 30" % mini(season_wave, 30), "%d / 5" % mini(total_runs, 5), "%d / 500" % mini(kills, 500)]
-						var st_done := [season_wins >= 10, season_wave >= 30, total_runs >= 5, kills >= 500]
-						for si in range(4):
-								var sclaimed: bool = bool(lab_data.arena_season_tasks_claimed.get(si, false))
-								if bool(st_done[si]) and not sclaimed:
-										_arena_board_box.add_child(_make_claim_row("task", si, str(st_names[si]), "%s · %s" % [str(st_rew[si]), str(st_prog[si])]))
+						var actx := {
+								"runs": total_runs,
+								"season_wins": lab_data.arena_wins_challenge + lab_data.arena_wins_defense,
+								"def_wins": int(lab_data.arena_wins_defense),
+								"season_wave": int(lab_data.arena_season_waves) if "arena_season_waves" in lab_data else 0,
+								"kills": kills,
+								"artifacts": lab_data.won_artifacts.size() if "won_artifacts" in lab_data else 0,
+								"squad": lab_data.unlocked_mutants.size(),
+						}
+						for ti in range(ArenaTasksData.TASKS.size()):
+								var tsk: Dictionary = ArenaTasksData.TASKS[ti]
+								var cur := ArenaTasksData.stat_value(str(tsk["stat"]), actx)
+								var goal := int(tsk["goal"])
+								var done := cur >= goal
+								var prog := "%s / %s" % [ArenaTasksData.fmt_num(mini(cur, goal)), ArenaTasksData.fmt_num(goal)]
+								var rew_txt := ArenaTasksData.reward_text(tsk)
+								var sclaimed: bool = bool(lab_data.arena_season_tasks_claimed.get(ti, false))
+								if done and not sclaimed:
+										_arena_board_box.add_child(_make_claim_row("task", ti, Loc.t(str(tsk["key"])), "%s · %s" % [rew_txt, prog]))
 								elif sclaimed:
-										_arena_board_box.add_child(_make_arena_board_row(str(st_names[si]), Loc.t("arena.claimed", {"n": str(st_rew[si])}), true))
+										_arena_board_box.add_child(_make_arena_board_row(Loc.t(str(tsk["key"])), Loc.t("arena.claimed", {"n": rew_txt}), true))
 								else:
-										_arena_board_box.add_child(_make_arena_board_row(str(st_names[si]), "%s · %s" % [str(st_rew[si]), str(st_prog[si])], false))
+										_arena_board_box.add_child(_make_arena_board_row(Loc.t(str(tsk["key"])), "%s · %s" % [rew_txt, prog], false))
 
 
 func _on_arena_tab(idx: int):
