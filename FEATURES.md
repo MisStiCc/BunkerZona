@@ -522,14 +522,14 @@ fresh/result_fresh флагам (гасятся с сейвом). Старые �
 zharva), `core/event_manager.gd`/EventOps (осколки/вехи/магазин в
 `save_data.event_state`), хаб `ui/events/event_hub.gd` + 6 мини-игр
 `ui/events/game_*.gd` (Жатва match-3, Улей, Лабиринт, Цепь, Взлом,
-Болты). Входы: баннер-кнопка EventBanner в меню
-(`ui/main_menu/main_menu.gd`), кнопка «ИВЕНТ» в лабе
-(`ui/lab/lab_controller.gd`).
+Болты). Вход: кнопка «ИВЕНТ» в лабе (`ui/lab/lab_controller.gd`) и хаб
+из самих мини-игр. Баннер в главном меню был удалён (команда владельца
+09.11.2026: меню чистое).
 
 **Арт (23 PNG CC0, `assets/ui/events/`, CREDITS рядом):**
 - баннеры `ev_<base>.png` 1920×640 — в хабе под шапкой (128 px,
   KEEP_ASPECT_COVERED), выбор по `_event["base"]`;
-- иконки `ev_<base>_icon.png` 256 — кнопки входа (меню/лаба, expand_icon)
+- иконки `ev_<base>_icon.png` 256 — кнопки входа (лаба, expand_icon)
   и 6 кнопок игр финала в хабе;
 - тайлы Жатвы `tile_*.png` 128 (6 аномалий по типу + особые: line→
   tile_electra, bomb→tile_sarcophagus, cross→tile_funnel) — вместо
