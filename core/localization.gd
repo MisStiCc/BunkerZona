@@ -33,7 +33,7 @@ const STRINGS := {
         "lab.info_header": {"ru": "ИНФОРМАЦИЯ О ЗАБЕГЕ", "en": "RUN INFORMATION"},
         "lab.biomass_prefix": {"ru": "Биомасса: ", "en": "Biomass: "},
         "lab.start_run": {"ru": "НАЧАТЬ НОВЫЙ ЗАБЕГ", "en": "START NEW RUN"},
-        "ob.welcome": {"ru": "Это твой бункер. Биомасса - кровь Зоны. Жми ВЫЛАЗКУ - понесём стальных в Зону.", "en": "This is your bunker. Biomass is the Zone's blood. Press RAID - we march your steel into the Zone."},
+        "ob.welcome": {"ru": "Это твой бункер. Биомасса - кровь Зоны, она кормит мутантов и аномалии. Жми «НАЧАТЬ НОВЫЙ ЗАБЕГ» - сталкеры пойдут за артефактом, а Зона их не отпустит.", "en": "This is your bunker. Biomass is the Zone's blood - it feeds your mutants and anomalies. Press START NEW RUN - stalkers will come for the artifact, and the Zone will not let them leave."},
         "ob.anomaly": {"ru": "Аномалия - первый привет сталкерам. Поставь Жарку перед камерой.", "en": "An anomaly is your first hello. Place a Heat anomaly before the camera."},
         "ob.mutant": {"ru": "Теперь мутанта - в бой. Мясо держит волну лучше бетона.", "en": "Now a mutant - into battle. Meat holds a wave better than concrete."},
         "ob.start": {"ru": "СТАРТ. Пусть идут. Не отсиживайся - они умные.", "en": "START. Let them come. Don't camp - they are smart."},
