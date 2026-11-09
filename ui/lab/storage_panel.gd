@@ -49,6 +49,16 @@ func build() -> void:
 	sb.set_border_width_all(2)
 	sb.set_corner_radius_all(12)
 	panel.add_theme_stylebox_override("panel", sb)
+	# Арт-фон СКЛАДА (пак inbox/storage_art, встроено 09.11): дощатый настил
+	# с лампой - по паттерну store_panel (bg под контентом)
+	if ResourceLoader.exists("res://assets/ui/lab/storage_bg.png"):
+		var bg := TextureRect.new()
+		bg.texture = load("res://assets/ui/lab/storage_bg.png")
+		bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		bg.stretch_mode = TextureRect.STRETCH_SCALE
+		bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		panel.add_child(bg)
+		panel.move_child(bg, 0)
 	_root.add_child(panel)
 
 	var v := VBoxContainer.new()
@@ -135,6 +145,14 @@ func _make_item_row(key: String, n: int) -> Control:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 8)
 	row.add_child(h)
+	# Иконка сундука (пак storage_art): закрытый - предмет ждёт открытия
+	if ResourceLoader.exists("res://assets/ui/lab/chest_closed.png"):
+		var ci := TextureRect.new()
+		ci.texture = load("res://assets/ui/lab/chest_closed.png")
+		ci.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ci.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ci.custom_minimum_size = Vector2(48, 48)
+		h.add_child(ci)
 	var name_l := Label.new()
 	name_l.text = "%s x%d" % [Loc.t("stor.item_" + key), n]
 	name_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -167,12 +185,24 @@ func _show_exclusive_choice() -> void:
 	var lab = gm.get_lab_data() if gm else null
 	if lab == null:
 		return
+	var hrow := HBoxContainer.new()
+	hrow.add_theme_constant_override("separation", 8)
+	hrow.alignment = BoxContainer.ALIGNMENT_CENTER
+	_list.add_child(hrow)
+	# Открытый сундук (пак storage_art): выбор изнутри
+	if ResourceLoader.exists("res://assets/ui/lab/chest_open.png"):
+		var oi := TextureRect.new()
+		oi.texture = load("res://assets/ui/lab/chest_open.png")
+		oi.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		oi.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		oi.custom_minimum_size = Vector2(40, 40)
+		hrow.add_child(oi)
 	var header := Label.new()
 	header.text = Loc.t("stor.excl_pick")
 	header.add_theme_font_override("font", BunkerUI.font_title())
 	header.add_theme_font_size_override("font_size", 17)
 	header.add_theme_color_override("font_color", COL_GOLD)
-	_list.add_child(header)
+	hrow.add_child(header)
 	for ex in GachaData.EXCLUSIVE_MUTANTS:
 		var t := str(ex["type"])
 		var owned: bool = lab.unlocked_mutants.has(t)
@@ -249,7 +279,24 @@ func _toast(text: String) -> void:
 	var sm = get_tree().get_first_node_in_group("sound_manager")
 	if sm and sm.has_method("play_sound"):
 		sm.play_sound("ui_click", 0.5)
-	# плашка поверх списка
+	# плашка поверх списка; повтор->корм помечаем мешком (пак storage_art)
+	var is_dup: bool = "stor.excl_dup" in text or Loc.t("stor.excl_dup_fodder", {"name": ""}) in text or Loc.t("stor.excl_dup_bio") in text
+	if is_dup and ResourceLoader.exists("res://assets/ui/lab/icon_feed.png"):
+		var nrow := HBoxContainer.new()
+		nrow.add_theme_constant_override("separation", 6)
+		nrow.alignment = BoxContainer.ALIGNMENT_CENTER
+		_list.add_child(nrow)
+		var fi := TextureRect.new()
+		fi.texture = load("res://assets/ui/lab/icon_feed.png")
+		fi.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		fi.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		fi.custom_minimum_size = Vector2(28, 28)
+		nrow.add_child(fi)
+		var nl := Label.new()
+		nl.text = text
+		nl.add_theme_color_override("font_color", Color("a8ff7a"))
+		nrow.add_child(nl)
+		return
 	var note := Label.new()
 	note.text = text
 	note.add_theme_color_override("font_color", Color("a8ff7a"))
