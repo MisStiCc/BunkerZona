@@ -28,9 +28,15 @@ func _ready():
 
 	_prev_button = Button.new()
 	_prev_button.text = "◀"
+	if ResourceLoader.exists("res://assets/ui/events/arrow_left.png"):
+		_prev_button.icon = load("res://assets/ui/events/arrow_left.png")
+		_prev_button.text = ""
 	_slot_label = Label.new()
 	_next_button = Button.new()
 	_next_button.text = "▶"
+	if ResourceLoader.exists("res://assets/ui/events/arrow_right.png"):
+		_next_button.icon = load("res://assets/ui/events/arrow_right.png")
+		_next_button.text = ""
 
 	_info_label = Label.new()
 	_info_label.add_theme_color_override("font_color", Color(0.7, 0.7, 0.7))

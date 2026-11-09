@@ -50,6 +50,15 @@ func _build_chrome() -> void:
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	shade.color = Color(0.02, 0.02, 0.03)
 	add_child(shade)
+	# Шапка ивента (пак event_games_art, 10.11): hazard-полоса под заголовком
+	if ResourceLoader.exists("res://assets/ui/events/event_head_banner.png"):
+		var hb := TextureRect.new()
+		hb.texture = load("res://assets/ui/events/event_head_banner.png")
+		hb.set_anchors_preset(Control.PRESET_TOP_WIDE)
+		hb.custom_minimum_size = Vector2(0, 76)
+		hb.stretch_mode = TextureRect.STRETCH_SCALE
+		hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(hb)
 
 	var head := Label.new()
 	head.text = Loc.t("evt.banner") % str(_event["title_" + ("ru" if Loc.lang == "ru" else "en")])
@@ -335,13 +344,26 @@ func _finish() -> void:
 	panel.offset_left = -240
 	panel.offset_right = 240
 	panel.offset_top = -140
-	panel.offset_bottom = 140
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.031, 0.045, 0.026, 0.99)
-	sb.border_color = BunkerUI.HAZARD
-	sb.set_border_width_all(2)
-	sb.set_corner_radius_all(10)
-	panel.add_theme_stylebox_override("panel", sb)
+	# Попап на 9-патч рамке (пак event_games_art, 10.11); фолбэк - плоский
+	if ResourceLoader.exists("res://assets/ui/events/popup_frame.png"):
+		var st := StyleBoxTexture.new()
+		st.texture = load("res://assets/ui/events/popup_frame.png")
+		st.texture_margin_left = 12.0
+		st.texture_margin_right = 12.0
+		st.texture_margin_top = 12.0
+		st.texture_margin_bottom = 10.0
+		st.content_margin_left = 10.0
+		st.content_margin_right = 10.0
+		st.content_margin_top = 10.0
+		st.content_margin_bottom = 10.0
+		panel.add_theme_stylebox_override("panel", st)
+	else:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(0.031, 0.045, 0.026, 0.99)
+		sb.border_color = BunkerUI.HAZARD
+		sb.set_border_width_all(2)
+		sb.set_corner_radius_all(10)
+		panel.add_theme_stylebox_override("panel", sb)
 	add_child(panel)
 	var v := VBoxContainer.new()
 	v.set_anchors_preset(Control.PRESET_FULL_RECT)
