@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://5ccssoyenkk1"
-path="res://.godot/imported/event_head_banner.png-6f7b9e2ed2bdf7f9e060f1d16b79a35a.ctex"
+path="res://.godot/imported/event_head_banner.png-5b52fa9925570677b5d1c1bc4ade5256.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/event_games_art/event_head_banner.png"
-dest_files=["res://.godot/imported/event_head_banner.png-6f7b9e2ed2bdf7f9e060f1d16b79a35a.ctex"]
+source_file="res://inbox/_done/event_games_art/event_head_banner.png"
+dest_files=["res://.godot/imported/event_head_banner.png-5b52fa9925570677b5d1c1bc4ade5256.ctex"]
 
 [params]
 
