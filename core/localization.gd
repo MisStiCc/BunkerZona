@@ -115,11 +115,11 @@ const STRINGS := {
         "farm.value_tip": {"ru": "Ценность корма: {points} очков", "en": "Fodder value: {points} points"},
 
         # ==== HUD ====
-        "hud.energy": {"ru": "⚡ Энергия:", "en": "⚡ Energy:"},
-        "hud.biomass": {"ru": "🧬 Биомасса:", "en": "🧬 Biomass:"},
-        "hud.wave": {"ru": "🌊 Волна: {n}", "en": "🌊 Wave: {n}"},
-        "hud.stalkers": {"ru": "👥 Сталкеров: {n}", "en": "👥 Stalkers: {n}"},
-        "hud.emission": {"ru": "🔥 ВЫБРОС ⚡1000", "en": "🔥 EMISSION ⚡1000"},
+        "hud.energy": {"ru": "Энергия:", "en": "Energy:"},
+        "hud.biomass": {"ru": "Биомасса:", "en": "Biomass:"},
+        "hud.wave": {"ru": "Волна: {n}", "en": "Wave: {n}"},
+        "hud.stalkers": {"ru": "Сталкеров: {n}", "en": "Stalkers: {n}"},
+        "hud.emission": {"ru": "ВЫБРОС · 1000", "en": "EMISSION · 1000"},
         "hud.start": {"ru": "▶ СТАРТ", "en": "▶ START"},
         "hud.anomalies": {"ru": "АНОМАЛИИ", "en": "ANOMALIES"},
         "hud.mutants": {"ru": "МУТАНТЫ", "en": "MUTANTS"},

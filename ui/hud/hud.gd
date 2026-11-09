@@ -11,7 +11,7 @@ signal trader_requested
 @onready var energy_value: Label = $Resources/EnergyValue
 @onready var biomass_value: Label = $Resources/BiomassValue
 @onready var wave_label: Label = $Resources/WaveLabel
-@onready var stalker_count_label: Label = $Resources/StalkerCountLabel
+@onready var stalker_count_label: RichTextLabel = $Resources/StalkerCountLabel
 @onready var time_label: Label = $Resources/TimeLabel
 
 @onready var emission_label: Label = $EmissionPanel/EmissionLabel
@@ -259,13 +259,13 @@ func _on_echo_btn_pressed() -> void:
 ## Локализация кнопок/подписей + ценники поверх них. При смене языка
 ## тексты переустанавливаются с нуля (цены не должны задваиваться)
 func _apply_language_and_prices():
-                var energy_label: Label = get_node_or_null("Resources/EnergyLabel")
-                var biomass_label: Label = get_node_or_null("Resources/BiomassLabel")
+                var energy_label: RichTextLabel = get_node_or_null("Resources/EnergyLabel")
+                var biomass_label: RichTextLabel = get_node_or_null("Resources/BiomassLabel")
                 if energy_label:
-                                energy_label.text = Loc.t("hud.energy")
+                                energy_label.text = "[img=12]res://assets/ui/currency/icon_energy.png[/img] " + Loc.t("hud.energy")
                 if biomass_label:
-                                biomass_label.text = Loc.t("hud.biomass")
-                stalker_count_label.text = Loc.t("hud.stalkers", {"n": 0})
+                                biomass_label.text = "[img=12]res://assets/ui/currency/icon_biomass.png[/img] " + Loc.t("hud.biomass")
+                stalker_count_label.text = "[img=12]res://assets/ui/status/status_stalkers.png[/img] " + Loc.t("hud.stalkers", {"n": 0})
                 wave_label.text = Loc.t("hud.wave", {"n": 0})
                 emission_button.text = Loc.t("hud.emission")
                 start_run_button.text = Loc.t("hud.start")
@@ -397,22 +397,22 @@ func _apply_prices():
                 for btn in anomalies:
                                 var cost: int = int(am.get_anomaly_cost(anomalies[btn][0])) if am else 0
                                 # Имя и цена в ОДНОЙ строке; шрифт 9 - цена влезает в узкую кнопку
-                                btn.text = Loc.t(anomalies[btn][1]) + " ⚡" + str(cost)
+                                btn.text = Loc.t(anomalies[btn][1]) + " " + str(cost)
                                 btn.clip_text = true
                                 btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
                                 btn.add_theme_font_size_override("font_size", 9)
-                                btn.tooltip_text = Loc.t(anomalies[btn][1]) + " ⚡" + str(cost)
+                                btn.tooltip_text = Loc.t(anomalies[btn][1]) + " · " + str(cost)
                                 _apply_ability_icon(btn, "anomaly", anomalies[btn][0])
                                 _anomaly_buttons[btn] = anomalies[btn][0]
                                 _anomaly_base_costs[anomalies[btn][0]] = cost
                                 _style_el_button(btn, anomalies[btn][2])
                 for btn in mutants:
                                 var cost: int = int(sm.get_mutant_cost(mutants[btn][0])) if sm else 0
-                                btn.text = Loc.t(mutants[btn][1]) + " 🧬" + str(cost)
+                                btn.text = Loc.t(mutants[btn][1]) + " " + str(cost)
                                 btn.clip_text = true
                                 btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
                                 btn.add_theme_font_size_override("font_size", 9)
-                                btn.tooltip_text = Loc.t(mutants[btn][1]) + " 🧬" + str(cost)
+                                btn.tooltip_text = Loc.t(mutants[btn][1]) + " · " + str(cost)
                                 _apply_ability_icon(btn, "mutant", mutants[btn][0])
                                 _mutant_buttons[btn] = mutants[btn][0]
                                 _mutant_base_costs[mutants[btn][0]] = cost
@@ -430,10 +430,6 @@ func refresh_mutant_unlocks():
                                 var art_unlocked: bool = artifact_key.is_empty() or (gm.is_artifact_unlocked(artifact_key) if gm else true)
                                 btn.disabled = not art_unlocked
                                 btn.tooltip_text = (Loc.t("hud.anomaly_locked_tip", {"artifact": Loc.type_name(artifact_key)})) if not art_unlocked else ""
-                                if not art_unlocked and not btn.text.begins_with("🔒"):
-                                                btn.text = "🔒" + btn.text
-                                if art_unlocked and btn.text.begins_with("🔒"):
-                                                btn.text = btn.text.trim_prefix("🔒")
                 for btn in _mutant_buttons:
                                 var type: String = _mutant_buttons[btn]
                                 var ex_t: String = ""
@@ -456,15 +452,13 @@ func refresh_mutant_unlocks():
                                 if not ex_t.is_empty():
                                                 # Эксклюзив Чёрного ящика заменяет базовый вид (v0.21.0)
                                                 var ex_label: String = EXCLUSIVE_SHORT.get(ex_t, GachaData.display_name(ex_t))
-                                                btn.text = "✦ " + ex_label + "
-🧬" + str(int(_mutant_base_costs.get(type, 0)))
+                                                btn.text = ex_label + " " + str(int(_mutant_base_costs.get(type, 0)))
                                                 btn.tooltip_text = "Эксклюзив Чёрного ящика: %s - Зона ставит усиленную версию
 %s" % [GachaData.display_name(ex_t), tip]
                                 else:
                                                 btn.tooltip_text = (Loc.t("hud.locked_tip") + "
 " + tip) if not unlocked else tip
-                                                if not unlocked and not btn.text.begins_with("🔒"):
-                                                                btn.text = "🔒" + btn.text
+                                                pass
                 _refresh_loadout_ui()
 
 
@@ -563,10 +557,10 @@ func _process(delta):
                                                 var sc: int = 0
                                                 if zone_controller != null and zone_controller.get("spawn_manager") != null:
                                                                 sc = zone_controller.spawn_manager.get_stalker_count()
-                                                var stxt := "👥 Сталкеров: %d" % sc
+                                                var stxt := Loc.t("hud.stalkers", {"n": sc})
                                                 if stxt != _last_stalkers_text:
                                                                 _last_stalkers_text = stxt
-                                                                stalker_count_label.text = stxt
+                                                                stalker_count_label.text = "[img=12]res://assets/ui/status/status_stalkers.png[/img] " + stxt
 
                 if _trader_button:
                                 var shop_available: bool = (start_panel.visible or _break_time_left > 0.0) and not is_emission_active
@@ -1616,8 +1610,7 @@ func _refresh_loadout_ui():
                 if gm and gm.has_method("owned_anomaly_exclusive_for"):
                                 for btn in _anomaly_buttons:
                                                 var ex_t: String = gm.owned_anomaly_exclusive_for(_anomaly_buttons[btn])
-                                                if not ex_t.is_empty() and not btn.text.begins_with("✦"):
-                                                                btn.text = "✦ " + btn.text
+                                                if not ex_t.is_empty():
                                                                 btn.tooltip_text = "Эксклюзив Чёрного ящика: %s - ставит усиленную версию" % GachaData.display_name(ex_t)
                         # D20 пачки: вкладки над панелью мутантов (подготовка; открыто = циклы NG+)
                 if start_panel.visible:
@@ -1779,7 +1772,7 @@ func _layout_taken(taken: Array, panel, cols: int) -> void:
                 var met: Dictionary = _loadout_grid.get(panel, {})
                 if met.is_empty():
                                 met = {"x0": 2.0, "y0": 20.0, "bw": 74.0, "bh": 46.0, "px": 78.0, "py": 58.0} if cols == 4 else {"x0": 2.0, "y0": 32.0, "bw": 90.0, "bh": 46.0, "px": 96.0, "py": 52.0}
-                # Кнопки однострочные (имя ⚡цена, шрифт 9): ряды ниже и плотнее
+                # Кнопки однострочные (имя цена, шрифт 9): ряды ниже и плотнее
                 met["bh"] = 22.0
                 met["py"] = 28.0
                 var px: float = float(met["px"])
@@ -2029,8 +2022,9 @@ func show_placement_confirm(item_id: String, cost: int, affordable: bool) -> voi
                                 _build_touch_confirm()
                 if not is_instance_valid(_confirm_panel):
                                 return
-                var icon: String = "⚡" if item_id.begins_with("anomaly:") else "🧬"
-                _confirm_ok_btn.text = ("ПОСТАВИТЬ" if Loc.lang == "ru" else "PLACE") + "\n" + icon + str(cost)
+                var icon_path: String = "res://assets/ui/currency/icon_energy.png" if item_id.begins_with("anomaly:") else "res://assets/ui/currency/icon_biomass.png"
+                _confirm_ok_btn.text = ("ПОСТАВИТЬ" if Loc.lang == "ru" else "PLACE") + "\n" + str(cost)
+                _confirm_ok_btn.icon = load(icon_path) if ResourceLoader.exists(icon_path) else null
                 _confirm_ok_btn.modulate = Color.WHITE if affordable else Color(1.0, 0.55, 0.5)
                 _confirm_panel.visible = true
 

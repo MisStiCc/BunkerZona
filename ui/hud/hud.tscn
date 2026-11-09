@@ -13,21 +13,29 @@ offset_top = 8.0
 offset_right = 212.0
 offset_bottom = 76.0
 color = Color(0.1, 0.1, 0.1, 0.8)
-[node name="EnergyLabel" type="Label" parent="Resources"]
+[node name="EnergyLabel" type="RichTextLabel" parent="Resources"]
 offset_left = 6
 offset_top = 2
-theme_override_font_sizes/font_size = 10
-text = "⚡ Энергия:"
+offset_right = 110
+offset_bottom = 16
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+scroll_active = false
+text = "Энергия:"
 [node name="EnergyValue" type="Label" parent="Resources"]
 offset_left = 116.0
 offset_top = 2.0
 theme_override_font_sizes/font_size = 10
 text = "0"
-[node name="BiomassLabel" type="Label" parent="Resources"]
+[node name="BiomassLabel" type="RichTextLabel" parent="Resources"]
 offset_left = 6
 offset_top = 16
-theme_override_font_sizes/font_size = 10
-text = "🧬 Биомасса:"
+offset_right = 110
+offset_bottom = 30
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+scroll_active = false
+text = "Биомасса:"
 [node name="BiomassValue" type="Label" parent="Resources"]
 offset_left = 116.0
 offset_top = 16.0
@@ -37,20 +45,24 @@ text = "0"
 offset_left = 6
 offset_top = 30
 theme_override_font_sizes/font_size = 10
-text = "🌊 Волна: 0"
+text = "Волна: 0"
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 visible = false
-[node name="StalkerCountLabel" type="Label" parent="Resources"]
+[node name="StalkerCountLabel" type="RichTextLabel" parent="Resources"]
 offset_left = 6
 offset_top = 44
-theme_override_font_sizes/font_size = 10
-text = "👥 Сталкеров: 0"
+offset_right = 150
+offset_bottom = 58
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+scroll_active = false
+text = "Сталкеров: 0"
 visible = true
 [node name="TimeLabel" type="Label" parent="Resources"]
 offset_left = 6
 offset_top = 58
 theme_override_font_sizes/font_size = 10
-text = "☀ 08:00"
+text = "08:00"
 theme_override_colors/font_color = Color(1, 0.9, 0.55, 1)
 
 [node name="AnomalyPanel" type="Panel" parent="."]
