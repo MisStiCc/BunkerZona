@@ -107,6 +107,9 @@ func open() -> void:
 
 
 func close() -> void:
+	var sm_c = get_tree().get_first_node_in_group("sound_manager")
+	if sm_c and sm_c.has_method("play_sound"):
+		sm_c.play_sound("chest_close", 0.8)   # щёлк замка (пак ui_sfx_storage)
 	if _root:
 		_root.visible = false
 
@@ -169,6 +172,10 @@ func _make_item_row(key: String, n: int) -> Control:
 
 func _on_open_item(key: String) -> void:
 	_play_click()
+	# Скрип петель + шиммер (пак ui_sfx_storage, 10.11)
+	var sm_o = get_tree().get_first_node_in_group("sound_manager")
+	if sm_o and sm_o.has_method("play_sound"):
+		sm_o.play_sound("chest_open", 0.9)
 	if key == "excl_choice":
 		_show_exclusive_choice()
 	else:
@@ -266,6 +273,9 @@ func _on_take_exclusive(type: String, is_mutant: bool) -> void:
 	var sm = get_tree().get_first_node_in_group("sound_manager")
 	if sm and sm.has_method("play_sound"):
 		sm.play_sound("guild_coin", 0.8)
+	var sm_t = get_tree().get_first_node_in_group("sound_manager")
+	if sm_t and sm_t.has_method("play_sound"):
+		sm_t.play_sound("guild_buy", 0.7)   # забор из сундука - монетка
 	if is_mutant and status == "dup":
 		_toast(Loc.t("stor.excl_dup_fodder", {"name": Loc.type_name(type)}))
 	elif not is_mutant and status == "dup":

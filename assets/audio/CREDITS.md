@@ -34,3 +34,8 @@ step_water_01..06, music_menu, music_lab, music_run`.
 
 - «Pig SFX Pack» by vinrax — CC-BY 3.0 — opengameart.org/content/pig-sfx-pack
 - «Zombie groan» by gustavoasilveira — CC-BY 3.0 — opengameart.org/content/zombie-groan
+# CREDITS — ui_sfx_storage
+
+Три процедурных звука (numpy-синтез → OGG Vorbis), CC0, созданы
+агентом-подготовщиком для StalkerRevert.
+Creative Commons Zero 1.0, https://creativecommons.org/publicdomain/zero/1.0/

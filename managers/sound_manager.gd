@@ -96,7 +96,7 @@ func _register_real_sounds():
             "anomaly_hit", "wave_horn", "record_new", "gates_open", "keeper_awake",
             "ui_deny", "ui_build", "ui_research", "gacha_spin",
             "guild_coin", "guild_banner", "guild_buy", "guild_war",
-            "mutant_guildboss"]:
+            "mutant_guildboss", "chest_open", "chest_close"]:
         var p2 := "res://assets/audio/sfx/%s.ogg" % key
         if ResourceLoader.exists(p2):
             ambient_sounds[key] = load(p2)

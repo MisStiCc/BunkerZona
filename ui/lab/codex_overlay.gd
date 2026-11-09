@@ -15,6 +15,7 @@ var _root: Control = null
 var _tabs_box: HBoxContainer = null
 var _scroll: ScrollContainer = null
 var _text: Label = null
+var _grid: GridContainer = null
 var _page: int = 0
 var _tab_group: ButtonGroup = null
 
@@ -28,7 +29,15 @@ const PAGES := [
 	["codex.tab_modes", ["codex.modes.campaign", "codex.modes.tower", "codex.modes.survival", "codex.modes.season"]],
 	["codex.tab_hunt", ["codex.hunt.what", "codex.hunt.reward", "codex.hunt.escape"]],
 	["codex.tab_guild", ["codex.guild.what", "codex.guild.boss", "codex.guild.tokens"]],
+	["codex.tab_best", []],   # БЕСТИАРИЙ: сетка портретов, не текст
 ]
+
+# Портреты бестиария (пак codex_bestiary, 10.11): ваниль по порядку набора,
+# затем восьмёрка оригиналов. Файл = assets/ui/codex/<id>.png
+const BESTIARY := ["zombie", "dog_mutant", "flesh", "snork_mutant", "pseudodog",
+	"poltergeist", "controller_mutant", "bloodsucker", "chimera", "pseudogiant",
+	"kremen", "rzhavnik", "sporonosets", "chrevo", "iskropluy", "kosar",
+	"mayak", "horovod"]
 
 
 func _ready() -> void:
@@ -173,11 +182,47 @@ func _refresh() -> void:
 		b.pressed.connect(_on_tab.bind(i))
 		_tabs_box.add_child(b)
 
-	var paras: Array = PAGES[_page][1]
-	var parts: Array = []
-	for k in paras:
-		parts.append(str(Loc.t(str(k))))
-	_text.text = "  \n\n".join(parts)
+	if _page == PAGES.size() - 1:
+		# БЕСТИАРИЙ: сетка портретов вместо текста
+		_text.visible = false
+		if _grid == null:
+			_grid = GridContainer.new()
+			_grid.columns = 5
+			_grid.add_theme_constant_override("h_separation", 8)
+			_grid.add_theme_constant_override("v_separation", 8)
+			_scroll.add_child(_grid)
+		_grid.visible = true
+		for c in _grid.get_children():
+			c.queue_free()
+		for id in BESTIARY:
+			var cell := VBoxContainer.new()
+			cell.add_theme_constant_override("separation", 2)
+			var pth := "res://assets/ui/codex/%s.png" % id
+			var icon := TextureRect.new()
+			if ResourceLoader.exists(pth):
+				icon.texture = load(pth)
+			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			icon.custom_minimum_size = Vector2(96, 96)
+			icon.tooltip_text = Loc.type_name(id)
+			cell.add_child(icon)
+			var nm := Label.new()
+			nm.text = Loc.type_name(id)
+			nm.add_theme_font_size_override("font_size", 9)
+			nm.add_theme_color_override("font_color", COL_TEXT)
+			nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			nm.clip_text = true
+			cell.add_child(nm)
+			_grid.add_child(cell)
+	else:
+		_text.visible = true
+		if _grid != null:
+			_grid.visible = false
+		var paras: Array = PAGES[_page][1]
+		var parts: Array = []
+		for k in paras:
+			parts.append(str(Loc.t(str(k))))
+		_text.text = "  \n\n".join(parts)
 	if _scroll:
 		_scroll.scroll_vertical = 0
 
