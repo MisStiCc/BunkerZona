@@ -2592,6 +2592,16 @@ func _build_gallery_ui():
 		panel.offset_right = 280.0
 		panel.offset_bottom = 210.0
 		gallery_panel.add_child(panel)
+		# Фон галереи (11.11): терминальная сетка - карточки коллекции
+		# светятся на ней, серия профиля
+		if ResourceLoader.exists("res://assets/ui/lab/profile_bg.png"):
+				var gal_bg := TextureRect.new()
+				gal_bg.texture = load("res://assets/ui/lab/profile_bg.png")
+				gal_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+				gal_bg.stretch_mode = TextureRect.STRETCH_SCALE
+				gal_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				panel.add_child(gal_bg)
+				panel.move_child(gal_bg, 0)
 
 		var title := Label.new()
 		title.text = Loc.t("gallery.title")
