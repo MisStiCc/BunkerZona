@@ -3,6 +3,7 @@ func _ready() -> void:
 	await get_tree().create_timer(1.2).timeout
 	var gm = get_tree().get_first_node_in_group("game_manager")
 	gm.current_save_data = load("res://data/save_data.gd").new()
+        gm.save_locked = true
 	var g: Node = load("res://scenes/lab/lab.tscn").instantiate()
 	add_child(g)
 	await get_tree().create_timer(2.0).timeout

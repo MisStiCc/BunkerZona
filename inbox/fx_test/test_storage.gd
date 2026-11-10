@@ -4,6 +4,7 @@ func _ready() -> void:
 	var gm = get_tree().get_first_node_in_group("game_manager")
 	if gm and gm.current_save_data == null:
 		gm.current_save_data = load("res://data/save_data.gd").new()
+        gm.save_locked = true
 	var lab: Node = load("res://scenes/lab/lab.tscn").instantiate()
 	add_child(lab)
 	await get_tree().create_timer(2.0).timeout

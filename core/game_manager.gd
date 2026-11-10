@@ -1292,7 +1292,14 @@ func _load_encrypted(path: String) -> Resource:
         return load(path)
 
 
+## Аварийный замок (инцидент 11.11: headless-тест с подменённым сейвом
+## перезаписал слот владельца через ролловер сезона). Тесты ставят true.
+var save_locked: bool = false
+
+
 func save_game(slot: int) -> bool:
+        if save_locked:
+                return false
         if not current_save_data:
                 current_save_data = SaveData.new()
                 pass # print("Создан новый SaveData")

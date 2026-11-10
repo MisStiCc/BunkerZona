@@ -10,6 +10,7 @@ func _ready() -> void:
 	var gm = get_tree().get_first_node_in_group("game_manager")
 	var save = load("res://data/save_data.gd").new()
 	gm.current_save_data = save
+	gm.save_locked = true
 	var lab = gm.get_lab_data()
 	# мутанты: цель + корма; копии в ферму
 	var muts: Array[String] = ["flesh", "zombie", "snork_mutant", "dog_mutant", "pseudodog",
