@@ -286,7 +286,9 @@ func _hunt_spawn_next():
                 if gm and gm.current_save_data and "campaign_cycle" in gm.current_save_data:
                                 cycle = int(gm.current_save_data.campaign_cycle)
                 var ang := randf() * TAU
-                var from := Vector3(cos(ang), 0.0, sin(ang)) * 140.0
+                # 11.11: 140 м было за туманом - босса не видно вовсе (жалоба
+                # владельца «куда босс»); 90 м - на границе видимости, сам доходит
+                var from := Vector3(cos(ang), 0.0, sin(ang)) * 90.0
                 var to := Vector3(-cos(ang), 0.0, -sin(ang)) * 30.0
                 if str(run_params.get("run_mode", "")) == "hunt" and bool(run_params.get("guild_boss", false)):
                                 # Гильд-босс стоит на арене в 60 м от центра
@@ -1733,15 +1735,21 @@ func _maybe_spawn_onboarding(hud: Node) -> void:
         var onb := OnboardingOverlay.new()
         onb.host_kind = "run"
         add_child(onb)
-        # завершение шагов по боевым сигналам
-        Signals.anomaly_created.connect(func(_a, _t, _p, _d): onb.complete_step("anomaly"))
-        Signals.mutant_spawned.connect(func(_m, _t, _p, _c): onb.complete_step("mutant"))
+        # завершение шагов по боевым сигналам (оверлей может умереть от
+        # скипа/финиша раньше сигнала - guarded, иначе Nil-ошибки в бою)
+        Signals.anomaly_created.connect(func(_a, _t, _p, _d):
+                if is_instance_valid(onb):
+                        onb.complete_step("anomaly"))
+        Signals.mutant_spawned.connect(func(_m, _t, _p, _c):
+                if is_instance_valid(onb):
+                        onb.complete_step("mutant"))
         # старт: кнопка СТАРТ зажигает wave_started - шаг start закрыт первой волной
         if spawn_manager:
                 spawn_manager.wave_started.connect(func(_w, _n):
-                        onb.complete_step("start")
-                        onb.complete_step("anomaly")
-                        onb.complete_step("mutant"), CONNECT_ONE_SHOT)
+                        if is_instance_valid(onb):
+                                onb.complete_step("start")
+                                onb.complete_step("anomaly")
+                                onb.complete_step("mutant"), CONNECT_ONE_SHOT)
         # пережить три волны: счётчик по волнам + закрытие забега
         var waves_seen := {"n": 0}
         if spawn_manager:

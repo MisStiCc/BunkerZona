@@ -496,6 +496,16 @@ func _chase(_delta):
                                 navigation_component.stop()
                 return
         
+        # Поводок (11.11, «куда мутанты»): в охоте босс кайтит блинками -
+        # погоня утащила отряд на 100+ м в туман. Дальше 55 м от точки
+        # спавна преследование рвётся, мутант возвращается к патрулю -
+        # босс сам доходит (blink-to-combat).
+        if _spawn_position != Vector3.ZERO and                         global_position.distance_to(_spawn_position) > 55.0:
+                target_stalker = null
+                current_state = State.PATROL
+                if navigation_component:
+                        navigation_component.stop()
+                return
         var to_target = target_stalker.global_position - global_position
         var horizontal_dist = Vector2(to_target.x, to_target.z).length()
         if horizontal_dist < 2.0:

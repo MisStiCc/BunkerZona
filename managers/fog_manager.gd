@@ -47,7 +47,7 @@ func _find_camera_and_environment():
 		env.fog_light_color = fog_color
 		env.fog_density = base_density
 		env.fog_height = ground_fog_height
-		env.fog_height_density = 0.12
+		env.fog_height_density = 0.07
 
 		world_environment.environment = env
 		world_environment.add_to_group("world_environment")
@@ -85,7 +85,7 @@ func _apply_fog(density: float):
 	env.fog_density = density
 	env.fog_light_color = fog_color
 	env.fog_height = ground_fog_height
-	env.fog_height_density = 0.12
+	env.fog_height_density = 0.07
 
 	# print("Плотность тумана: " + str(density)) - ЗАКОММЕНТИРОВАНО
 

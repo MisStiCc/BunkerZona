@@ -143,8 +143,9 @@ func _physics_process(delta: float) -> void:
 		velocity = dash_dir * 48.0
 		move_and_slide()
 		return
-	# Стоячий босс (speed 0): если бой далеко - мигает к ближайшему мутанту,
-	# чтобы не простаивать весь рейд (раз в 6с, Туманница/Столп)
+	# Стоячий босс (speed 0): бой далеко - ИДЁТ к ближайшему мутанту шагом
+	# (11.11: телепорт-блинки не срабатывали в бою, босс висел в 70 м в
+	# тумане - владелец «куда босс»; шаг виден и честен)
 	if move_speed <= 0.01:
 		var far_all := _mutants_in(10000.0)
 		if not far_all.is_empty():
@@ -152,12 +153,14 @@ func _physics_process(delta: float) -> void:
 			for m in far_all:
 				if m.global_position.distance_to(global_position) < nearest.global_position.distance_to(global_position):
 					nearest = m
-			if nearest.global_position.distance_to(global_position) > 25.0 and _blink_cd <= 0:
-				_blink_cd = 6.0
-				var dir_b: Vector3 = (nearest.global_position - global_position)
-				dir_b.y = 0.0
-				global_position += dir_b.normalized() * (nearest.global_position.distance_to(global_position) - 18.0)
-				_clamp_to_arena()
+			var d_near: float = nearest.global_position.distance_to(global_position)
+			if d_near > 18.0:
+				var dir_w: Vector3 = (nearest.global_position - global_position)
+				dir_w.y = 0.0
+				velocity = dir_w.normalized() * 3.0
+				move_and_slide()
+			else:
+				velocity = Vector3.ZERO
 		return
 	if move_speed > 0.01:
 		var walk_target := Vector3.ZERO
