@@ -41,7 +41,7 @@ func _ready() -> void:
 				print("REG=", k)
 	print("SFX=", ok_snd, "/3")
 	codex.queue_free()
-	if grid != null and cells == 18 and with_tex == 18 and ok_snd == 3:
+	if grid != null and cells == 26 and with_tex == 26 and ok_snd == 3:
 		print("BESTIARY_TEST_OK")
 	else:
 		print("BESTIARY_TEST_FAIL")

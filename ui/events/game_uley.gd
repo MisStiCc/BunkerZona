@@ -64,7 +64,7 @@ var _rig: Node3D = null
 var _anim: AnimationPlayer = null
 var _rig_state: String = "idle"
 var _jumping: bool = false
-var _face_sign: float = 0.0       # 0 = ровно на камеру, ±1 = лёгкий доворот
+var _face_dir: Vector2 = Vector2.ZERO  # фактическое направление бега; ZERO = ровно на камеру
 var _rage_btn: Button = null
 
 
@@ -285,22 +285,32 @@ func _update_rig(delta: float) -> void:
 	elif _moving():
 		want = "gallop"
 	_rig_set(want)
-	# разворот в сторону движения (мягкий)
-	var dir_sign := 0.0
+	# разворот ПО ФАКТИЧЕСКОМУ вектору бега (непрерывный, не два ракурса):
+	# WASD дают полный вектор, точка тапа — вектор к цели; дигонали дают
+	# промежуточные углы, нос плавно ведёт за направлением
+	var dir := Vector2.ZERO
+	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
+		dir.y -= 1.0
+	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
+		dir.y += 1.0
 	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
-		dir_sign = 1.0
-	elif Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
-		dir_sign = -1.0
-	elif _input_point.x < _player_pos.x - 4.0:
-		dir_sign = 1.0
-	elif _input_point.x > _player_pos.x + 4.0:
-		dir_sign = -1.0
-	if dir_sign != 0.0:
-		_face_sign = dir_sign
-	# yaw 0 = нос в камеру; минус у знака: при беге влево нос уходит влево
-	# (nose_x = sin(yaw)), в право — вправо
-	var target_yaw := -0.55 * _face_sign
-	_rig.rotation.y = lerp_angle(_rig.rotation.y, target_yaw, 6.0 * delta)
+		dir.x -= 1.0
+	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
+		dir.x += 1.0
+	if dir == Vector2.ZERO and _input_point != Vector2.ZERO:
+		var to := _input_point - _player_pos
+		if to.length() > 8.0:
+			dir = to.normalized()
+	if dir != Vector2.ZERO:
+		_face_dir = dir.normalized()
+	if _face_dir != Vector2.ZERO:
+		# yaw 0 = нос в камеру; минус: nose_x = sin(yaw), бег влево — нос
+		# влево. Амплитуда ±1.0 рад — чистый боковой профиль на краях.
+		var target_yaw := -1.0 * _face_dir.x
+		# бег вниз экрана — морда чуть к камере (pitch + = нос вниз)
+		var target_pitch := 0.25 * _face_dir.y
+		_rig.rotation.y = lerp_angle(_rig.rotation.y, target_yaw, 6.0 * delta)
+		_rig.rotation.x = lerp(_rig.rotation.x, target_pitch, 6.0 * delta)
 
 
 func _setup_room() -> void:

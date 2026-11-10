@@ -37,7 +37,10 @@ const PAGES := [
 const BESTIARY := ["zombie", "dog_mutant", "flesh", "snork_mutant", "pseudodog",
 	"poltergeist", "controller_mutant", "bloodsucker", "chimera", "pseudogiant",
 	"kremen", "rzhavnik", "sporonosets", "chrevo", "iskropluy", "kosar",
-	"mayak", "horovod"]
+	"mayak", "horovod",
+	# Волна 3 (10.11): портреты арта владельца от помощника
+	"vagonchik", "zatvor", "plakun", "nastoinik", "plevun", "poluden",
+	"kostrovik", "zvonar"]
 
 
 func _ready() -> void:
