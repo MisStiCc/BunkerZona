@@ -3,12 +3,12 @@
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
 uid="uid://djr33iy5xcbdu"
-path="res://.godot/imported/chest_close.ogg-c093fb656c85540ec1ea0fd6d37da740.oggvorbisstr"
+path="res://.godot/imported/chest_close.ogg-79b43afc7105612a037251d189c9266c.oggvorbisstr"
 
 [deps]
 
-source_file="res://inbox/ui_sfx_storage/chest_close.ogg"
-dest_files=["res://.godot/imported/chest_close.ogg-c093fb656c85540ec1ea0fd6d37da740.oggvorbisstr"]
+source_file="res://inbox/_done/ui_sfx_storage/chest_close.ogg"
+dest_files=["res://.godot/imported/chest_close.ogg-79b43afc7105612a037251d189c9266c.oggvorbisstr"]
 
 [params]
 
