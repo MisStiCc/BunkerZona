@@ -965,6 +965,7 @@ const STRINGS := {
         "arena.you_name": {"ru": "СТАЛКЕР", "en": "STALKER"},
         "arena.you_initial": {"ru": "Я", "en": "ME"},
         "arena.defense_count": {"ru": "в обороне {a} из {b} мутантов", "en": "{a} of {b} mutants on defense"},
+        "arena.defense_cap": {"ru": "Оборона - одна пачка: максимум {n} мутантов. Снимите кого-то.", "en": "Defense is one pack: max {n} mutants. Remove someone first."},
         "arena.foe_squad": {"ru": "{clan} · {pet} в отряде", "en": "{clan} · {pet} in squad"},
         "arena.defense_btn": {"ru": "ОБОРОНА", "en": "DEFEND"},
         "arena.challenge_btn": {"ru": "ВЫЗОВ", "en": "CHALLENGE"},

@@ -3139,14 +3139,19 @@ func _build_upgrade_dialog():
 ## Задача 44: скан "кого можно повысить ПРЯМО СЕЙЧАС" - симуляция АВТО
 ## на клоне сейва (с цепочкой доращивания корма)
 func _boost_scan() -> Array:
+		# Правило владельца 11.11: «повысить разом» - ТОЛЬКО то, что собрано
+		# руками: звёздный бак полон (КОРМИТЬ) + простой корм полон. Цепная
+		# доращивка корма из слабых (АВТО) остаётся ручной - в окне рецепта.
 		var out: Array = []
 		var lab = game_manager.get_lab_data()
 		for t in lab.unlocked_mutants:
 				var st: int = lab.get_mutant_stars(str(t))
 				if st >= LabData.MAX_STARS:
 						continue
-				if game_manager.can_auto_boost(str(t)):
-						out.append(str(t))
+				var req: Dictionary = game_manager.get_star_requirements(str(t))
+				if not bool(req.get("ready")):
+						continue
+				out.append(str(t))
 		return out
 
 
@@ -4711,9 +4716,11 @@ func _rebuild_arena_panel():
 				3:
 						title.text = Loc.t("arena.defense_squad")
 						for t in lab_data.unlocked_mutants:
+								var in_def: bool = lab_data.arena_defense_squad.has(str(t))
 								_arena_board_box.add_child(_make_arena_board_row(
 										Loc.type_name(str(t)),
-										"%s · копий %d" % [LabData.stars_text(lab_data.get_mutant_stars(str(t))), lab_data.get_farm_copies(str(t))]))
+										"%s · копий %d%s" % [LabData.stars_text(lab_data.get_mutant_stars(str(t))), lab_data.get_farm_copies(str(t)), " · В ОБОРОНЕ" if in_def else ""],
+										in_def))
 						if lab_data.unlocked_mutants.is_empty():
 								_arena_board_box.add_child(_make_arena_board_row("Отряд пуст", "крутите Гачу Зоны"))
 				_:
@@ -4916,10 +4923,25 @@ func _rebuild_defense_panel():
 				child.queue_free()
 		if not lab_data:
 				return
-		# Первое открытие: весь текущий отряд считаем обороной
+		# Старые сейвы: пачка не резиновая - обрезаем до 9
+		if lab_data.arena_defense_squad.size() > MutantRoles.PACK_SIZE:
+				lab_data.arena_defense_squad.resize(MutantRoles.PACK_SIZE)
+		# Первое открытие: оборона = ТЕКУЩАЯ ПАЧКА (макс 9), а не весь отряд
 		if lab_data.arena_defense_squad.is_empty() and not lab_data.unlocked_mutants.is_empty():
-				for t in lab_data.unlocked_mutants:
-						lab_data.arena_defense_squad.append(str(t))
+				for t in lab_data.loadout_mutants:
+						if lab_data.arena_defense_squad.size() >= MutantRoles.PACK_SIZE:
+								break
+						if lab_data.unlocked_mutants.has(str(t)):
+								lab_data.arena_defense_squad.append(str(t))
+				while lab_data.arena_defense_squad.is_empty() or (lab_data.arena_defense_squad.size() < MutantRoles.PACK_SIZE and lab_data.arena_defense_squad.size() < lab_data.unlocked_mutants.size()):
+						var added := false
+						for t in lab_data.unlocked_mutants:
+								if not lab_data.arena_defense_squad.has(str(t)):
+										lab_data.arena_defense_squad.append(str(t))
+										added = true
+										break
+						if not added:
+								break
 		for t in lab_data.unlocked_mutants:
 				var in_squad: bool = lab_data.arena_defense_squad.has(str(t))
 				var row := PanelContainer.new()
@@ -4972,6 +4994,10 @@ func _on_defense_toggle(type: String):
 		if lab_data.arena_defense_squad.has(key):
 				lab_data.arena_defense_squad.erase(key)
 		else:
+				# Оборона = одна пачка: максимум 9 (правило владельца 11.11)
+				if lab_data.arena_defense_squad.size() >= MutantRoles.PACK_SIZE:
+						_show_message(Loc.t("arena.defense_cap", {"n": MutantRoles.PACK_SIZE}), 2.4)
+						return
 				lab_data.arena_defense_squad.append(key)
 		_rebuild_defense_panel()
 
@@ -5838,6 +5864,17 @@ func _prem_summary(prem: Dictionary) -> String:
 				parts.append("★ан ×%d" % int(prem["rolls_art"]))
 		if float(prem.get("bio", 0.0)) > 0.0:
 				parts.append("био %dК" % int(float(prem["bio"]) / 1000.0))
+		# Эксклюзивы милстоунов: до гранта - флаги (полоса/тултип), после -
+		# имена из ротации (ex_mut_name/ex_an_name)
+		if prem.has("ex_mut_name") and prem.has("ex_an_name"):
+				parts.append("ЭКСКЛЮЗИВЫ")
+		elif prem.has("ex_mut_name") or bool(prem.get("excl_mut", false)):
+				parts.append("ЭКСКЛЮЗИВ-мут")
+		if prem.has("ex_an_name") or (bool(prem.get("excl_art", false)) and not prem.has("ex_mut_name") and not prem.has("excl_mut")):
+				if not parts.is_empty() and parts[parts.size() - 1].begins_with("ЭКСКЛЮЗИВ"):
+						parts[parts.size() - 1] = "ЭКСКЛЮЗИВЫ"
+				elif not prem.has("ex_mut_name"):
+						parts.append("ЭКСКЛЮЗИВ-ан")
 		return " · ".join(parts) if not parts.is_empty() else "награда"
 
 
