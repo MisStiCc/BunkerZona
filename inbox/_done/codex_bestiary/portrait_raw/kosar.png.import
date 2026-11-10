@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dkm441u2lipra"
-path="res://.godot/imported/kosar.png-1bb437d7540ac729ed2ff960efaf00af.ctex"
+path="res://.godot/imported/kosar.png-2a1863f830e173f66f82c2231ff619ab.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/codex_bestiary/portrait_raw/kosar.png"
-dest_files=["res://.godot/imported/kosar.png-1bb437d7540ac729ed2ff960efaf00af.ctex"]
+source_file="res://inbox/_done/codex_bestiary/portrait_raw/kosar.png"
+dest_files=["res://.godot/imported/kosar.png-2a1863f830e173f66f82c2231ff619ab.ctex"]
 
 [params]
 

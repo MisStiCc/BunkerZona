@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cajy0qyrd32jo"
-path="res://.godot/imported/poltergeist.png-0ab810671a4026c1ec867c81b677c83a.ctex"
+path="res://.godot/imported/poltergeist.png-731534a819d5a38041a38198ebe228b5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/codex_bestiary/portrait_raw/poltergeist.png"
-dest_files=["res://.godot/imported/poltergeist.png-0ab810671a4026c1ec867c81b677c83a.ctex"]
+source_file="res://inbox/_done/codex_bestiary/portrait_raw/poltergeist.png"
+dest_files=["res://.godot/imported/poltergeist.png-731534a819d5a38041a38198ebe228b5.ctex"]
 
 [params]
 

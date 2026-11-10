@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cnkf631noxral"
-path="res://.godot/imported/kremen.png-d3362abba90a43f8e8f83aa996f6139f.ctex"
+path="res://.godot/imported/kremen.png-d885f725f7b91eaf5141271403816715.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/codex_bestiary/portraits/kremen.png"
-dest_files=["res://.godot/imported/kremen.png-d3362abba90a43f8e8f83aa996f6139f.ctex"]
+source_file="res://inbox/_done/codex_bestiary/portraits/kremen.png"
+dest_files=["res://.godot/imported/kremen.png-d885f725f7b91eaf5141271403816715.ctex"]
 
 [params]
 

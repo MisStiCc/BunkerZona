@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ck641217vc6u1"
-path="res://.godot/imported/chimera.png-bdaf2275cbb9842a58ac9c1a38c0a545.ctex"
+path="res://.godot/imported/chimera.png-2f997ae2a075e5ab951c311f6378191a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/codex_bestiary/portrait_raw/chimera.png"
-dest_files=["res://.godot/imported/chimera.png-bdaf2275cbb9842a58ac9c1a38c0a545.ctex"]
+source_file="res://inbox/_done/codex_bestiary/portrait_raw/chimera.png"
+dest_files=["res://.godot/imported/chimera.png-2f997ae2a075e5ab951c311f6378191a.ctex"]
 
 [params]
 

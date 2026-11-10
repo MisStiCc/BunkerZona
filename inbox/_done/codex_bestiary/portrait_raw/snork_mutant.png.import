@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d1j6bcbvfsess"
-path="res://.godot/imported/snork_mutant.png-4ed6ceb0f4a66e3bb96186a30e9903b1.ctex"
+path="res://.godot/imported/snork_mutant.png-8c9c9a4e6db4b8069b69535c612f4514.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/codex_bestiary/portrait_raw/snork_mutant.png"
-dest_files=["res://.godot/imported/snork_mutant.png-4ed6ceb0f4a66e3bb96186a30e9903b1.ctex"]
+source_file="res://inbox/_done/codex_bestiary/portrait_raw/snork_mutant.png"
+dest_files=["res://.godot/imported/snork_mutant.png-8c9c9a4e6db4b8069b69535c612f4514.ctex"]
 
 [params]
 

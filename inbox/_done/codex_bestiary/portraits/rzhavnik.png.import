@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dsdvve08hbkai"
-path="res://.godot/imported/rzhavnik.png-604b723fd485606cf9ccc41793620941.ctex"
+path="res://.godot/imported/rzhavnik.png-df7fdce204be5bc3025b207437ab52b3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/codex_bestiary/portraits/rzhavnik.png"
-dest_files=["res://.godot/imported/rzhavnik.png-604b723fd485606cf9ccc41793620941.ctex"]
+source_file="res://inbox/_done/codex_bestiary/portraits/rzhavnik.png"
+dest_files=["res://.godot/imported/rzhavnik.png-df7fdce204be5bc3025b207437ab52b3.ctex"]
 
 [params]
 

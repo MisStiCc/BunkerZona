@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7cmu4uxwuskw"
-path="res://.godot/imported/bloodsucker.png-9a7655c4389511c6b16c198c1b723a54.ctex"
+path="res://.godot/imported/bloodsucker.png-80c5edb78f199df0aa492026a0b57bb4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/codex_bestiary/portrait_raw/bloodsucker.png"
-dest_files=["res://.godot/imported/bloodsucker.png-9a7655c4389511c6b16c198c1b723a54.ctex"]
+source_file="res://inbox/_done/codex_bestiary/portrait_raw/bloodsucker.png"
+dest_files=["res://.godot/imported/bloodsucker.png-80c5edb78f199df0aa492026a0b57bb4.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://oc7yfv6cjscc"
-path="res://.godot/imported/horovod.png-a025e7b01a855336738fa3c3889aa4d3.ctex"
+path="res://.godot/imported/horovod.png-f059e19a79156639bbf802938936c49f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/codex_bestiary/portrait_raw/horovod.png"
-dest_files=["res://.godot/imported/horovod.png-a025e7b01a855336738fa3c3889aa4d3.ctex"]
+source_file="res://inbox/_done/codex_bestiary/portrait_raw/horovod.png"
+dest_files=["res://.godot/imported/horovod.png-f059e19a79156639bbf802938936c49f.ctex"]
 
 [params]
 

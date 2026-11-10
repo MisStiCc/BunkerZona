@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cuf3oih3bbsbf"
-path="res://.godot/imported/dog_mutant.png-b4f633a9a41fb9675d6d3042a00f4b87.ctex"
+path="res://.godot/imported/dog_mutant.png-3fdba3c8db9bbce63c71d48881052f80.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/codex_bestiary/portrait_raw/dog_mutant.png"
-dest_files=["res://.godot/imported/dog_mutant.png-b4f633a9a41fb9675d6d3042a00f4b87.ctex"]
+source_file="res://inbox/_done/codex_bestiary/portrait_raw/dog_mutant.png"
+dest_files=["res://.godot/imported/dog_mutant.png-3fdba3c8db9bbce63c71d48881052f80.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://p5r2q1fkhw21"
-path="res://.godot/imported/pseudogiant.png-7296a88e2a078e88a1065348aa00610e.ctex"
+path="res://.godot/imported/pseudogiant.png-5a3ee3061fc46b034588c7d721e516f5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/codex_bestiary/portrait_raw/pseudogiant.png"
-dest_files=["res://.godot/imported/pseudogiant.png-7296a88e2a078e88a1065348aa00610e.ctex"]
+source_file="res://inbox/_done/codex_bestiary/portrait_raw/pseudogiant.png"
+dest_files=["res://.godot/imported/pseudogiant.png-5a3ee3061fc46b034588c7d721e516f5.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://3y4ertth5l8r"
-path="res://.godot/imported/controller_mutant.png-35cc92645f6f1afabc91c7d5c225f978.ctex"
+path="res://.godot/imported/controller_mutant.png-9de0e275f54817120022d63d21a616e4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/codex_bestiary/portraits/controller_mutant.png"
-dest_files=["res://.godot/imported/controller_mutant.png-35cc92645f6f1afabc91c7d5c225f978.ctex"]
+source_file="res://inbox/_done/codex_bestiary/portraits/controller_mutant.png"
+dest_files=["res://.godot/imported/controller_mutant.png-9de0e275f54817120022d63d21a616e4.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dw7e33ayi7dua"
-path="res://.godot/imported/_review_bestiary8.png-e6e252c3a4ffbc2fcb74838bf8518f49.ctex"
+path="res://.godot/imported/_review_bestiary8.png-32608f3cce1734861853521aca696203.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/codex_bestiary/_review_bestiary8.png"
-dest_files=["res://.godot/imported/_review_bestiary8.png-e6e252c3a4ffbc2fcb74838bf8518f49.ctex"]
+source_file="res://inbox/_done/codex_bestiary/_review_bestiary8.png"
+dest_files=["res://.godot/imported/_review_bestiary8.png-32608f3cce1734861853521aca696203.ctex"]
 
 [params]
 

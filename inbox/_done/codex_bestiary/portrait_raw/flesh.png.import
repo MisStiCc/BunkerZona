@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://deo8x5qxd5j3s"
-path="res://.godot/imported/flesh.png-4374d72651a6955382427367b58edfb0.ctex"
+path="res://.godot/imported/flesh.png-f726f7d10099aefe03c564af265677ed.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/codex_bestiary/portrait_raw/flesh.png"
-dest_files=["res://.godot/imported/flesh.png-4374d72651a6955382427367b58edfb0.ctex"]
+source_file="res://inbox/_done/codex_bestiary/portrait_raw/flesh.png"
+dest_files=["res://.godot/imported/flesh.png-f726f7d10099aefe03c564af265677ed.ctex"]
 
 [params]
 

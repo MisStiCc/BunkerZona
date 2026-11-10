@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ssy04s7jis20"
-path="res://.godot/imported/sporonosets.png-15e541fef803b8eb6a4318f6f61a02b7.ctex"
+path="res://.godot/imported/sporonosets.png-3b44fa67f71bd961d97d2d0d485b2781.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/codex_bestiary/portraits/sporonosets.png"
-dest_files=["res://.godot/imported/sporonosets.png-15e541fef803b8eb6a4318f6f61a02b7.ctex"]
+source_file="res://inbox/_done/codex_bestiary/portraits/sporonosets.png"
+dest_files=["res://.godot/imported/sporonosets.png-3b44fa67f71bd961d97d2d0d485b2781.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4jaqnx22a3c3"
-path="res://.godot/imported/iskropluy.png-1b9828ceaa760a6998169447ec7eca13.ctex"
+path="res://.godot/imported/iskropluy.png-88b003ae0a3903600f69efe10fb8c0f6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/codex_bestiary/portraits/iskropluy.png"
-dest_files=["res://.godot/imported/iskropluy.png-1b9828ceaa760a6998169447ec7eca13.ctex"]
+source_file="res://inbox/_done/codex_bestiary/portraits/iskropluy.png"
+dest_files=["res://.godot/imported/iskropluy.png-88b003ae0a3903600f69efe10fb8c0f6.ctex"]
 
 [params]
 
