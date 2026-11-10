@@ -31,6 +31,11 @@ const ROLES := {
 	"sporonosets": Role.HEAL, "chrevo": Role.HEAL,
 	"iskropluy": Role.DMG, "kosar": Role.DMG,
 	"mayak": Role.BUFF, "horovod": Role.BUFF,
+	# Волна 3 (10.11): по 2 на роль к волне 2
+	"vagonchik": Role.TANK, "zatvor": Role.TANK,
+	"plakun": Role.HEAL, "nastoinik": Role.HEAL,
+	"plevun": Role.DMG, "poluden": Role.DMG,
+	"kostrovik": Role.BUFF, "zvonar": Role.BUFF,
 }
 
 ## Ауры/эффекты новых видов (исполнитель - components/aura_component.gd)
@@ -64,6 +69,23 @@ const NEW_ORIGINALS := {
 		"rarity": "uncommon", "gate": 14, "cost": 120.0, "hp": 1.0, "dmg": 0.55, "speed": 0.9, "scene": "snork_mutant"},
 	"horovod": {"name_ru": "Хоровод", "name_en": "Roundel", "role": "BUFF",
 		"rarity": "legendary", "gate": 44, "cost": 220.0, "hp": 1.1, "dmg": 0.7, "speed": 1.0, "scene": "snork_mutant"},
+	# Волна 3 (помощник 10.11): ригы по силуэту, сцена = база роли
+	"vagonchik": {"name_ru": "Вагончик", "name_en": "Wagon", "role": "TANK",
+		"rarity": "epic", "gate": 38, "cost": 180.0, "hp": 2.2, "dmg": 0.5, "speed": 0.8, "scene": "flesh"},
+	"zatvor": {"name_ru": "Затвор", "name_en": "Bulwark", "role": "TANK",
+		"rarity": "rare", "gate": 24, "cost": 160.0, "hp": 1.9, "dmg": 0.7, "speed": 0.9, "scene": "flesh"},
+	"plakun": {"name_ru": "Плакун", "name_en": "Weeper", "role": "HEAL",
+		"rarity": "rare", "gate": 20, "cost": 150.0, "hp": 1.0, "dmg": 0.5, "speed": 0.9, "scene": "zombie"},
+	"nastoinik": {"name_ru": "Настойник", "name_en": "Infuser", "role": "HEAL",
+		"rarity": "epic", "gate": 36, "cost": 180.0, "hp": 1.1, "dmg": 0.55, "speed": 0.9, "scene": "zombie"},
+	"plevun": {"name_ru": "Плевун", "name_en": "Spitter", "role": "DMG",
+		"rarity": "epic", "gate": 32, "cost": 180.0, "hp": 0.95, "dmg": 1.4, "speed": 1.0, "scene": "pseudodog"},
+	"poluden": {"name_ru": "Полуденник", "name_en": "Noonmask", "role": "DMG",
+		"rarity": "legendary", "gate": 48, "cost": 220.0, "hp": 0.85, "dmg": 1.7, "speed": 1.2, "scene": "bloodsucker"},
+	"kostrovik": {"name_ru": "Костровик", "name_en": "Bonfire", "role": "BUFF",
+		"rarity": "rare", "gate": 28, "cost": 150.0, "hp": 0.95, "dmg": 0.6, "speed": 1.05, "scene": "snork_mutant"},
+	"zvonar": {"name_ru": "Звонарь", "name_en": "Bellringer", "role": "BUFF",
+		"rarity": "uncommon", "gate": 14, "cost": 120.0, "hp": 1.05, "dmg": 0.5, "speed": 0.95, "scene": "snork_mutant"},
 }
 
 
@@ -99,6 +121,15 @@ const BASE_STATS := {
 	"kosar": {"hp": 90.0, "dmg": 32.0},
 	"mayak": {"hp": 100.0, "dmg": 11.0},
 	"horovod": {"hp": 110.0, "dmg": 14.0},
+	# волна 3
+	"vagonchik": {"hp": 220.0, "dmg": 10.0},
+	"zatvor": {"hp": 190.0, "dmg": 14.0},
+	"plakun": {"hp": 100.0, "dmg": 10.0},
+	"nastoinik": {"hp": 110.0, "dmg": 11.0},
+	"plevun": {"hp": 95.0, "dmg": 28.0},
+	"poluden": {"hp": 85.0, "dmg": 34.0},
+	"kostrovik": {"hp": 95.0, "dmg": 12.0},
+	"zvonar": {"hp": 105.0, "dmg": 10.0},
 }
 
 ## 8 новых видов: база-модель, тинт, гейт кольцами, цена боя, редкость пула
