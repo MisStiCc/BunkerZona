@@ -61,12 +61,20 @@ var _toast_tween: Tween
 
 
 func _ready() -> void:
-        # Непрозрачный фон терминала
+        # Непрозрачный фон терминала + арт-слой (пак profile_bg_art, 11.11):
+        # бетон + зелёная подсветка сканера + миллиметровка
         var bg := ColorRect.new()
         bg.color = Color("0a0f0a")
         bg.set_anchors_preset(Control.PRESET_FULL_RECT)
         bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
         add_child(bg)
+        if ResourceLoader.exists("res://assets/ui/lab/profile_bg.png"):
+                var pbg := TextureRect.new()
+                pbg.texture = load("res://assets/ui/lab/profile_bg.png")
+                pbg.set_anchors_preset(Control.PRESET_FULL_RECT)
+                pbg.stretch_mode = TextureRect.STRETCH_SCALE
+                pbg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+                add_child(pbg)
 
         BunkerUI.apply_bunker(self, true)
 
