@@ -115,6 +115,16 @@ func _build() -> void:
 	sb.shadow_color = Color(0, 0, 0, 0.55)
 	sb.shadow_size = 22
 	panel.add_theme_stylebox_override("panel", sb)
+	# Фон календаря (11.11): стена с уведомлениями (пак почты) - календарь
+	# тоже доска расписания, одна серия с почтой и складом
+	if ResourceLoader.exists("res://assets/ui/mail/mail_bg.png"):
+		var bg := TextureRect.new()
+		bg.texture = load("res://assets/ui/mail/mail_bg.png")
+		bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		bg.stretch_mode = TextureRect.STRETCH_SCALE
+		bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		panel.add_child(bg)
+		panel.move_child(bg, 0)
 	_root.add_child(panel)
 
 	var v := VBoxContainer.new()
