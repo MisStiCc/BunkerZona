@@ -3139,19 +3139,19 @@ func _build_upgrade_dialog():
 ## Задача 44: скан "кого можно повысить ПРЯМО СЕЙЧАС" - симуляция АВТО
 ## на клоне сейва (с цепочкой доращивания корма)
 func _boost_scan() -> Array:
-		# Правило владельца 11.11: «повысить разом» - ТОЛЬКО то, что собрано
-		# руками: звёздный бак полон (КОРМИТЬ) + простой корм полон. Цепная
-		# доращивка корма из слабых (АВТО) остаётся ручной - в окне рецепта.
+		# 11.11 (2-я итерация): владелец - «она не работает!!!». Строгость
+		# «только собранное руками» убила кнопку в ноль (бак руками никто
+		# не кормит). Вернули полный автосбор: скан = can_auto_boost
+		# (доращивает корм цепочкой из слабых и многочисленных). Одна кнопка
+		# = собери и повысить; ручной путь остаётся в окне рецепта.
 		var out: Array = []
 		var lab = game_manager.get_lab_data()
 		for t in lab.unlocked_mutants:
 				var st: int = lab.get_mutant_stars(str(t))
 				if st >= LabData.MAX_STARS:
 						continue
-				var req: Dictionary = game_manager.get_star_requirements(str(t))
-				if not bool(req.get("ready")):
-						continue
-				out.append(str(t))
+				if game_manager.can_auto_boost(str(t)):
+						out.append(str(t))
 		return out
 
 
@@ -3705,6 +3705,16 @@ func _on_prem_claim_all() -> void:
 						for cos_key in ["cos_frame", "cos_avatar", "cos_title", "cos_set"]:
 								if prem.has(cos_key):
 										owned["cos_" + str(prem[cos_key])] = true
+						# Эксклюзивы милстоунов + сундук выбора — тот же прем,
+						# что выдаёт claim_tier (гранты через тот же хелпер)
+						var exs: Dictionary = StoreData.premium_exclusives(t, cyc)
+						if exs.has("mut_type"):
+								game_manager.grant_exclusive_mutant(str(exs["mut_type"]))
+						if exs.has("art_type"):
+								game_manager.grant_exclusive_anomaly(str(exs["art_type"]))
+						if int(prem.get("excl_choice", 0)) > 0 and game_manager.get_lab_data():
+								var lab_a = game_manager.get_lab_data()
+								lab_a.storage["excl_choice"] = int(lab_a.storage.get("excl_choice", 0)) + int(prem["excl_choice"])
 						owned["prem_%d_%d" % [cyc, t]] = true
 						granted += 1
 		game_manager.save_to_active_slot()
@@ -5269,7 +5279,9 @@ var _tasks_level_value: Label = null
 var _tasks_level_bar: ProgressBar = null
 var _tasks_level_sub: Label = null
 var _tasks_lists_box: VBoxContainer = null
-var _tasks_track_row: HBoxContainer = null
+var _tasks_track_row: VBoxContainer = null
+var _track_free_row: HBoxContainer = null
+var _track_prem_row: HBoxContainer = null
 var _tasks_left_scroll: ScrollContainer = null
 var _tasks_track_scroll: ScrollContainer = null
 
@@ -5389,14 +5401,27 @@ func _build_tasks_ui():
 		_tasks_track_scroll = track_scroll
 		# Свайп-слой: лента тянется пальцем, плитки-кнопки больше не съедают тач
 		var track_wrap := _make_swipe_overlay(track_scroll, true)
-		track_wrap.custom_minimum_size = Vector2(0, 200)
+
+		# Двухполосная лента (11.11.2026): верхний ряд - бесплатные сундуки,
+		# нижний - СВОИ золотые плитки пропуска (место под графику наград).
+		# Один скролл: ряды двигаются вместе, колонки ступеней совпадают.
+		var wrap_h := 200.0
+		if StoreData.ENABLED:
+				wrap_h = 386.0
+		track_wrap.custom_minimum_size = Vector2(0, wrap_h)
 		track_wrap.size_flags_vertical = Control.SIZE_FILL
 		root.add_child(track_wrap)
 
-		_tasks_track_row = HBoxContainer.new()
-		_tasks_track_row.add_theme_constant_override("separation", 10)
+		_tasks_track_row = VBoxContainer.new()
+		_tasks_track_row.add_theme_constant_override("separation", 8)
 		_tasks_track_row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		track_scroll.add_child(_tasks_track_row)
+		_track_free_row = HBoxContainer.new()
+		_track_free_row.add_theme_constant_override("separation", 10)
+		_tasks_track_row.add_child(_track_free_row)
+		_track_prem_row = HBoxContainer.new()
+		_track_prem_row.add_theme_constant_override("separation", 10)
+		_tasks_track_row.add_child(_track_prem_row)
 
 		if not _tasks_built:
 				_tasks_built = true
@@ -5692,10 +5717,16 @@ func _rebuild_tasks_track():
 		_tp_cycle = Prog.track_cycle()
 		_tp_owned = game_manager.current_save_data.owned if game_manager and game_manager.current_save_data else {}
 		_tp_pass = StoreData.ENABLED and StoreData.pass_active(_tp_cycle, _tp_owned)
-		for child in _tasks_track_row.get_children():
-				child.queue_free()
+		for row in [_track_free_row, _track_prem_row]:
+				if row == null:
+						continue
+				for child in row.get_children():
+						child.queue_free()
 		for i in range(1, Prog.TRACK_TIERS + 1):
-				_tasks_track_row.add_child(_make_chest_tile(i))
+				_track_free_row.add_child(_make_chest_tile(i))
+		if StoreData.ENABLED:
+				for i in range(1, Prog.TRACK_TIERS + 1):
+						_track_prem_row.add_child(_make_prem_tile(i))
 
 
 func _make_chest_tile(tier: int) -> Control:
@@ -5775,71 +5806,12 @@ func _make_chest_tile(tier: int) -> Control:
 		state.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(state)
 
-		# ==== ПРЕМИУМ-ПОЛОСА ПРОПУСКА (D16): вторая строка награды ступени ====
-		if StoreData.ENABLED:
-				var prem: Dictionary = StoreData.premium_reward(tier, _tp_cycle)
-				var prem_claimed: bool = _tp_owned.has("prem_%d_%d" % [_tp_cycle, tier])
-				var milestone: bool = StoreData.PASS_PREMIUM.has(tier)
-				var gold := Color(1.0, 0.72, 0.25)
-				var strip := Panel.new()
-				strip.custom_minimum_size = Vector2(0, 46)
-				var psb := StyleBoxFlat.new()
-				psb.set_corner_radius_all(6)
-				psb.set_content_margin_all(3.0)
-				if _tp_pass:
-						psb.bg_color = Color(gold.r, gold.g, gold.b, 0.16 if not milestone else 0.30)
-						psb.border_color = gold
-				else:
-						psb.bg_color = Color(0.10, 0.10, 0.09)
-						psb.border_color = Color(gold, 0.35)
-				psb.set_border_width_all(2 if milestone else 1)
-				strip.add_theme_stylebox_override("panel", psb)
-				strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-				v.add_child(strip)
+		# (11.11.2026) Премиум-полоса снята с плитки: у пропуска теперь
+		# СОБСТВЕННЫЙ ряд золотых плиток ниже (_make_prem_tile) — место
+		# под графику наград и честная двухполосная лента.
 
-				var pv := VBoxContainer.new()
-				pv.set_anchors_preset(Control.PRESET_FULL_RECT)
-				pv.add_theme_constant_override("separation", 0)
-				pv.mouse_filter = Control.MOUSE_FILTER_IGNORE
-				strip.add_child(pv)
-				var head := Label.new()
-				head.text = "★ ПРЕМИУМ" if milestone else "★"
-				head.add_theme_font_override("font", BunkerUI.font_mono())
-				head.add_theme_font_size_override("font_size", 9)
-				head.add_theme_color_override("font_color", gold if _tp_pass else Color(gold, 0.5))
-				head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-				pv.add_child(head)
-				var prem_l := Label.new()
-				prem_l.text = _prem_summary(prem)
-				prem_l.add_theme_font_override("font", BunkerUI.font_body())
-				prem_l.add_theme_font_size_override("font_size", 11)
-				prem_l.add_theme_color_override("font_color",
-						BunkerUI.TEXT_BRIGHT if _tp_pass else BunkerUI.TEXT_FAINT)
-				prem_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-				prem_l.clip_text = true
-				pv.add_child(prem_l)
-				var prem_state := Label.new()
-				if not _tp_pass:
-						prem_state.text = "🔒 ПРОПУСК"
-						prem_state.add_theme_color_override("font_color", Color(gold, 0.65))
-				elif prem_claimed:
-						prem_state.text = "✓"
-						prem_state.add_theme_color_override("font_color", BunkerUI.TEXT_FAINT)
-				elif enough:
-						prem_state.text = "✦ ГОТОВО"
-						prem_state.add_theme_color_override("font_color", gold)
-				else:
-						prem_state.text = "· · ·"
-						prem_state.add_theme_color_override("font_color", BunkerUI.TEXT_FAINT)
-				prem_state.add_theme_font_override("font", BunkerUI.font_mono())
-				prem_state.add_theme_font_size_override("font_size", 10)
-				prem_state.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-				pv.add_child(prem_state)
-
-		# Один клик забирает ступень целиком: сундук + премиум (если готов)
+		# Один клик забирает сундук (премиум переехал в свой ряд плиток)
 		if enough and not claimed:
-				tile.pressed.connect(_on_tile_pressed.bind(tier))
-		elif _tp_pass and StoreData.prem_claim_pending(tier, _tp_cycle, _tp_owned):
 				tile.pressed.connect(_on_tile_pressed.bind(tier))
 		tile.mouse_entered.connect(_play_hover_sound)
 		return tile
@@ -5864,17 +5836,19 @@ func _prem_summary(prem: Dictionary) -> String:
 				parts.append("★ан ×%d" % int(prem["rolls_art"]))
 		if float(prem.get("bio", 0.0)) > 0.0:
 				parts.append("био %dК" % int(float(prem["bio"]) / 1000.0))
-		# Эксклюзивы милстоунов: до гранта - флаги (полоса/тултип), после -
+		# Эксклюзивы милстоунов: до гранта - флаги excl_mut/excl_art, после -
 		# имена из ротации (ex_mut_name/ex_an_name)
-		if prem.has("ex_mut_name") and prem.has("ex_an_name"):
+		var ex_marks: int = 0
+		if prem.has("ex_mut_name") or prem.has("excl_mut"):
+				ex_marks += 1
+		if prem.has("ex_an_name") or prem.has("excl_art"):
+				ex_marks += 1
+		if ex_marks == 1:
+				parts.append("ЭКСКЛЮЗИВ")
+		elif ex_marks >= 2:
 				parts.append("ЭКСКЛЮЗИВЫ")
-		elif prem.has("ex_mut_name") or bool(prem.get("excl_mut", false)):
-				parts.append("ЭКСКЛЮЗИВ-мут")
-		if prem.has("ex_an_name") or (bool(prem.get("excl_art", false)) and not prem.has("ex_mut_name") and not prem.has("excl_mut")):
-				if not parts.is_empty() and parts[parts.size() - 1].begins_with("ЭКСКЛЮЗИВ"):
-						parts[parts.size() - 1] = "ЭКСКЛЮЗИВЫ"
-				elif not prem.has("ex_mut_name"):
-						parts.append("ЭКСКЛЮЗИВ-ан")
+		if int(prem.get("excl_choice", 0)) > 0:
+				parts.append("СУНДУК ВЫБОРА")
 		return " · ".join(parts) if not parts.is_empty() else "награда"
 
 
@@ -5913,6 +5887,14 @@ func _on_tile_pressed(tier: int) -> void:
 								granted.append("★ан ×%d" % int(prem_done["rolls_art"]))
 						if float(prem_done.get("bio", 0.0)) > 0.0:
 								granted.append("био %dК" % int(float(prem_done["bio"]) / 1000.0))
+						if prem_done.has("ex_mut_name"):
+								granted.append("ЭКСКЛЮЗИВ «%s»: %s" % [str(prem_done["ex_mut_name"]),
+										"новый в коллекции" if bool(prem_done.get("ex_mut_new")) else "повтор — корм"])
+						if prem_done.has("ex_an_name"):
+								granted.append("ЭКСКЛЮЗИВ «%s»: %s" % [str(prem_done["ex_an_name"]),
+										"новый в коллекции" if bool(prem_done.get("ex_an_new")) else "повтор — +400 биомассы"])
+						if int(prem_done.get("excl_choice", 0)) > 0:
+								granted.append("СУНДУК ВЫБОРА эксклюза — на Складе")
 						for cos_key in ["cos_frame", "cos_avatar", "cos_title", "cos_set"]:
 								if prem_done.has(cos_key):
 										granted.append("косметика сезона")
@@ -5937,6 +5919,22 @@ func _on_tile_pressed(tier: int) -> void:
 						if prem.has(cos_key):
 								game_manager.current_save_data.owned["cos_" + str(prem[cos_key])] = true
 								granted.append("косметика сезона")
+				# Эксклюзивы и сундук выбора — тот же прем, что и в claim_tier
+				var exs: Dictionary = StoreData.premium_exclusives(tier, _tp_cycle)
+				if exs.has("mut_type"):
+						var ex_res: Dictionary = game_manager.grant_exclusive_mutant(str(exs["mut_type"]))
+						if not ex_res.is_empty():
+								granted.append("ЭКСКЛЮЗИВ «%s»: %s" % [str(exs["mut_name"]),
+										"новый в коллекции" if str(ex_res.get("status", "new")) == "new" else "повтор — корм"])
+				if exs.has("art_type"):
+						var ax_res: Dictionary = game_manager.grant_exclusive_anomaly(str(exs["art_type"]))
+						if not ax_res.is_empty():
+								granted.append("ЭКСКЛЮЗИВ «%s»: %s" % [str(exs["art_name"]),
+										"новый в коллекции" if str(ax_res.get("status", "new")) == "new" else "повтор — +400 биомассы"])
+				if int(prem.get("excl_choice", 0)) > 0 and game_manager.get_lab_data():
+						var lab_u = game_manager.get_lab_data()
+						lab_u.storage["excl_choice"] = int(lab_u.storage.get("excl_choice", 0)) + int(prem["excl_choice"])
+						granted.append("СУНДУК ВЫБОРА эксклюза — на Складе")
 				_tp_owned["prem_%d_%d" % [_tp_cycle, tier]] = true
 				game_manager.save_to_active_slot()
 

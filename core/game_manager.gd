@@ -414,7 +414,11 @@ func auto_boost(target: String, depth: int = 4) -> String:
                 var free_c: int = lab.get_farm_copies(str(t)) - reserved
                 if free_c <= 0:
                         continue
-                if lab.get_mutant_stars(str(t)) < stars:
+                # Фикс 11.11: было `< stars` - у 1★ цели ниже 1★ никого нет,
+                # и «ПОВЫСИТЬ РАЗОМ» не собирала простой корм вообще (уDialog
+                # АВТО при этом работал - там 1★). Теперь простым кормом
+                # годятся 1★ мутанты для любой цели, как в окне рецепта.
+                if lab.get_mutant_stars(str(t)) == 1 or lab.get_mutant_stars(str(t)) < stars:
                         s1.append(str(t))
         s1.sort_custom(func(a, b):
                 var fa: int = GachaData.get_fodder_value(a, true)

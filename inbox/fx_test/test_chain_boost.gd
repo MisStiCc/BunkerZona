@@ -11,7 +11,9 @@ func _ready() -> void:
 	lab.unlocked_mutants.append("chimera"); lab.mutant_stars["chimera"] = 3; lab.farm_copies["chimera"] = 0
 	lab.unlocked_mutants.append("zombie"); lab.mutant_stars["zombie"] = 2; lab.farm_copies["zombie"] = 10
 	lab.unlocked_mutants.append("dog_mutant"); lab.mutant_stars["dog_mutant"] = 1; lab.farm_copies["dog_mutant"] = 12
-	lab.unlocked_mutants.append("flesh"); lab.mutant_stars["flesh"] = 1; lab.farm_copies["flesh"] = 6
+	# 11.11: простым кормом стали годиться 1★ и для 1★ целей (фикс
+	# «ПОВЫСИТЬ РАЗОМ не работает») - цепочке нужен жирнее 1★-запас
+	lab.unlocked_mutants.append("flesh"); lab.mutant_stars["flesh"] = 1; lab.farm_copies["flesh"] = 24
 	print("SCAN_BEFORE=", gm.can_auto_boost("chimera"))
 	print("PRE: zombie=", lab.get_mutant_stars("zombie"), "x", lab.get_farm_copies("zombie"), " dog=", lab.get_mutant_stars("dog_mutant"), "x", lab.get_farm_copies("dog_mutant"), " chimera_feed_bak=", lab.get_star_feed("chimera"))
 	var msg: String = gm.auto_boost("chimera")

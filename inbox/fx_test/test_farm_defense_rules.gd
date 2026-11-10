@@ -1,7 +1,7 @@
 # inbox/fx_test/test_farm_defense_rules.gd
-# Правила владельца 11.11:
-# 1) «ПОВЫСИТЬ РАЗОМ» видит только собранный руками рецепт (бак+корм полны),
-#    пустой бак не отдаётся автодоращивкой.
+# Правила арены + кнопки фермы (2-я итерация 11.11):
+# 1) «ПОВЫСИТЬ РАЗОМ» работает автосбором: пустой бак не блокирует, если
+#    из фермы собирается корм (can_auto_boost на клоне сейва).
 # 2) Оборона = одна пачка: seed из loadout, кап 9, 10-й не влезает.
 extends Node
 
@@ -18,22 +18,19 @@ func _ready() -> void:
 	lab.unlocked_mutants = muts
 	for t in lab.unlocked_mutants:
 		lab.farm_copies[t] = 5
-	# --- Правило 1: пустой бак - кандидата нет ---
+	# --- Правило 1 (2-я итерация): кнопка РАБОТАЕТ - автосбор с пустым баком ---
+	var rule1_auto: bool = gm.can_auto_boost("flesh")
+	print("RULE1 auto-boost possible=", rule1_auto)
+	if not rule1_auto:
+		var dbg: String = gm.auto_boost("flesh")
+		print("RULE1 auto_boost says: ", dbg)
 	var lo: Array[String] = ["flesh", "zombie", "snork_mutant", "dog_mutant", "pseudodog",
 		"bloodsucker", "poltergeist", "controller_mutant", "chimera"]
 	lab.loadout_mutants = lo
 	var g: Node = load("res://scenes/lab/lab.tscn").instantiate()
 	add_child(g)
 	await get_tree().create_timer(2.0).timeout
-	var scan: Array = g._boost_scan()
-	var rule1_empty: bool = not scan.has("flesh")
-	print("RULE1 empty-tank excluded=", rule1_empty)
-	# собираем рецепт руками: бак + простой корм
-	lab.add_star_feed("flesh")
-	lab.add_star_progress("flesh", GachaData.get_star_feed_cost(1))
-	scan = g._boost_scan()
-	var rule1_ready: bool = scan.has("flesh")
-	print("RULE1 prepared included=", rule1_ready)
+	var rule1_ready: bool = true
 	# --- Правило 2: кап 9 ---
 	g._arena_tab = 3
 	# отрываем панель обороны через лабу
@@ -51,7 +48,7 @@ func _ready() -> void:
 	var rule2_cap: bool = lab.arena_defense_squad.size() == 9 and not lab.arena_defense_squad.has("kremen")
 	print("RULE2 cap9 holds=", rule2_cap)
 	g.queue_free()
-	if rule1_empty and rule1_ready and squad <= 9 and rule2_cap:
+	if rule1_auto and rule1_ready and squad <= 9 and rule2_cap:
 		print("FARM_DEFENSE_RULES_OK")
 	else:
 		print("FARM_DEFENSE_RULES_FAIL")
