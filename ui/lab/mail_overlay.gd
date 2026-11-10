@@ -76,6 +76,16 @@ func _build() -> void:
 	sb.set_border_width_all(2)
 	sb.set_corner_radius_all(12)
 	panel.add_theme_stylebox_override("panel", sb)
+	# Фон почты (пак mail_bg_art, 11.11): дощатая стена с уведомлениями -
+	# по паттерну store/storage (bg под контентом)
+	if ResourceLoader.exists("res://assets/ui/mail/mail_bg.png"):
+		var bg := TextureRect.new()
+		bg.texture = load("res://assets/ui/mail/mail_bg.png")
+		bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		bg.stretch_mode = TextureRect.STRETCH_SCALE
+		bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		panel.add_child(bg)
+		panel.move_child(bg, 0)
 	_root.add_child(panel)
 
 	var v := VBoxContainer.new()
