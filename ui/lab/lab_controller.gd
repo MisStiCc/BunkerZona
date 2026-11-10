@@ -6487,6 +6487,15 @@ func _build_calendar_popup():
 		sb.shadow_color = Color(0, 0, 0, 0.55)
 		sb.shadow_size = 22
 		panel.add_theme_stylebox_override("panel", sb)
+		# Фон (11.11): стена с уведомлениями - серия почты/склада
+		if ResourceLoader.exists("res://assets/ui/mail/mail_bg.png"):
+				var cp_bg := TextureRect.new()
+				cp_bg.texture = load("res://assets/ui/mail/mail_bg.png")
+				cp_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+				cp_bg.stretch_mode = TextureRect.STRETCH_SCALE
+				cp_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				panel.add_child(cp_bg)
+				panel.move_child(cp_bg, 0)
 		_cal_root.add_child(panel)
 
 		var marg := MarginContainer.new()
@@ -6753,6 +6762,15 @@ func _briefing_build():
 		sb.shadow_color = Color(0, 0, 0, 0.55)
 		sb.shadow_size = 22
 		panel.add_theme_stylebox_override("panel", sb)
+		# Фон (11.11): дощатая мастерская - серия склада
+		if ResourceLoader.exists("res://assets/ui/lab/storage_bg.png"):
+				var br_bg := TextureRect.new()
+				br_bg.texture = load("res://assets/ui/lab/storage_bg.png")
+				br_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+				br_bg.stretch_mode = TextureRect.STRETCH_SCALE
+				br_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				panel.add_child(br_bg)
+				panel.move_child(br_bg, 0)
 		_brf_root.add_child(panel)
 
 		var marg := MarginContainer.new()

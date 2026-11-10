@@ -2012,6 +2012,15 @@ func _build_dossier() -> void:
         sb.shadow_color = Color(0, 0, 0, 0.55)
         sb.shadow_size = 22
         panel.add_theme_stylebox_override("panel", sb)
+        # Фон дела сталкера (11.11): терминальная серия профиля
+        if ResourceLoader.exists("res://assets/ui/lab/profile_bg.png"):
+                var db_g := TextureRect.new()
+                db_g.texture = load("res://assets/ui/lab/profile_bg.png")
+                db_g.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+                db_g.stretch_mode = TextureRect.STRETCH_SCALE
+                db_g.mouse_filter = Control.MOUSE_FILTER_IGNORE
+                panel.add_child(db_g)
+                panel.move_child(db_g, 0)
         _dossier_root.add_child(panel)
 
         var marg := MarginContainer.new()
@@ -2154,6 +2163,15 @@ func _build_medals_panel() -> void:
         sb.shadow_color = Color(0, 0, 0, 0.55)
         sb.shadow_size = 22
         panel.add_theme_stylebox_override("panel", sb)
+        # Фон медалей (11.11): терминальная серия профиля - одна семья
+        if ResourceLoader.exists("res://assets/ui/lab/profile_bg.png"):
+                var mbg := TextureRect.new()
+                mbg.texture = load("res://assets/ui/lab/profile_bg.png")
+                mbg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+                mbg.stretch_mode = TextureRect.STRETCH_SCALE
+                mbg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+                panel.add_child(mbg)
+                panel.move_child(mbg, 0)
         _medals_root.add_child(panel)
 
         var marg := MarginContainer.new()
