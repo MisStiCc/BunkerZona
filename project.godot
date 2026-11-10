@@ -11,13 +11,13 @@ config_version=5
 [application]
 
 config/name="Бункер: Зона"
-config/version="0.34.0"
+config/version="0.34.1"
 run/main_scene="res://scenes/ui/main_menu.tscn"
 config/features=PackedStringArray("4.6", "Forward Plus")
 boot_splash/bg_color=Color(0.043, 0.055, 0.043, 1)
 boot_splash/image="res://assets/ui/boot_splash/boot_splash_1920x1080.png"
 config/icon="res://assets/ui/icon_256.png"
-config/version_stamp="v0.34.0 · «Бункер: Зона» · 10.11.26"
+config/version_stamp="v0.34.1 · «Бункер: Зона» · 10.11.26"
 
 [autoload]
 

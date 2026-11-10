@@ -229,8 +229,9 @@ func _build_bottom() -> void:
         center.anchor_bottom = 1.0
         center.offset_left = -430
         center.offset_right = 430
-        center.offset_top = -116
-        center.offset_bottom = -30
+        # 10.11: было -116 (86px) - кнопка ПРИЗВАТЬ x1000 вылезала за экран
+        center.offset_top = -184
+        center.offset_bottom = -26
         add_child(center)
 
         var row := HBoxContainer.new()
