@@ -180,6 +180,41 @@ func _ready():
         # print("SpawnManager инициализирован")
 
 
+## Фит модели оригинала (волны 2/3): ригы приходят с разным origin -
+## Искроплюй парил на метр, Полуденник был 10 м. Низ на землю, центр XZ
+## в ноль, высота по роли (ТАНК крупнее).
+func _fit_original_model(model: Node3D, role: String) -> void:
+        var first := true
+        var box := AABB()
+        for mi in _mesh_aabbs(model, Transform3D.IDENTITY):
+                if first:
+                        box = mi
+                        first = false
+                else:
+                        box = box.merge(mi)
+        if first or box.size.y <= 0.01:
+                return
+        var target_h := 3.2 if role == "TANK" else 2.4
+        var sc: float = clampf(target_h / box.size.y, 0.4, 2.5)
+        model.scale = Vector3(sc, sc, sc)
+        var cx: float = (box.position.x + box.end.x) * 0.5
+        var cz: float = (box.position.z + box.end.z) * 0.5
+        model.position = Vector3(-cx * sc, -box.position.y * sc, -cz * sc)
+
+
+## Собрать мировые AABB всех мешей узла (без дерева сцены)
+func _mesh_aabbs(n: Node, xf: Transform3D) -> Array:
+        var out := []
+        var cur := xf
+        if n is Node3D:
+                cur = xf * (n as Node3D).transform
+        if n is MeshInstance3D and (n as MeshInstance3D).mesh != null:
+                out.append(cur * (n as MeshInstance3D).get_aabb())
+        for c in n.get_children():
+                out.append_array(_mesh_aabbs(c, cur))
+        return out
+
+
 func _get_monolith() -> Node:
         var current_time = Time.get_ticks_msec() / 1000.0
         if current_time - _last_monolith_check > MONOLITH_CACHE_TIME or not is_instance_valid(_cached_monolith):
@@ -648,6 +683,7 @@ func spawn_mutant(mutant_type: String, position: Vector3, _biomass_cost: float, 
                         if old_m:
                                         old_m.queue_free()
                         mutant.add_child(o_model)
+                        _fit_original_model(o_model, str(orig.get("role", "DMG")))
                 if mutant.has_method("apply_exclusive_variant"):
                         mutant.apply_exclusive_variant(mutant_type, str(orig.get("name_ru", mutant_type)), Color(1, 1, 1), float(orig.get("speed", 1.0)))
                 if mutant.has_method("set_health_multiplier") and float(orig.get("hp", 1.0)) != 1.0:

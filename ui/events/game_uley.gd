@@ -40,7 +40,9 @@ var _hp_max: float = PLAYER_HP
 var _score: int = 0
 var _no_dmg_t: float = 0.0
 var _jump_cd: float = 0.0
-var _rage: bool = false
+var _rage: bool = false           # итоговое состояние (клавиша ИЛИ кнопка)
+var _rage_key: bool = false       # зажатие ПКМ (ПК)
+var _rage_btn_on: bool = false    # кнопка ЯРОСТЬ (тач и ПК)
 var _arena: Control
 var _arena_base: Vector2 = Vector2.ZERO
 var _player: Control
@@ -62,7 +64,7 @@ var _rig: Node3D = null
 var _anim: AnimationPlayer = null
 var _rig_state: String = "idle"
 var _jumping: bool = false
-var _face_sign: float = 1.0
+var _face_sign: float = 0.0       # 0 = ровно на камеру, ±1 = лёгкий доворот
 var _rage_btn: Button = null
 
 
@@ -142,26 +144,37 @@ func _build() -> void:
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_hint.size = Vector2(vp.x - 40.0, 60.0)
 	_hint.add_theme_font_override("font", BunkerUI.font_body())
-	_hint.add_theme_font_size_override("font_size", 12)
-	_hint.add_theme_color_override("font_color", BunkerUI.TEXT_DIM)
+	# читаемость: тусклый 12pt на чёрном владельец не увидел («ярости нет»)
+	_hint.add_theme_font_size_override("font_size", 13)
+	_hint.add_theme_color_override("font_color", Color(0.85, 0.8, 0.68))
 	add_child(_hint)
 
-	# тач: кнопка ярости (ПК — правая кнопка мыши)
-	if DisplayServer.is_touchscreen_available():
-		_rage_btn = Button.new()
-		_rage_btn.text = Loc.t("uley.rage")
-		_rage_btn.anchor_left = 1.0
-		_rage_btn.anchor_right = 1.0
-		_rage_btn.anchor_top = 1.0
-		_rage_btn.anchor_bottom = 1.0
-		_rage_btn.offset_left = -130
-		_rage_btn.offset_right = -26
-		_rage_btn.offset_top = -120
-		_rage_btn.offset_bottom = -30
-		_rage_btn.toggle_mode = true
-		BunkerUI.style_button(_rage_btn, "danger", 16)
-		_rage_btn.toggled.connect(func(on: bool): _rage = on)
-		add_child(_rage_btn)
+	# кнопка ЯРОСТЬ: на ВСЕХ платформах (на ПК её не было, ярость
+	# существовала только невидимым зажатием ПКМ — владелец её «не нашёл»)
+	_rage_btn = Button.new()
+	_rage_btn.text = Loc.t("uley.rage")
+	_rage_btn.anchor_left = 1.0
+	_rage_btn.anchor_right = 1.0
+	_rage_btn.anchor_top = 1.0
+	_rage_btn.anchor_bottom = 1.0
+	_rage_btn.offset_left = -130
+	_rage_btn.offset_right = -26
+	_rage_btn.offset_top = -120
+	_rage_btn.offset_bottom = -30
+	_rage_btn.toggle_mode = true
+	BunkerUI.style_button(_rage_btn, "danger", 16)
+	_rage_btn.toggled.connect(func(on: bool):
+		_rage_btn_on = on
+		_rage_update())
+	add_child(_rage_btn)
+
+
+## Ярость = ПКМ зажата ИЛИ кнопка включена. Кнопка всегда отражает итог.
+func _rage_update() -> void:
+	_rage = _rage_key or _rage_btn_on
+	if _rage_btn != null and is_instance_valid(_rage_btn):
+		_rage_btn.set_pressed_no_signal(_rage)
+		_rage_btn.modulate = Color(1.3, 0.9, 0.9) if _rage else Color.WHITE
 
 
 ## Живая Химера: 3D-риг в SubViewport-окошке поверх точки игрока
@@ -200,7 +213,9 @@ func _make_rig_player() -> void:
 	if aabb.size.y > 0.01:
 		var s := 2.4 / aabb.size.y
 		rig.scale = Vector3(s, s, s)
-	rig.rotation.y = PI
+	# нос к камере (она на +Z): базовый yaw 0. PI разворачивал модель задом
+	# (баг-отчёт владельца — «химера жопу показывает»)
+	rig.rotation.y = 0.0
 	svc.position = _player_pos - svc.size * 0.5
 	_arena.add_child(svc)
 	_player.visible = false   # карточка-фолбэк прячется, живёт риг
@@ -282,7 +297,9 @@ func _update_rig(delta: float) -> void:
 		dir_sign = -1.0
 	if dir_sign != 0.0:
 		_face_sign = dir_sign
-	var target_yaw := PI + 0.55 * _face_sign
+	# yaw 0 = нос в камеру; минус у знака: при беге влево нос уходит влево
+	# (nose_x = sin(yaw)), в право — вправо
+	var target_yaw := -0.55 * _face_sign
 	_rig.rotation.y = lerp_angle(_rig.rotation.y, target_yaw, 6.0 * delta)
 
 
@@ -538,13 +555,15 @@ func _gui_input(ev: InputEvent) -> void:
 			if _jump_cd <= 0.0:
 				_do_jump()
 		elif ev.button_index == MOUSE_BUTTON_RIGHT:
-			_rage = ev.pressed   # ярость: зажатие ПКМ (над ареной — теперь доходит)
+			_rage_key = ev.pressed   # ярость: зажатие ПКМ (над ареной — теперь доходит)
+			_rage_update()
 		elif ev.button_index == MOUSE_BUTTON_LEFT and not ev.pressed:
 			# на таче эмулированный LMB-release от пальца движения ярость
 			# (кнопку) не трогает; на ПК сброс оставлен как был
 			if not DisplayServer.is_touchscreen_available() \
 					and not Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
-				_rage = false
+				_rage_key = false
+				_rage_update()
 	elif ev is InputEventMouseMotion:
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			_input_point = _arena_pos(ev.position)
@@ -589,7 +608,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _over:
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
-		_rage = event.pressed
+		_rage_key = event.pressed
+		_rage_update()
 
 
 func _do_jump() -> void:

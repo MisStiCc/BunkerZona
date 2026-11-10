@@ -751,7 +751,7 @@ const STRINGS := {
         "uley.caller": {"ru": "будка", "en": "caller"},
         "uley.rage": {"ru": "ЯРОСТЬ", "en": "RAGE"},
         "uley.rage_on": {"ru": "ярость", "en": "rage"},
-        "uley.hint": {"ru": "ТЕЛЕФОН: держи палец — химера бежит за ним · тап — прыжок-удар · ЯРОСТЬ — кнопка справа (жжёт HP) · Грызи будку ⛏ — медики зовут подкрепление. ПК: WASD — бег · клик — прыжок · зажать ПКМ — ЯРОСТЬ", "en": "PHONE: hold finger - the chimera runs after it · tap - leap strike · RAGE - button on the right (drains HP) · Chew the caller - medics summon backup. PC: WASD - run · click - leap · hold RMB - RAGE"},
+        "uley.hint": {"ru": "ТЕЛЕФОН: держи палец — химера бежит за ним · тап — прыжок-удар · ЯРОСТЬ — кнопка справа (жжёт HP) · Грызи будку ⛏ — медики зовут подкрепление. ПК: WASD — бег · клик — прыжок · зажми ПКМ или кнопку ЯРОСТЬ — ярость", "en": "PHONE: hold finger - the chimera runs after it · tap - leap strike · RAGE - button on the right (drains HP) · Chew the caller - medics summon backup. PC: WASD - run · click - leap · hold RMB or the RAGE button - rage"},
         "uley.room_clear": {"ru": "КОМНАТА %d ЗАЧИЩЕНА", "en": "ROOM %d CLEARED"},
         "uley.blessing": {"ru": "Зона дарует благословение", "en": "The Zone grants a blessing"},
         "uley.bless_dmg": {"ru": "Клык Зоны: +25% урона", "en": "Zone Fang: +25% damage"},

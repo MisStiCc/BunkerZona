@@ -18,7 +18,11 @@ static var FORCE_EVENT: String = ""   # чек-лист релиза: пусто
 ## мини-играми независимо от календаря (руками протестировать каждую).
 ## Только в dev-сборках (OS.is_debug_build) — тот же паттерн, что у
 ## FORCE_EVENT и П0: в релизный АПК тест-стенд попасть не может.
-static var TEST_STAND: bool = OS.is_debug_build()
+## ДЕВ-ФАЗА (команда владельца 10.11: «мы в релиз ещё не вышли»):
+## стенд ивентов и все тестовые ручки доступны и в экспортных сборках.
+## К РЕЛИЗУ ДЛЯ ИГРОКОВ: поставить false (одна строка, как FORCE_EMULATE).
+const DEV_PHASE: bool = true
+static var TEST_STAND: bool = OS.is_debug_build() or DEV_PHASE
 
 # 13 слотов полугодия (id мини-игры)
 const SCHEDULE := ["zharva", "uley", "labyrinth", "chain", "zharva2",
