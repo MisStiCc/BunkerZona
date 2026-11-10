@@ -114,6 +114,15 @@ func _build() -> void:
 func _refresh() -> void:
 	for c in _body.get_children():
 		c.queue_free()
+	# Фон гильдии (пак guild_bg_art, 11.11) на обзор/босс/чат; у магазина
+	# свой витринный фон - он добавится страницей поверх и закроет общий
+	if _page != 3 and ResourceLoader.exists("res://assets/ui/guild/guild_bg.png"):
+		var bg := TextureRect.new()
+		bg.texture = load("res://assets/ui/guild/guild_bg.png")
+		bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		bg.stretch_mode = TextureRect.STRETCH_SCALE
+		bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_body.add_child(bg)
 	for c in _tabs_box.get_children():
 		c.queue_free()
 	var tabs := [
