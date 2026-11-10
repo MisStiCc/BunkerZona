@@ -38,6 +38,15 @@ const PANEL_MAX_W := 960.0
 func _ready():
     panel_name = "ResultPanel"
     continue_button.pressed.connect(_on_continue_pressed)
+    # Фон итогов (11.11): дощатая мастерская - серия склада/повышения
+    if ResourceLoader.exists("res://assets/ui/lab/storage_bg.png"):
+        var rbg := TextureRect.new()
+        rbg.texture = load("res://assets/ui/lab/storage_bg.png")
+        rbg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+        rbg.stretch_mode = TextureRect.STRETCH_SCALE
+        rbg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        panel_box.add_child(rbg)
+        panel_box.move_child(rbg, 0)
     _build_rows_scroll()
     _build_banner()
 
