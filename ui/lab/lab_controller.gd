@@ -3108,6 +3108,16 @@ func _build_upgrade_dialog():
 		panel.offset_right = 240.0
 		panel.offset_bottom = 210.0
 		up_panel.add_child(panel)
+		# Фон окна повышения (11.11): дощатая мастерская (тот же пак, что у
+		# склада) - окно было голым StyleBox по умолчанию
+		if ResourceLoader.exists("res://assets/ui/lab/storage_bg.png"):
+				var up_bg := TextureRect.new()
+				up_bg.texture = load("res://assets/ui/lab/storage_bg.png")
+				up_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+				up_bg.stretch_mode = TextureRect.STRETCH_SCALE
+				up_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				panel.add_child(up_bg)
+				panel.move_child(up_bg, 0)
 
 		up_title = Label.new()
 		up_title.position = Vector2(20, 12)
@@ -5812,6 +5822,110 @@ func _make_chest_tile(tier: int) -> Control:
 
 		# Один клик забирает сундук (премиум переехал в свой ряд плиток)
 		if enough and not claimed:
+				tile.pressed.connect(_on_tile_pressed.bind(tier))
+		tile.mouse_entered.connect(_play_hover_sound)
+		return tile
+
+
+## Золотая плитка ПРЕМИУМ-ряда (11.11.2026): свой ряд под бесплатными
+## сундуками, общий скролл — колонки ступеней совпадают. Широта 148 как
+## у сундуков, ниже ростом: верхняя зона — СЛОТ ПОД ГРАФИКУ (арты
+## эксклюзивов/косметики лягут сюда без переделки), низ — сводка и
+## состояние. Клик: нет пропуска — магазин (CTA); есть — забор ступени
+## (_on_tile_pressed разруливает сундук+премиум / только премиум).
+func _make_prem_tile(tier: int) -> Control:
+		var prem: Dictionary = StoreData.premium_reward(tier, _tp_cycle)
+		var prem_claimed: bool = _tp_owned.has("prem_%d_%d" % [_tp_cycle, tier])
+		var milestone: bool = StoreData.PASS_PREMIUM.has(tier)
+		var enough := Prog.track_points() >= tier * Prog.TIER_COST
+		var gold := Color(1.0, 0.72, 0.25)
+		var tile := Button.new()
+		tile.custom_minimum_size = Vector2(148, 164)
+		var sb := StyleBoxFlat.new()
+		sb.set_corner_radius_all(10)
+		sb.set_border_width_all(2 if milestone else 1)
+		sb.content_margin_left = 8.0
+		sb.content_margin_right = 8.0
+		sb.content_margin_top = 6.0
+		sb.content_margin_bottom = 6.0
+		if not _tp_pass:
+				sb.bg_color = Color(0.09, 0.08, 0.06)
+				sb.border_color = Color(gold, 0.4)
+		elif prem_claimed:
+				sb.bg_color = Color(0.07, 0.07, 0.06)
+				sb.border_color = Color(gold, 0.45)
+		elif milestone:
+				sb.bg_color = Color(gold.r, gold.g, gold.b, 0.22)
+				sb.border_color = gold
+		else:
+				sb.bg_color = Color(gold.r, gold.g, gold.b, 0.12)
+				sb.border_color = Color(gold, 0.8)
+		tile.add_theme_stylebox_override("normal", sb)
+		var sbh: StyleBoxFlat = sb.duplicate()
+		sbh.bg_color = Color(gold.r, gold.g, gold.b, 0.3)
+		tile.add_theme_stylebox_override("hover", sbh)
+		tile.add_theme_stylebox_override("pressed", sbh)
+		var v := VBoxContainer.new()
+		v.set_anchors_preset(Control.PRESET_FULL_RECT)
+		v.add_theme_constant_override("separation", 2)
+		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tile.add_child(v)
+		var num := Label.new()
+		num.text = "%d ★" % tier
+		num.add_theme_font_override("font", BunkerUI.font_mono())
+		num.add_theme_font_size_override("font_size", 12)
+		num.add_theme_color_override("font_color", gold if _tp_pass else Color(gold, 0.6))
+		num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(num)
+		# ==== СЛОТ ГРАФИКИ (резерв под арты наград) ====
+		var art := CenterContainer.new()
+		art.custom_minimum_size = Vector2(0, 52)
+		art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		v.add_child(art)
+		if milestone:
+				# пока нет арта — крупный знак ступени; замена на TextureRect
+				# по факту поставки (assets/ui/pass/) без правки остального
+				var glyph := Label.new()
+				glyph.text = "✦"
+				glyph.add_theme_font_override("font", BunkerUI.font_title())
+				glyph.add_theme_font_size_override("font_size", 30)
+				glyph.add_theme_color_override("font_color",
+						gold if _tp_pass and not prem_claimed else Color(gold, 0.5))
+				art.add_child(glyph)
+		var name_l := Label.new()
+		name_l.text = _prem_summary(prem)
+		name_l.add_theme_font_override("font", BunkerUI.font_body())
+		name_l.add_theme_font_size_override("font_size", 11)
+		name_l.add_theme_color_override("font_color",
+				BunkerUI.TEXT_BRIGHT if _tp_pass else BunkerUI.TEXT_FAINT)
+		name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		name_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		v.add_child(name_l)
+		var sp := Control.new()
+		sp.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		v.add_child(sp)
+		var st := Label.new()
+		if not _tp_pass:
+				st.text = "🔒 ПРОПУСК"
+				st.add_theme_color_override("font_color", Color(gold, 0.65))
+		elif prem_claimed:
+				st.text = "✓ ЗАБРАНО"
+				st.add_theme_color_override("font_color", BunkerUI.TEXT_FAINT)
+		elif enough:
+				st.text = "✦ ГОТОВО"
+				st.add_theme_color_override("font_color", gold)
+		else:
+				st.text = "· · ·"
+				st.add_theme_color_override("font_color", BunkerUI.TEXT_FAINT)
+		st.add_theme_font_override("font", BunkerUI.font_mono())
+		st.add_theme_font_size_override("font_size", 10)
+		st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(st)
+		if not _tp_pass:
+				tile.pressed.connect(_on_store_pressed)
+		else:
 				tile.pressed.connect(_on_tile_pressed.bind(tier))
 		tile.mouse_entered.connect(_play_hover_sound)
 		return tile
