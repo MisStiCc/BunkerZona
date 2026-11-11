@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://panels_sweep_t1"]
+
+[ext_resource type="Script" path="res://inbox/fx_test/test_panels_sweep.gd" id="1"]
+
+[node name="PanelsSweepTest" type="Node"]
+script = ExtResource("1")

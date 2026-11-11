@@ -1,0 +1,92 @@
+# inbox/fx_test/test_panels_sweep.gd
+# КАДРОВЫЙ ПРОХОД: лаба + все панели/оверлеи, кадр каждой в C:/tmp/panels/.
+# Ничего не ломает: сейв под замком, панели открываются/закрываются нодами.
+extends Node
+
+const SHOTS := [
+	["farm", "FarmPanel"], ["gallery", "GalleryPanel"], ["arena", "ArenaPanel"],
+	["gates", "GatesPanel"], ["defense", "DefensePanel"], ["tasks", "TasksPanel"],
+]
+
+func _ready() -> void:
+	await get_tree().create_timer(1.2).timeout
+	var gm = get_tree().get_first_node_in_group("game_manager")
+	gm.current_save_data = load("res://data/save_data.gd").new()
+	gm.save_locked = true
+	var lab: Node = load("res://scenes/lab/lab.tscn").instantiate()
+	add_child(lab)
+	await get_tree().create_timer(2.2).timeout
+	DirAccess.make_dir_recursive_absolute("C:/tmp/panels")
+	# убрать перекрывашки: онбординг и календарь входа
+	for ch in lab.get_children():
+		if ch.get_script() != null and str(ch.get_script().resource_path).ends_with("onboarding_overlay.gd"):
+			ch.visible = false
+	var cal: Control = lab.get_node_or_null("CalendarPopup")
+	if cal != null:
+		cal.visible = false
+	# 1) обычные панели-контролы
+	for pair in SHOTS:
+		var n: Control = lab.get_node_or_null(pair[1])
+		if n == null:
+			print("SKIP ", pair[0], " (нет узла)")
+			continue
+		n.visible = true
+		await get_tree().create_timer(0.35).timeout
+		await _shot("panel_" + pair[0])
+		n.visible = false
+	# 2) кодовые оверлеи с open()
+	# mail
+	if lab.has_method("_on_mail_pressed"):
+		lab._on_mail_pressed()
+		await get_tree().create_timer(0.35).timeout
+		await _shot("ov_mail")
+		if lab.get("mail_overlay") != null:
+			lab.mail_overlay.close()
+	if lab.has_method("_on_lab_storage_pressed"):
+		lab._on_lab_storage_pressed()
+		await get_tree().create_timer(0.35).timeout
+		await _shot("ov_storage")
+		if lab.get("_storage_panel") != null and lab._storage_panel.has_method("close"):
+			lab._storage_panel.close()
+	if lab.has_method("_on_hunt_calendar_pressed"):
+		lab._on_hunt_calendar_pressed()
+		await get_tree().create_timer(0.35).timeout
+		await _shot("ov_huntcal")
+		if lab.get("_hunt_calendar") != null and lab._hunt_calendar.has_method("close"):
+			lab._hunt_calendar.close()
+	if lab.has_method("_on_guild_pressed"):
+		lab._on_guild_pressed()
+		await get_tree().create_timer(0.35).timeout
+		await _shot("ov_guild")
+		if lab.get("_guild_overlay") != null and lab._guild_overlay.has_method("close"):
+			lab._guild_overlay.close()
+	if lab.has_method("_on_codex_pressed"):
+		lab._on_codex_pressed()
+		await get_tree().create_timer(0.35).timeout
+		await _shot("ov_codex")
+		if lab.get("_codex") != null and lab._codex.has_method("close"):
+			lab._codex.close()
+	# 3) сценарные: настройки и магазин
+	if lab.has_node("SettingsScreen"):
+		lab.get_node("SettingsScreen").visible = true
+		await get_tree().create_timer(0.3).timeout
+		await _shot("scene_settings")
+		lab.get_node("SettingsScreen").visible = false
+	if lab.has_node("ShopPanel"):
+		lab.get_node("ShopPanel").visible = true
+		await get_tree().create_timer(0.3).timeout
+		await _shot("scene_shop")
+		lab.get_node("ShopPanel").visible = false
+	if lab.has_node("ResultPanel"):
+		lab.get_node("ResultPanel").visible = true
+		await get_tree().create_timer(0.3).timeout
+		await _shot("scene_result")
+		lab.get_node("ResultPanel").visible = false
+	print("SWEEP_DONE")
+	get_tree().quit()
+
+func _shot(tag: String) -> void:
+	await RenderingServer.frame_post_draw
+	var img := get_viewport().get_texture().get_image()
+	img.save_png("C:/tmp/panels/%s.png" % tag)
+	print("SHOT ", tag)

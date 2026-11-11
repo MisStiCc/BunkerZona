@@ -4177,6 +4177,15 @@ func _build_arena_ui():
 		bg.color = Color(0.023, 0.033, 0.018, 0.985)
 		arena_panel.add_child(bg)
 
+		# Фон-арт (11.11): arena neon-cyan
+		if ResourceLoader.exists("res://assets/ui/neon/panel_cyan.png"):
+				var pbg_ArenaPanel := TextureRect.new()
+				pbg_ArenaPanel.texture = load("res://assets/ui/neon/panel_cyan.png")
+				pbg_ArenaPanel.set_anchors_preset(Control.PRESET_FULL_RECT)
+				pbg_ArenaPanel.stretch_mode = TextureRect.STRETCH_SCALE
+				pbg_ArenaPanel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				arena_panel.add_child(pbg_ArenaPanel)
+
 		var root := VBoxContainer.new()
 		root.set_anchors_preset(Control.PRESET_FULL_RECT)
 		root.offset_left = 30
@@ -4919,6 +4928,15 @@ func _build_defense_ui():
 		bg.color = Color(0.028, 0.022, 0.014, 0.97)
 		defense_panel.add_child(bg)
 
+		# Фон-арт (11.11): defense neon-cyan
+		if ResourceLoader.exists("res://assets/ui/neon/panel_cyan.png"):
+				var pbg_DefensePanel := TextureRect.new()
+				pbg_DefensePanel.texture = load("res://assets/ui/neon/panel_cyan.png")
+				pbg_DefensePanel.set_anchors_preset(Control.PRESET_FULL_RECT)
+				pbg_DefensePanel.stretch_mode = TextureRect.STRETCH_SCALE
+				pbg_DefensePanel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				defense_panel.add_child(pbg_DefensePanel)
+
 		var root := VBoxContainer.new()
 		root.set_anchors_preset(Control.PRESET_FULL_RECT)
 		root.offset_left = 60
@@ -5092,6 +5110,15 @@ func _build_gates_ui():
 		bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 		bg.color = Color(0.028, 0.022, 0.014, 0.99)
 		gates_panel.add_child(bg)
+
+		# Фон-арт (11.11): gates neon-purple
+		if ResourceLoader.exists("res://assets/ui/neon/panel_purple.png"):
+				var pbg_GatesPanel := TextureRect.new()
+				pbg_GatesPanel.texture = load("res://assets/ui/neon/panel_purple.png")
+				pbg_GatesPanel.set_anchors_preset(Control.PRESET_FULL_RECT)
+				pbg_GatesPanel.stretch_mode = TextureRect.STRETCH_SCALE
+				pbg_GatesPanel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				gates_panel.add_child(pbg_GatesPanel)
 
 		var root := VBoxContainer.new()
 		root.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -5353,6 +5380,15 @@ func _build_tasks_ui():
 		bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 		bg.color = Color(0.023, 0.033, 0.018, 0.985)
 		tasks_panel.add_child(bg)
+
+		# Фон-арт (11.11): tasks terminal
+		if ResourceLoader.exists("res://assets/ui/lab/profile_bg.png"):
+				var pbg_TasksPanel := TextureRect.new()
+				pbg_TasksPanel.texture = load("res://assets/ui/lab/profile_bg.png")
+				pbg_TasksPanel.set_anchors_preset(Control.PRESET_FULL_RECT)
+				pbg_TasksPanel.stretch_mode = TextureRect.STRETCH_SCALE
+				pbg_TasksPanel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				tasks_panel.add_child(pbg_TasksPanel)
 
 		var root := VBoxContainer.new()
 		root.set_anchors_preset(Control.PRESET_FULL_RECT)
