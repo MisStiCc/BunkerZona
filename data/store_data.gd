@@ -51,11 +51,18 @@ const PRODUCTS := {
 ## ступени богаче бесплатного сундука над ним - всё что в сундуке, плюс
 ## сверху косметика/жетон-титул и больше круток. Проверено симуляцией
 ## 30 ступеней x 4 цикла: премиум >= сундук по био и круткам везде.
+## Добор 11.11.2026: на милстоунах 10/20/30 премиум несёт и ЭКСКЛЮЗИВЫ
+## (excl_mut/excl_art - флаги, не масштабируются) со сдвинутой ротацией:
+## бесплатный чёрный ящик без пропуска оставался коллекционным джекпотом,
+## платная полоса выглядела беднее в единственном измерении - коллекции.
 const PASS_PREMIUM := {
 	5: {"cos_frame": "frame_season", "rolls_mut": 5, "rolls_art": 3, "bio": 30000.0},
-	10: {"cos_avatar": "avatar_season", "rolls_mut": 6, "rolls_art": 4, "bio": 40000.0},
-	20: {"cos_title": "title_season", "rolls_mut": 8, "rolls_art": 6, "bio": 80000.0},
-	30: {"cos_set": "season_full", "rolls_mut": 15, "rolls_art": 10, "bio": 200000.0},
+	10: {"cos_avatar": "avatar_season", "rolls_mut": 6, "rolls_art": 4, "bio": 40000.0,
+		"excl_mut": true, "excl_art": true},
+	20: {"cos_title": "title_season", "rolls_mut": 8, "rolls_art": 6, "bio": 80000.0,
+		"excl_mut": true, "excl_art": true},
+	30: {"cos_set": "season_full", "rolls_mut": 15, "rolls_art": 10, "bio": 200000.0,
+		"excl_mut": true, "excl_art": true, "excl_choice": 1},
 }
 # Шаг чередования рядов 1-9/11-19/21-29: цикл из трёх наград. Правило:
 # >= чёрного сундука ступени (3+3+600 био базово) + бонус сверху.
@@ -112,6 +119,38 @@ static func premium_reward(tier: int, cycle: int = 1) -> Dictionary:
 	if prem.has("rolls_art"):
 		prem["rolls_art"] = int(ceil(float(prem["rolls_art"]) * mult))
 	return prem
+
+
+## Цикл ротации для ЭКСКЛЮЗИВОВ премиум-милстоунов: сдвинут на +1 от
+## текущего. Бесплатный чёрный ящик ступени берёт exclusive_for_milestone
+## (cycle), премиум той же ступени - (cycle + 1): пулы стандартных (15) и
+## аномалий (3) > 1, легендарки (2) тоже - премиум несёт СОСЕДНИЙ
+## экземпляр ротации, никогда не дубль бесплатного.
+static func premium_exclusive_cycle(cycle: int) -> int:
+	return maxi(int(cycle), 1) + 1
+
+
+## ЧИСТЫЕ ДАННЫЕ эксклюзивов премиум-милстоуна ступени (без грантов):
+## {mut_type, mut_name, art_type, art_name} - грант делает вызывающий
+## (claim_tier / ЗАБРАТЬ ВСЁ), чтобы логика выдачи не расходилась.
+static func premium_exclusives(tier: int, cycle: int) -> Dictionary:
+	var prem: Dictionary = premium_reward(tier, cycle)
+	if not (prem.has("excl_mut") or prem.has("excl_art")):
+		return {}
+	var ex_cycle: int = premium_exclusive_cycle(cycle)
+	var ms: int = int(tier / 10.0)
+	var out: Dictionary = {}
+	if prem.has("excl_mut"):
+		var ex: Dictionary = GachaData.exclusive_for_milestone(ex_cycle, ms)
+		if not ex.is_empty():
+			out["mut_type"] = str(ex["type"])
+			out["mut_name"] = str(ex["name"])
+	if prem.has("excl_art"):
+		var ax: Dictionary = GachaData.exclusive_anomaly_for_milestone(ex_cycle, ms)
+		if not ax.is_empty():
+			out["art_type"] = str(ax["type"])
+			out["art_name"] = str(ax["name"])
+	return out
 
 
 ## Премиум ступени пройден, но ещё не забран (трек/кнопка ЗАБРАТЬ ВСЁ)

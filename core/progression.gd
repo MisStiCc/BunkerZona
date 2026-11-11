@@ -469,6 +469,28 @@ func claim_tier(tier: int) -> Dictionary:
 										gm_p.grant_anomaly_rolls(int(prem["rolls_art"]), "пропуск сезона")
 								if float(prem.get("bio", 0.0)) > 0.0 and gm_p.get_lab_data():
 										gm_p.get_lab_data().biomass += float(prem["bio"])
+								# Эксклюзивы милстоунов 10/20/30: ротация сдвинута
+								# на +1 цикл (StoreData.premium_exclusives) -
+								# премиум несёт СОСЕДНИЙ экземпляр, не дубль
+								# бесплатного чёрного ящика той же ступени.
+								# Имена/новизну кладём в prem - читает тост трека.
+								var exs: Dictionary = StoreData.premium_exclusives(tier, track_cycle())
+								if exs.has("mut_type"):
+										var ex_res: Dictionary = gm_p.grant_exclusive_mutant(str(exs["mut_type"]))
+										if not ex_res.is_empty():
+												prem["ex_mut_name"] = str(exs["mut_name"])
+												prem["ex_mut_new"] = str(ex_res.get("status", "new")) == "new"
+								if exs.has("art_type"):
+										var ax_res: Dictionary = gm_p.grant_exclusive_anomaly(str(exs["art_type"]))
+										if not ax_res.is_empty():
+												prem["ex_an_name"] = str(exs["art_name"])
+												prem["ex_an_new"] = str(ax_res.get("status", "new")) == "new"
+								# Сундук ВЫБОРА эксклюза (30-я): на СКЛАД, тот же
+								# товар что excl_choice за деньги - открывается
+								# там с настоящим выбором
+								if int(prem.get("excl_choice", 0)) > 0 and gm_p.get_lab_data():
+										var lab_p = gm_p.get_lab_data()
+										lab_p.storage["excl_choice"] = int(lab_p.storage.get("excl_choice", 0)) + int(prem["excl_choice"])
 						for cos_key in ["cos_frame", "cos_avatar", "cos_title", "cos_set"]:
 								if prem.has(cos_key) and _save():
 										_save().owned["cos_" + str(prem[cos_key])] = true
