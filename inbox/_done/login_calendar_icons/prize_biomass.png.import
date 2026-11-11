@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2pcmrtm2rirw"
-path="res://.godot/imported/prize_biomass.png-35d0877bbb6caa1278a7e9d57a743952.ctex"
+path="res://.godot/imported/prize_biomass.png-75ded894ac715f1625a44f51a9c561e1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/login_calendar_icons/prize_biomass.png"
-dest_files=["res://.godot/imported/prize_biomass.png-35d0877bbb6caa1278a7e9d57a743952.ctex"]
+source_file="res://inbox/_done/login_calendar_icons/prize_biomass.png"
+dest_files=["res://.godot/imported/prize_biomass.png-75ded894ac715f1625a44f51a9c561e1.ctex"]
 
 [params]
 

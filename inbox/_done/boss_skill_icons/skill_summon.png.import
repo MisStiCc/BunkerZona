@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d8rvpfilfrbm"
-path="res://.godot/imported/skill_summon.png-22d77f07bf60923f657d7288ccd6ec3b.ctex"
+path="res://.godot/imported/skill_summon.png-a47bd6348560a3b49813e4b1b4a85772.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/boss_skill_icons/skill_summon.png"
-dest_files=["res://.godot/imported/skill_summon.png-22d77f07bf60923f657d7288ccd6ec3b.ctex"]
+source_file="res://inbox/_done/boss_skill_icons/skill_summon.png"
+dest_files=["res://.godot/imported/skill_summon.png-a47bd6348560a3b49813e4b1b4a85772.ctex"]
 
 [params]
 

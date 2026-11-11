@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bt6ljwvt6eapy"
-path="res://.godot/imported/skill_quake.png-e6a52a5b70752eb6c996e540900ea49c.ctex"
+path="res://.godot/imported/skill_quake.png-ef453e2b9c9464dc2a663d9b1521d0d2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/boss_skill_icons/skill_quake.png"
-dest_files=["res://.godot/imported/skill_quake.png-e6a52a5b70752eb6c996e540900ea49c.ctex"]
+source_file="res://inbox/_done/boss_skill_icons/skill_quake.png"
+dest_files=["res://.godot/imported/skill_quake.png-ef453e2b9c9464dc2a663d9b1521d0d2.ctex"]
 
 [params]
 

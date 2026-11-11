@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3xhys67fmy4t"
-path="res://.godot/imported/skill_vampiric.png-e22a7fb34896c3c551a554a949987f0a.ctex"
+path="res://.godot/imported/skill_vampiric.png-f8d54934ac607ae81a9e3153da0d1143.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/boss_skill_icons/skill_vampiric.png"
-dest_files=["res://.godot/imported/skill_vampiric.png-e22a7fb34896c3c551a554a949987f0a.ctex"]
+source_file="res://inbox/_done/boss_skill_icons/skill_vampiric.png"
+dest_files=["res://.godot/imported/skill_vampiric.png-f8d54934ac607ae81a9e3153da0d1143.ctex"]
 
 [params]
 
