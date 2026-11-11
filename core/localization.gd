@@ -723,6 +723,7 @@ const STRINGS := {
         "evt.time_left": {"ru": "до конца ивента: %d дн.", "en": "event ends in %d days"},
         "evt.score_line": {"ru": "Счёт ивента: %d · рекорд партии: %d", "en": "Event score: %d · best run: %d"},
         "evt.shards_line": {"ru": "◆ Осколки Зоны: %d", "en": "◆ Zone Shards: %d"},
+        "evt.shard_cap": {"ru": "За день: {n}/{cap} - кап, осколки копятся завтра", "en": "Today: {n}/{cap} - cap reached, shards resume tomorrow"},
         "evt.play": {"ru": "▶ ИГРАТЬ", "en": "▶ PLAY"},
         "evt.back_hub": {"ru": "К СОБЫТИЮ", "en": "BACK TO EVENT"},
         "evt.milestones": {"ru": "ВЕХИ", "en": "MILESTONES"},

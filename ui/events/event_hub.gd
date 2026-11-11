@@ -14,6 +14,7 @@ var _desc: Label
 var _time: Label
 var _score: Label
 var _shards: Label
+var _shards_cap: Label
 var _list: VBoxContainer
 var _shop_list: VBoxContainer
 var _mile_page: Control
@@ -155,8 +156,14 @@ func _build() -> void:
 	_shards = Label.new()
 	_shards.add_theme_font_override("font", BunkerUI.font_mono())
 	_shards.add_theme_font_size_override("font_size", 14)
+	# Плашка дневного капа (D27, хвост 11.11): «за день: N/120»
+	_shards_cap = Label.new()
+	_shards_cap.add_theme_font_override("font", BunkerUI.font_mono())
+	_shards_cap.add_theme_font_size_override("font_size", 12)
+	_shards_cap.add_theme_color_override("font_color", BunkerUI.TEXT_DIM)
 	_shards.add_theme_color_override("font_color", Color(0.55, 0.85, 0.95))
 	shards_row.add_child(_shards)
+	add_child(_shards_cap)
 
 	_play_btn = Button.new()
 	_play_btn.text = Loc.t("evt.play")
@@ -229,6 +236,10 @@ func _refresh() -> void:
 	_score.text = Loc.t("evt.score_line") % [int(es.get("score", 0)), int(es.get("best", 0))]
 	# рядом с осколками стоит виньетка-кристалл — ◆ из строки убираем
 	_shards.text = Loc.t("evt.shards_line").replace("◆ ", "") % int(es.get("shards", 0))
+	if _shards_cap:
+			var today: int = int(es.get("shards_today", 0))
+			_shards_cap.text = Loc.t("evt.shard_cap", {"n": mini(today, EventsData.DAILY_SHARD_CAP), "cap": EventsData.DAILY_SHARD_CAP})
+			_shards_cap.visible = today >= EventsData.DAILY_SHARD_CAP
 	_banner.texture = _art("ev_" + str(_event["base"]))
 	_banner.visible = _banner.texture != null
 	_play_btn.visible = str(_event["id"]) != "finale"
