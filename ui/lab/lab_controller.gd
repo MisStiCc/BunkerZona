@@ -31,6 +31,7 @@ signal settings_opened
 @onready var settings_button: Button = $VBox/BottomButtons/SettingsButton
 @onready var settings_screen: Control = $SettingsScreen
 @onready var settings_music_slider: HSlider = $SettingsScreen/Panel/MusicSlider
+var settings_fog_btn: Button = null
 @onready var settings_sfx_slider: HSlider = $SettingsScreen/Panel/SfxSlider
 @onready var settings_back_button: Button = $SettingsScreen/Panel/BackButton
 @onready var shop_button: Button = $VBox/BottomButtons/ShopButton
@@ -80,6 +81,19 @@ var _run_mode_button: Button
 func _ready():
 		# print("lab_controller: _ready started")
 		add_to_group("lab")
+		
+		# Ручка ДАЛЬЗОН (неон-ручка 11.11): кодом в сценную панель
+		game_manager = get_tree().get_first_node_in_group("game_manager")
+		settings_fog_btn = Button.new()
+		settings_fog_btn.text = Loc.t("settings.fog_pref") + ": " + Loc.t("settings.fog_" + str(game_manager.fog_pref if game_manager else 2))
+		settings_fog_btn.custom_minimum_size = Vector2(0, 44)
+		BunkerUI.style_button(settings_fog_btn, "steel", 14)
+		settings_fog_btn.pressed.connect(_on_fog_pref_pressed)
+		var spanel: Panel = get_node_or_null("SettingsScreen/Panel")
+		if spanel:
+				settings_fog_btn.position = Vector2(20, spanel.size.y - 96)
+				settings_fog_btn.size = Vector2(spanel.size.x - 40, 44)
+				spanel.add_child(settings_fog_btn)
 		
 		# Фон НАСТРОЕК (11.11, недостроя не оставляем): сцена лабы не даёт
 		# панели стиля - дощатая мастерская из кода
@@ -684,6 +698,24 @@ func _set_bus_volume(bus_name: String, value: float):
 		if idx >= 0:
 				AudioServer.set_bus_volume_db(idx, linear_to_db(max(value, 0.0001)))
 				AudioServer.set_bus_mute(idx, value <= 0.001)
+
+
+## Ручка дальности видимости (11.11): цикл ВЫКЛ -> СРЕДНЯЯ -> МАКС
+func _on_fog_pref_pressed() -> void:
+		_play_click_sound()
+		if game_manager == null:
+				game_manager = get_tree().get_first_node_in_group("game_manager")
+		var pref: int = int(game_manager.fog_pref) + 1 if game_manager else 2
+		if pref > 2:
+				pref = 0
+		if game_manager:
+				game_manager.fog_pref = pref
+				game_manager._save_settings()
+		var fm = get_tree().get_first_node_in_group("fog_manager")
+		if fm and fm.has_method("apply_pref"):
+				fm.apply_pref(pref)
+		if settings_fog_btn:
+				settings_fog_btn.text = Loc.t("settings.fog_pref") + ": " + Loc.t("settings.fog_" + str(pref))
 
 
 func _on_settings_back_pressed():

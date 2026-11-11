@@ -28,6 +28,29 @@ var current_density: float = 0.0
 func _ready():
 	add_to_group("fog_manager")
 	_find_camera_and_environment()
+	# Ручка дальности видимости (11.11): читаем предпочтение владельца
+	var gm = get_tree().get_first_node_in_group("game_manager")
+	if gm and "fog_pref" in gm:
+			apply_pref(int(gm.fog_pref))
+
+
+## 0=ВЫКЛ, 1=СРЕДНЯЯ (0.6x), 2=МАКС (дизайн)
+func apply_pref(pref: int) -> void:
+	pref = clampi(pref, 0, 2)
+	var mult: float = [0.0, 0.6, 1.0][pref]
+	max_density = 0.018 * mult
+	if world_environment and world_environment.environment:
+			world_environment.environment.fog_height_density = 0.07 * mult
+			if mult <= 0.0:
+					world_environment.environment.fog_enabled = false
+			else:
+					world_environment.environment.fog_enabled = true
+	enabled = mult > 0.0
+	fog_pref_applied = pref
+
+
+## Текущая применённая ручка (для UI)
+var fog_pref_applied: int = -1
 	# print("FogManager инициализирован") - ЗАКОММЕНТИРОВАНО
 
 

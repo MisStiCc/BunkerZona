@@ -36,6 +36,9 @@ const MANUAL_SLOTS = 3
 # Активный слот: 0 - автосейв, 1..3 - ручные слоты. Выбирается в настройках,
 # привязывается при загрузке слота через главное меню
 var active_save_slot: int = 0
+## Предпочтение дальности видимости (неон-ручка 11.11): 0=ВЫКЛ (тумана
+## нет), 1=СРЕДНЯЯ (0.6x), 2=МАКС (дизайн). Меняет FogManager при спавне зоны.
+var fog_pref: int = 2
 
 
 func _ready():
@@ -1047,6 +1050,7 @@ func _load_settings():
         if cfg.load(SETTINGS_PATH) == OK:
                 active_save_slot = clampi(int(cfg.get_value("game", "active_save_slot", AUTOSAVE_SLOT)), AUTOSAVE_SLOT, MANUAL_SLOTS)
                 selected_run_mode = str(cfg.get_value("game", "run_mode", "campaign"))
+                fog_pref = clampi(int(cfg.get_value("video", "fog_pref", 2)), 0, 2)
         pass # print("Активный слот сохранения: " + ("автосейв" if active_save_slot == AUTOSAVE_SLOT else str(active_save_slot)))
 
 
@@ -1054,6 +1058,7 @@ func _save_settings():
         var cfg = ConfigFile.new()
         cfg.set_value("game", "active_save_slot", active_save_slot)
         cfg.set_value("game", "run_mode", selected_run_mode)
+        cfg.set_value("video", "fog_pref", fog_pref)
         var error = cfg.save(SETTINGS_PATH)
         if error != OK:
                 pass # print("Не удалось сохранить настройки: код " + str(error))
