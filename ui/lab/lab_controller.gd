@@ -92,6 +92,16 @@ func _ready():
 				s_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 				set_panel.add_child(s_bg)
 				set_panel.move_child(s_bg, 0)
+		# Фон МАГАЗИНА ЗОНЫ (припасы для забега) - та же серия
+		var shop_scene: Panel = get_node_or_null("ShopPanel/Panel")
+		if shop_scene and ResourceLoader.exists("res://assets/ui/lab/storage_bg.png"):
+				var sh_bg := TextureRect.new()
+				sh_bg.texture = load("res://assets/ui/lab/storage_bg.png")
+				sh_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+				sh_bg.stretch_mode = TextureRect.STRETCH_SCALE
+				sh_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				shop_scene.add_child(sh_bg)
+				shop_scene.move_child(sh_bg, 0)
 		
 		_load_cover_art()
 		
