@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bm0rw2gqbolbm"
-path="res://.godot/imported/reward_rolls_art.png-da22a1f257a633b674c27b8502cb501d.ctex"
+path="res://.godot/imported/reward_rolls_art.png-fa0162895849b29f47efa7dd856963b7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/pass_rewards/rewards/reward_rolls_art.png"
-dest_files=["res://.godot/imported/reward_rolls_art.png-da22a1f257a633b674c27b8502cb501d.ctex"]
+source_file="res://inbox/_done/pass_rewards/rewards/reward_rolls_art.png"
+dest_files=["res://.godot/imported/reward_rolls_art.png-fa0162895849b29f47efa7dd856963b7.ctex"]
 
 [params]
 

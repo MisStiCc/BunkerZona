@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dlbptqp3r3jwo"
-path="res://.godot/imported/frame_gold.png-c72794fce586d86c206299ca8a3378b2.ctex"
+path="res://.godot/imported/frame_gold.png-d056b5993735b133ce43484c015e9ff2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/neon_ui_kit/frame_gold.png"
-dest_files=["res://.godot/imported/frame_gold.png-c72794fce586d86c206299ca8a3378b2.ctex"]
+source_file="res://inbox/_done/neon_ui_kit/frame_gold.png"
+dest_files=["res://.godot/imported/frame_gold.png-d056b5993735b133ce43484c015e9ff2.ctex"]
 
 [params]
 

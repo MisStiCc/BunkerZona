@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ck4l730ean4m4"
-path="res://.godot/imported/marquee_gold.png-f489c41db81e3517b81f343145eb637d.ctex"
+path="res://.godot/imported/marquee_gold.png-da521a21570d731c1dcb0f7a6ca0438e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/neon_ui_kit/marquee_gold.png"
-dest_files=["res://.godot/imported/marquee_gold.png-f489c41db81e3517b81f343145eb637d.ctex"]
+source_file="res://inbox/_done/neon_ui_kit/marquee_gold.png"
+dest_files=["res://.godot/imported/marquee_gold.png-da521a21570d731c1dcb0f7a6ca0438e.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1urd2jcccmac"
-path="res://.godot/imported/guild_card_frame.png-2e11f2cc77a433ed62cd6a518d6646f7.ctex"
+uid="uid://c75cx3d4uxvov"
+path="res://.godot/imported/vagonchik.png-d7e264f3455b68bc639e655e333a79dc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/guild_shop_art/guild_card_frame.png"
-dest_files=["res://.godot/imported/guild_card_frame.png-2e11f2cc77a433ed62cd6a518d6646f7.ctex"]
+source_file="res://inbox/mutant_wave3/card_raw_v2/vagonchik.png"
+dest_files=["res://.godot/imported/vagonchik.png-d7e264f3455b68bc639e655e333a79dc.ctex"]
 
 [params]
 

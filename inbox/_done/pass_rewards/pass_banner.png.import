@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bv47beo2x5sqi"
-path="res://.godot/imported/pass_banner.png-89ba09eb731084dbc045669d961cde2b.ctex"
+path="res://.godot/imported/pass_banner.png-08ec86c197f5bb35cbacc523af6fc0fa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/pass_rewards/pass_banner.png"
-dest_files=["res://.godot/imported/pass_banner.png-89ba09eb731084dbc045669d961cde2b.ctex"]
+source_file="res://inbox/_done/pass_rewards/pass_banner.png"
+dest_files=["res://.godot/imported/pass_banner.png-08ec86c197f5bb35cbacc523af6fc0fa.ctex"]
 
 [params]
 

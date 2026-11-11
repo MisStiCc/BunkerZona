@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ban1btj4ep272"
-path="res://.godot/imported/_review_neon.png-f7aee743c50cabe0005f746fae72f52e.ctex"
+path="res://.godot/imported/_review_neon.png-b672a27f2d8243be0d603984a367128f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/neon_ui_kit/_review_neon.png"
-dest_files=["res://.godot/imported/_review_neon.png-f7aee743c50cabe0005f746fae72f52e.ctex"]
+source_file="res://inbox/_done/neon_ui_kit/_review_neon.png"
+dest_files=["res://.godot/imported/_review_neon.png-b672a27f2d8243be0d603984a367128f.ctex"]
 
 [params]
 

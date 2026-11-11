@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cpkpiri1r2mii"
-path="res://.godot/imported/_review_banner.png-02253a2c4547b67d0d8cc6deeb6c8bb7.ctex"
+path="res://.godot/imported/_review_banner.png-e5d2c4b3708aa8f570ad8ac2204727ed.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/pass_rewards/_review_banner.png"
-dest_files=["res://.godot/imported/_review_banner.png-02253a2c4547b67d0d8cc6deeb6c8bb7.ctex"]
+source_file="res://inbox/_done/pass_rewards/_review_banner.png"
+dest_files=["res://.godot/imported/_review_banner.png-e5d2c4b3708aa8f570ad8ac2204727ed.ctex"]
 
 [params]
 

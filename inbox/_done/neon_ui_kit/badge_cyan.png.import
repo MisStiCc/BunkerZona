@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dllanwffvsa63"
-path="res://.godot/imported/badge_cyan.png-26e6a93220329ba070ec967c31f30f24.ctex"
+path="res://.godot/imported/badge_cyan.png-fff727148cc66e250d7a2c737e671c19.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/neon_ui_kit/badge_cyan.png"
-dest_files=["res://.godot/imported/badge_cyan.png-26e6a93220329ba070ec967c31f30f24.ctex"]
+source_file="res://inbox/_done/neon_ui_kit/badge_cyan.png"
+dest_files=["res://.godot/imported/badge_cyan.png-fff727148cc66e250d7a2c737e671c19.ctex"]
 
 [params]
 

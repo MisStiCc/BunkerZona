@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxeld315fcmaq"
-path="res://.godot/imported/panel_purple.png-7a31204b0c1624f9052dc3b1953da6f8.ctex"
+path="res://.godot/imported/panel_purple.png-9ca0b7e19b821539530044e7e1da95e2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/neon_ui_kit/panel_purple.png"
-dest_files=["res://.godot/imported/panel_purple.png-7a31204b0c1624f9052dc3b1953da6f8.ctex"]
+source_file="res://inbox/_done/neon_ui_kit/panel_purple.png"
+dest_files=["res://.godot/imported/panel_purple.png-9ca0b7e19b821539530044e7e1da95e2.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cahc04vh0hfgp"
-path="res://.godot/imported/banner_guild_left.png-dd4337988ed29622e9f20d3fce3d671c.ctex"
+path="res://.godot/imported/banner_guild_left.png-9f999db10f75c90717772e68410bddb8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/guild_boss_art/banner_guild_left.png"
-dest_files=["res://.godot/imported/banner_guild_left.png-dd4337988ed29622e9f20d3fce3d671c.ctex"]
+source_file="res://inbox/_done/guild_boss_art/banner_guild_left.png"
+dest_files=["res://.godot/imported/banner_guild_left.png-9f999db10f75c90717772e68410bddb8.ctex"]
 
 [params]
 

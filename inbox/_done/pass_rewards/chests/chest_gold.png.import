@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bv72yhxw63227"
-path="res://.godot/imported/chest_gold.png-61fa9696582d47b05df628fda0953f56.ctex"
+path="res://.godot/imported/chest_gold.png-3c8a4d198168e26e5fe49b94d7364a76.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/pass_rewards/chests/chest_gold.png"
-dest_files=["res://.godot/imported/chest_gold.png-61fa9696582d47b05df628fda0953f56.ctex"]
+source_file="res://inbox/_done/pass_rewards/chests/chest_gold.png"
+dest_files=["res://.godot/imported/chest_gold.png-3c8a4d198168e26e5fe49b94d7364a76.ctex"]
 
 [params]
 

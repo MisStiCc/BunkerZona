@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://rhe3adfy8ww8"
-path="res://.godot/imported/marquee_cyan.png-881cd4b068d2aa81cdf384401b7d4465.ctex"
+path="res://.godot/imported/marquee_cyan.png-87f0d937fdd4c35833462aeaf124f7b0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/neon_ui_kit/marquee_cyan.png"
-dest_files=["res://.godot/imported/marquee_cyan.png-881cd4b068d2aa81cdf384401b7d4465.ctex"]
+source_file="res://inbox/_done/neon_ui_kit/marquee_cyan.png"
+dest_files=["res://.godot/imported/marquee_cyan.png-87f0d937fdd4c35833462aeaf124f7b0.ctex"]
 
 [params]
 

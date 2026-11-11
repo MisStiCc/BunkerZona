@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2howr4socdc5"
-path="res://.godot/imported/chest_military.png-1d92f46eaf4cb6017bca0a976d82e9c1.ctex"
+path="res://.godot/imported/chest_military.png-dbe6651817741a4c88e4c3a388f1c3ff.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/pass_rewards/chests/chest_military.png"
-dest_files=["res://.godot/imported/chest_military.png-1d92f46eaf4cb6017bca0a976d82e9c1.ctex"]
+source_file="res://inbox/_done/pass_rewards/chests/chest_military.png"
+dest_files=["res://.godot/imported/chest_military.png-dbe6651817741a4c88e4c3a388f1c3ff.ctex"]
 
 [params]
 

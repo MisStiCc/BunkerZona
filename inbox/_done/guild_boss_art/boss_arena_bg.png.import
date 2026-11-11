@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d382h3mx6g7o4"
-path="res://.godot/imported/boss_arena_bg.png-375133bc98880177150e3b04e003127b.ctex"
+path="res://.godot/imported/boss_arena_bg.png-e58053944a8240a29c8923b9d2938ac4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/guild_boss_art/boss_arena_bg.png"
-dest_files=["res://.godot/imported/boss_arena_bg.png-375133bc98880177150e3b04e003127b.ctex"]
+source_file="res://inbox/_done/guild_boss_art/boss_arena_bg.png"
+dest_files=["res://.godot/imported/boss_arena_bg.png-e58053944a8240a29c8923b9d2938ac4.ctex"]
 
 [params]
 

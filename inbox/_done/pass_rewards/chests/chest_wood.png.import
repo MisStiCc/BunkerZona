@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2v6gg3cvaaul"
-path="res://.godot/imported/chest_wood.png-704ddd8a63751d8c91d38982f1fa3517.ctex"
+path="res://.godot/imported/chest_wood.png-13f90b0c33224aa55654ab46ea4329b1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/pass_rewards/chests/chest_wood.png"
-dest_files=["res://.godot/imported/chest_wood.png-704ddd8a63751d8c91d38982f1fa3517.ctex"]
+source_file="res://inbox/_done/pass_rewards/chests/chest_wood.png"
+dest_files=["res://.godot/imported/chest_wood.png-13f90b0c33224aa55654ab46ea4329b1.ctex"]
 
 [params]
 

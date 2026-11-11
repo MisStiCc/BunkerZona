@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3j35anv3uajs"
-path="res://.godot/imported/spark_gold.png-8e4301935cc05900d922f2f6b455992c.ctex"
+path="res://.godot/imported/spark_gold.png-e27329324af3448b4bd39327be819e4b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/neon_ui_kit/spark_gold.png"
-dest_files=["res://.godot/imported/spark_gold.png-8e4301935cc05900d922f2f6b455992c.ctex"]
+source_file="res://inbox/_done/neon_ui_kit/spark_gold.png"
+dest_files=["res://.godot/imported/spark_gold.png-e27329324af3448b4bd39327be819e4b.ctex"]
 
 [params]
 

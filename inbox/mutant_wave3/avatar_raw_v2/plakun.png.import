@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1rffyil2sqy0"
-path="res://.godot/imported/guild_shop_bg.png-20cfcf805d687e2a5af6528572fa75d0.ctex"
+uid="uid://b70ep5kkus5b0"
+path="res://.godot/imported/plakun.png-24a138c6102efca6d82853db462a75ea.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/guild_shop_art/guild_shop_bg.png"
-dest_files=["res://.godot/imported/guild_shop_bg.png-20cfcf805d687e2a5af6528572fa75d0.ctex"]
+source_file="res://inbox/mutant_wave3/avatar_raw_v2/plakun.png"
+dest_files=["res://.godot/imported/plakun.png-24a138c6102efca6d82853db462a75ea.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bas2ygdefb2to"
-path="res://.godot/imported/frame_cyan.png-f32f7762eb6a027c3e7b013fba97bd18.ctex"
+path="res://.godot/imported/frame_cyan.png-8288c15b85f953fc7788c1e579a813d4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/neon_ui_kit/frame_cyan.png"
-dest_files=["res://.godot/imported/frame_cyan.png-f32f7762eb6a027c3e7b013fba97bd18.ctex"]
+source_file="res://inbox/_done/neon_ui_kit/frame_cyan.png"
+dest_files=["res://.godot/imported/frame_cyan.png-8288c15b85f953fc7788c1e579a813d4.ctex"]
 
 [params]
 
