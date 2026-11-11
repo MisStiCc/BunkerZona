@@ -546,11 +546,30 @@ func _page_shop(body: Control) -> void:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 12)
 		card.add_child(row)
-		var icon_pair: Array = icon_types.get(str(sku), ["mut_dog_mutant", true])
 		var av := TextureRect.new()
-		var ap: String = GachaData.card_icon_path(str(icon_pair[0]), bool(icon_pair[1]))
-		if ResourceLoader.exists(ap):
-				av.texture = load(ap)
+		# Иконка товара: товарная из стора (пак guild_shop_art, «что купишь»)
+		# -> фолбэк на карточку гачи (icon_types, голые id)
+		var sku_icons := {
+			"rolls_mut_3": "res://assets/ui/store_icons/icon_pull.png",
+			"rolls_mut_5": "res://assets/ui/store_icons/icon_pull.png",
+			"rolls_mut_12": "res://assets/ui/store_icons/icon_pull.png",
+			"rolls_art_3": "res://assets/ui/store_icons/icon_pull.png",
+			"rolls_art_5": "res://assets/ui/store_icons/icon_pull.png",
+			"rolls_art_12": "res://assets/ui/store_icons/icon_pull.png",
+			"bio_50k": "res://assets/ui/store_icons/icon_biomass.png",
+			"bio_100k": "res://assets/ui/store_icons/icon_biomass.png",
+			"bio_500k": "res://assets/ui/store_icons/icon_biomass.png",
+			"star_feed_1": "res://assets/ui/currency/icon_sparks.png",
+			"star_feed_3": "res://assets/ui/currency/icon_sparks.png",
+			"star_feed_5": "res://assets/ui/currency/icon_sparks.png",
+			"excl_choice": "res://assets/ui/store_icons/icon_exclusive.png",
+		}
+		var icon_path := str(sku_icons.get(str(sku), ""))
+		if icon_path.is_empty() or not ResourceLoader.exists(icon_path):
+			var icon_pair: Array = icon_types.get(str(sku), ["mut_dog_mutant", true])
+			icon_path = GachaData.card_icon_path(str(icon_pair[0]), bool(icon_pair[1]))
+		if ResourceLoader.exists(icon_path):
+			av.texture = load(icon_path)
 		av.custom_minimum_size = Vector2(56, 56)
 		av.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		av.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
