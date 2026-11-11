@@ -81,6 +81,18 @@ func _ready():
 		# print("lab_controller: _ready started")
 		add_to_group("lab")
 		
+		# Фон НАСТРОЕК (11.11, недостроя не оставляем): сцена лабы не даёт
+		# панели стиля - дощатая мастерская из кода
+		var set_panel: Panel = get_node_or_null("SettingsScreen/Panel")
+		if set_panel and ResourceLoader.exists("res://assets/ui/lab/storage_bg.png"):
+				var s_bg := TextureRect.new()
+				s_bg.texture = load("res://assets/ui/lab/storage_bg.png")
+				s_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+				s_bg.stretch_mode = TextureRect.STRETCH_SCALE
+				s_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				set_panel.add_child(s_bg)
+				set_panel.move_child(s_bg, 0)
+		
 		_load_cover_art()
 		
 		# Ищем GameManager один раз при старте
