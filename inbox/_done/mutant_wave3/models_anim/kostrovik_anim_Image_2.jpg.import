@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7j0m2ca3furg"
-path="res://.godot/imported/kostrovik_anim_Image_2.jpg-87abddc15473331ae1644258f491aabd.ctex"
+path="res://.godot/imported/kostrovik_anim_Image_2.jpg-9b7aa19fad31e6991ec7f4fee89bbc63.ctex"
 metadata={
 "vram_texture": false
 }
@@ -13,8 +13,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_anim/kostrovik_anim_Image_2.jpg"
-dest_files=["res://.godot/imported/kostrovik_anim_Image_2.jpg-87abddc15473331ae1644258f491aabd.ctex"]
+source_file="res://inbox/_done/mutant_wave3/models_anim/kostrovik_anim_Image_2.jpg"
+dest_files=["res://.godot/imported/kostrovik_anim_Image_2.jpg-9b7aa19fad31e6991ec7f4fee89bbc63.ctex"]
 
 [params]
 

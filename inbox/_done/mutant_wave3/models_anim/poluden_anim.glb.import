@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dmhlj3ovqjci0"
-path="res://.godot/imported/poluden_anim.glb-496e0f325af834b1ddf332ae2aba3a66.scn"
+path="res://.godot/imported/poluden_anim.glb-4384226980b1a4e44e1c25992e4849cb.scn"
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_anim/poluden_anim.glb"
-dest_files=["res://.godot/imported/poluden_anim.glb-496e0f325af834b1ddf332ae2aba3a66.scn"]
+source_file="res://inbox/_done/mutant_wave3/models_anim/poluden_anim.glb"
+dest_files=["res://.godot/imported/poluden_anim.glb-4384226980b1a4e44e1c25992e4849cb.scn"]
 
 [params]
 

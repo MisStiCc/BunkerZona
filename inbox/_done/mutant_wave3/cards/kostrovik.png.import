@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cyftudi6lt67k"
-path="res://.godot/imported/kostrovik.png-716abf710e3023a24733507c84dd46a0.ctex"
+path="res://.godot/imported/kostrovik.png-fd4f2b940d5ece9b7a808a3b1d88a010.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/cards/kostrovik.png"
-dest_files=["res://.godot/imported/kostrovik.png-716abf710e3023a24733507c84dd46a0.ctex"]
+source_file="res://inbox/_done/mutant_wave3/cards/kostrovik.png"
+dest_files=["res://.godot/imported/kostrovik.png-fd4f2b940d5ece9b7a808a3b1d88a010.ctex"]
 
 [params]
 

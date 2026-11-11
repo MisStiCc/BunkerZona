@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://djn4onjaii7p7"
-path="res://.godot/imported/Meshy_AI_The_Rusted_Hearth_20261108_texture_normal.png-2e92d6a6940b57f323a0a5bd936bdd62.ctex"
+path="res://.godot/imported/Meshy_AI_The_Rusted_Hearth_20261108_texture_normal.png-e82c348e4bc0495c3781a8c4ca97c1eb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_raw/ВАГОНЧИК/Meshy_AI_The_Rusted_Hearth_20261108_texture_fbx/Meshy_AI_The_Rusted_Hearth_20261108_texture_normal.png"
-dest_files=["res://.godot/imported/Meshy_AI_The_Rusted_Hearth_20261108_texture_normal.png-2e92d6a6940b57f323a0a5bd936bdd62.ctex"]
+source_file="res://inbox/_done/mutant_wave3/models_raw/ВАГОНЧИК/Meshy_AI_The_Rusted_Hearth_20261108_texture_fbx/Meshy_AI_The_Rusted_Hearth_20261108_texture_normal.png"
+dest_files=["res://.godot/imported/Meshy_AI_The_Rusted_Hearth_20261108_texture_normal.png-e82c348e4bc0495c3781a8c4ca97c1eb.ctex"]
 
 [params]
 

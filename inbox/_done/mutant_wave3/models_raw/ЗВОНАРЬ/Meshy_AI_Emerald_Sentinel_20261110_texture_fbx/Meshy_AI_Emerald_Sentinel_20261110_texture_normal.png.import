@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ds5wyxpgi8yny"
-path="res://.godot/imported/Meshy_AI_Emerald_Sentinel_20261110_texture_normal.png-e3e6ecacab64b9d8041d3539baca530f.ctex"
+path="res://.godot/imported/Meshy_AI_Emerald_Sentinel_20261110_texture_normal.png-cc7b3a674265c049798bc5a896327686.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_raw/ЗВОНАРЬ/Meshy_AI_Emerald_Sentinel_20261110_texture_fbx/Meshy_AI_Emerald_Sentinel_20261110_texture_normal.png"
-dest_files=["res://.godot/imported/Meshy_AI_Emerald_Sentinel_20261110_texture_normal.png-e3e6ecacab64b9d8041d3539baca530f.ctex"]
+source_file="res://inbox/_done/mutant_wave3/models_raw/ЗВОНАРЬ/Meshy_AI_Emerald_Sentinel_20261110_texture_fbx/Meshy_AI_Emerald_Sentinel_20261110_texture_normal.png"
+dest_files=["res://.godot/imported/Meshy_AI_Emerald_Sentinel_20261110_texture_normal.png-cc7b3a674265c049798bc5a896327686.ctex"]
 
 [params]
 

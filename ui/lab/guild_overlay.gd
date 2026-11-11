@@ -31,6 +31,12 @@ func open(save) -> void:
 	GuildSys.ensure(_save)
 	_refresh()
 	_root.visible = true
+
+	# Smart-вход (неон-кит рецепт 5): панель всплывает снизу
+	for ch in _root.get_children():
+			if ch is Panel:
+					BunkerUI.popup_enter(ch)
+					break
 	var sm = get_tree().get_first_node_in_group("sound_manager")
 	if sm and sm.has_method("play_sound"):
 		sm.play_sound("guild_banner", 0.7)
@@ -249,6 +255,34 @@ func _page_overview(body: Control) -> void:
 func _page_boss(body: Control) -> void:
 	var g: Dictionary = GuildSys.ensure(_save)
 	GuildSys.ensure_week(_save, g)
+	# Арена гильд-босса (пак guild_boss_art, 11.11): фон-сцена + знамёна
+	if ResourceLoader.exists("res://assets/ui/guild/boss_arena_bg.png"):
+		var arena := TextureRect.new()
+		arena.texture = load("res://assets/ui/guild/boss_arena_bg.png")
+		arena.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		arena.stretch_mode = TextureRect.STRETCH_SCALE
+		arena.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		body.add_child(arena)
+	if ResourceLoader.exists("res://assets/ui/guild/banner_guild_left.png"):
+		var bl := TextureRect.new()
+		bl.texture = load("res://assets/ui/guild/banner_guild_left.png")
+		bl.set_anchors_preset(Control.PRESET_CENTER_LEFT)
+		bl.offset_top = -110.0
+		bl.offset_bottom = 110.0
+		bl.offset_left = 4.0
+		bl.offset_right = 94.0
+		bl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		body.add_child(bl)
+	if ResourceLoader.exists("res://assets/ui/guild/banner_guild_right.png"):
+		var br := TextureRect.new()
+		br.texture = load("res://assets/ui/guild/banner_guild_right.png")
+		br.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
+		br.offset_top = -110.0
+		br.offset_bottom = 110.0
+		br.offset_left = -94.0
+		br.offset_right = -4.0
+		br.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		body.add_child(br)
 	var v := VBoxContainer.new()
 	v.set_anchors_preset(Control.PRESET_FULL_RECT)
 	v.add_theme_constant_override("separation", 8)
@@ -265,8 +299,27 @@ func _page_boss(body: Control) -> void:
 	var prow := HBoxContainer.new()
 	prow.alignment = BoxContainer.ALIGNMENT_CENTER
 	v.add_child(prow)
-	prow.add_child(HuntCalendar.portrait(boss_id, 96.0))
+	# Портрет босса крупно (пак guild_boss_art: 220 вместо 96);
+	# призрачным боссам - лёгкое свечение
+	var bportrait := HuntCalendar.portrait(boss_id, 220.0)
+	if bportrait is TextureRect and boss_id in ["tumannitsa"]:
+			bportrait.modulate = Color(1.15, 1.1, 1.25)
+	prow.add_child(bportrait)
 	var bar := ProgressBar.new()
+	# Рамка HP (пак guild_boss_art): 9-патч золото на фиолет
+	if ResourceLoader.exists("res://assets/ui/guild/hp_frame.png"):
+			var sb_bg := StyleBoxTexture.new()
+			sb_bg.texture = load("res://assets/ui/guild/hp_frame.png")
+			sb_bg.texture_margin_left = 10.0
+			sb_bg.texture_margin_right = 10.0
+			sb_bg.texture_margin_top = 9.0
+			sb_bg.texture_margin_bottom = 9.0
+			bar.add_theme_stylebox_override("background", sb_bg)
+			var sb_fill := StyleBoxFlat.new()
+			sb_fill.bg_color = Color("e06040")
+			sb_fill.set_corner_radius_all(4)
+			bar.add_theme_stylebox_override("fill", sb_fill)
+			bar.custom_minimum_size = Vector2(0, 24)
 	bar.max_value = pool
 	bar.value = dmg
 	bar.show_percentage = false

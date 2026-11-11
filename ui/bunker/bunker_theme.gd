@@ -238,11 +238,31 @@ static func make_lamp(on: bool) -> Panel:
 
 ## kind: "primary" (зелёная 3D), "hazard" (жёлтая 3D), "danger" (красная 3D),
 ##       "steel" (плоская сталь), "ghost" (приглушённая)
+## Smart-вход попапа (неон-кит рецепт 5): плавное появление снизу
+static func popup_enter(panel: Control) -> void:
+        if panel == null:
+                return
+        panel.modulate.a = 0.0
+        var base_y: float = panel.position.y
+        panel.position.y = base_y + 24.0
+        var tw := panel.create_tween().set_parallel()
+        tw.tween_property(panel, "modulate:a", 1.0, 0.22).set_trans(Tween.TRANS_CUBIC)
+        tw.tween_property(panel, "position:y", base_y, 0.26)                 .set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
 static func style_button(btn: Button, kind: String = "steel", font_size: int = 18, big: bool = false) -> void:
         var fnt: Font = font_title() if (kind != "steel" and kind != "ghost") else font_body()
         btn.add_theme_font_override("font", fnt)
         btn.add_theme_font_size_override("font_size", font_size)
         btn.focus_mode = Control.FOCUS_NONE
+        # Живой отклик (неон-кит, 11.11: референс владельца «как на сайте»):
+        # лёгкая подсветка при наведении, мягкий возврат
+        btn.mouse_entered.connect(func():
+                var tw := btn.create_tween()
+                tw.tween_property(btn, "modulate", Color(1.18, 1.18, 1.12), 0.12))
+        btn.mouse_exited.connect(func():
+                var tw2 := btn.create_tween()
+                tw2.tween_property(btn, "modulate", Color.WHITE, 0.18))
 
         var empty := StyleBoxEmpty.new()
 

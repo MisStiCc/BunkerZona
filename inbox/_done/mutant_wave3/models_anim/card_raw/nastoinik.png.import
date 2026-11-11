@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://vttnx7h87p66"
-path="res://.godot/imported/nastoinik.png-719c69121ab508c43385568727451804.ctex"
+path="res://.godot/imported/nastoinik.png-1dd2d9ab5c658352b64b6732c6619a0c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_anim/card_raw/nastoinik.png"
-dest_files=["res://.godot/imported/nastoinik.png-719c69121ab508c43385568727451804.ctex"]
+source_file="res://inbox/_done/mutant_wave3/models_anim/card_raw/nastoinik.png"
+dest_files=["res://.godot/imported/nastoinik.png-1dd2d9ab5c658352b64b6732c6619a0c.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://de1unr8ufbvhf"
-path="res://.godot/imported/_review_wave3_models.png-2343aeea384c5405658962f53ba89211.ctex"
+path="res://.godot/imported/_review_wave3_models.png-b9d33b7870da80732995520c5174938c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/_review_wave3_models.png"
-dest_files=["res://.godot/imported/_review_wave3_models.png-2343aeea384c5405658962f53ba89211.ctex"]
+source_file="res://inbox/_done/mutant_wave3/_review_wave3_models.png"
+dest_files=["res://.godot/imported/_review_wave3_models.png-b9d33b7870da80732995520c5174938c.ctex"]
 
 [params]
 

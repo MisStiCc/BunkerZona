@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://btumwwjx5h26m"
-path="res://.godot/imported/Meshy_AI_The_Luminous_Weeping_Willow_20261108_texture.fbx-a99f057b8f2b9a8cfe582c7195565dbf.scn"
+path="res://.godot/imported/Meshy_AI_The_Luminous_Weeping_Willow_20261108_texture.fbx-7ff8b2b16518a1df2e4349309a4c5b82.scn"
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_raw/ПЛАКУН/Meshy_AI_The_Luminous_Weeping_Willow_20261108_texture_fbx/Meshy_AI_The_Luminous_Weeping_Willow_20261108_texture.fbx"
-dest_files=["res://.godot/imported/Meshy_AI_The_Luminous_Weeping_Willow_20261108_texture.fbx-a99f057b8f2b9a8cfe582c7195565dbf.scn"]
+source_file="res://inbox/_done/mutant_wave3/models_raw/ПЛАКУН/Meshy_AI_The_Luminous_Weeping_Willow_20261108_texture_fbx/Meshy_AI_The_Luminous_Weeping_Willow_20261108_texture.fbx"
+dest_files=["res://.godot/imported/Meshy_AI_The_Luminous_Weeping_Willow_20261108_texture.fbx-7ff8b2b16518a1df2e4349309a4c5b82.scn"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://du6hjf1ye1mcx"
-path="res://.godot/imported/vagonchik_idle.png-5b9c4ad6c451a51c5256ecbff70ec938.ctex"
+path="res://.godot/imported/vagonchik_idle.png-666b2c85148419c285ae8e04c3018f34.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_anim/preview/vagonchik_idle.png"
-dest_files=["res://.godot/imported/vagonchik_idle.png-5b9c4ad6c451a51c5256ecbff70ec938.ctex"]
+source_file="res://inbox/_done/mutant_wave3/models_anim/preview/vagonchik_idle.png"
+dest_files=["res://.godot/imported/vagonchik_idle.png-666b2c85148419c285ae8e04c3018f34.ctex"]
 
 [params]
 

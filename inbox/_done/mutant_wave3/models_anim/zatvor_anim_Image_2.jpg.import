@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://basrpj4x53i78"
-path="res://.godot/imported/zatvor_anim_Image_2.jpg-e439ff71cd7491de96b193b4388b4f5e.ctex"
+path="res://.godot/imported/zatvor_anim_Image_2.jpg-f948386ae3c4af38a5bc2df38c511ef4.ctex"
 metadata={
 "vram_texture": false
 }
@@ -13,8 +13,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_anim/zatvor_anim_Image_2.jpg"
-dest_files=["res://.godot/imported/zatvor_anim_Image_2.jpg-e439ff71cd7491de96b193b4388b4f5e.ctex"]
+source_file="res://inbox/_done/mutant_wave3/models_anim/zatvor_anim_Image_2.jpg"
+dest_files=["res://.godot/imported/zatvor_anim_Image_2.jpg-f948386ae3c4af38a5bc2df38c511ef4.ctex"]
 
 [params]
 

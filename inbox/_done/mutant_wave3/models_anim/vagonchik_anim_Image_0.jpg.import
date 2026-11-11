@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bf0v1n4q5mmjv"
-path="res://.godot/imported/vagonchik_anim_Image_0.jpg-1b61fd4403eb860f936dcce39597d407.ctex"
+path="res://.godot/imported/vagonchik_anim_Image_0.jpg-6b63e8329418165f38bf645f3df2743f.ctex"
 metadata={
 "vram_texture": false
 }
@@ -13,8 +13,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_anim/vagonchik_anim_Image_0.jpg"
-dest_files=["res://.godot/imported/vagonchik_anim_Image_0.jpg-1b61fd4403eb860f936dcce39597d407.ctex"]
+source_file="res://inbox/_done/mutant_wave3/models_anim/vagonchik_anim_Image_0.jpg"
+dest_files=["res://.godot/imported/vagonchik_anim_Image_0.jpg-6b63e8329418165f38bf645f3df2743f.ctex"]
 
 [params]
 

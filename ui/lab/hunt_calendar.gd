@@ -34,6 +34,12 @@ func open() -> void:
 	_refresh()
 	_root.visible = true
 
+	# Smart-вход (неон-кит рецепт 5): панель всплывает снизу
+	for ch in _root.get_children():
+			if ch is Panel:
+					BunkerUI.popup_enter(ch)
+					break
+
 
 func close() -> void:
 	if _root:

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ca6m4yw7wlsv0"
-path="res://.godot/imported/kostrovik_walk.png-6f894df4a5a2f82b508cdb60641fd984.ctex"
+path="res://.godot/imported/kostrovik_walk.png-c196ba1719180e5e76127b3e0747bd33.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_anim/preview/kostrovik_walk.png"
-dest_files=["res://.godot/imported/kostrovik_walk.png-6f894df4a5a2f82b508cdb60641fd984.ctex"]
+source_file="res://inbox/_done/mutant_wave3/models_anim/preview/kostrovik_walk.png"
+dest_files=["res://.godot/imported/kostrovik_walk.png-c196ba1719180e5e76127b3e0747bd33.ctex"]
 
 [params]
 

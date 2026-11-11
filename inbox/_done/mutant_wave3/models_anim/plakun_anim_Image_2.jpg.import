@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ds2idsbaduxct"
-path="res://.godot/imported/plakun_anim_Image_2.jpg-e09f1b9f275802f37ff11cc2369e0824.ctex"
+path="res://.godot/imported/plakun_anim_Image_2.jpg-449ecc1fbfe92cee6c6e7f3b3cbde299.ctex"
 metadata={
 "vram_texture": false
 }
@@ -13,8 +13,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_anim/plakun_anim_Image_2.jpg"
-dest_files=["res://.godot/imported/plakun_anim_Image_2.jpg-e09f1b9f275802f37ff11cc2369e0824.ctex"]
+source_file="res://inbox/_done/mutant_wave3/models_anim/plakun_anim_Image_2.jpg"
+dest_files=["res://.godot/imported/plakun_anim_Image_2.jpg-449ecc1fbfe92cee6c6e7f3b3cbde299.ctex"]
 
 [params]
 

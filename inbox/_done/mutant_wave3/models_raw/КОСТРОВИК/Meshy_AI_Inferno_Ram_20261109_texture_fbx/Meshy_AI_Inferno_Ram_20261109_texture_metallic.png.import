@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cegb2lmt455ui"
-path="res://.godot/imported/Meshy_AI_Inferno_Ram_20261109_texture_metallic.png-9ae5e25318f0f606141b3389718d549a.ctex"
+path="res://.godot/imported/Meshy_AI_Inferno_Ram_20261109_texture_metallic.png-b01e5f558a47e610d2dd0b90ab1253df.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_raw/КОСТРОВИК/Meshy_AI_Inferno_Ram_20261109_texture_fbx/Meshy_AI_Inferno_Ram_20261109_texture_metallic.png"
-dest_files=["res://.godot/imported/Meshy_AI_Inferno_Ram_20261109_texture_metallic.png-9ae5e25318f0f606141b3389718d549a.ctex"]
+source_file="res://inbox/_done/mutant_wave3/models_raw/КОСТРОВИК/Meshy_AI_Inferno_Ram_20261109_texture_fbx/Meshy_AI_Inferno_Ram_20261109_texture_metallic.png"
+dest_files=["res://.godot/imported/Meshy_AI_Inferno_Ram_20261109_texture_metallic.png-b01e5f558a47e610d2dd0b90ab1253df.ctex"]
 
 [params]
 

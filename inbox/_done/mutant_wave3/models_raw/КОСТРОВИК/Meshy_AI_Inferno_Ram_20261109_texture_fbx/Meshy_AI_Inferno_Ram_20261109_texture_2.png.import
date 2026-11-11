@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cln2v77dnrfqc"
-path="res://.godot/imported/Meshy_AI_Inferno_Ram_20261109_texture_2.png-fd7929cbc6cc26b8f5742d82e999dbb6.ctex"
+path="res://.godot/imported/Meshy_AI_Inferno_Ram_20261109_texture_2.png-12dd05b2959f6ae40a22f7db4cf6f4dd.ctex"
 metadata={
 "vram_texture": false
 }
@@ -13,8 +13,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_raw/КОСТРОВИК/Meshy_AI_Inferno_Ram_20261109_texture_fbx/Meshy_AI_Inferno_Ram_20261109_texture_2.png"
-dest_files=["res://.godot/imported/Meshy_AI_Inferno_Ram_20261109_texture_2.png-fd7929cbc6cc26b8f5742d82e999dbb6.ctex"]
+source_file="res://inbox/_done/mutant_wave3/models_raw/КОСТРОВИК/Meshy_AI_Inferno_Ram_20261109_texture_fbx/Meshy_AI_Inferno_Ram_20261109_texture_2.png"
+dest_files=["res://.godot/imported/Meshy_AI_Inferno_Ram_20261109_texture_2.png-12dd05b2959f6ae40a22f7db4cf6f4dd.ctex"]
 
 [params]
 

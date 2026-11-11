@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dojoxg6q3o6s4"
-path="res://.godot/imported/Meshy_AI_Steampunk_Tea_Sentinel_20261108_texture.fbx-a198f549e782534ae707bed7d2edb247.scn"
+path="res://.godot/imported/Meshy_AI_Steampunk_Tea_Sentinel_20261108_texture.fbx-ebfe15f528278c2ec526e7c1ee67d1d0.scn"
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_raw/НАСТОЙНИК/Meshy_AI_Steampunk_Tea_Sentinel_20261108_texture_fbx/Meshy_AI_Steampunk_Tea_Sentinel_20261108_texture.fbx"
-dest_files=["res://.godot/imported/Meshy_AI_Steampunk_Tea_Sentinel_20261108_texture.fbx-a198f549e782534ae707bed7d2edb247.scn"]
+source_file="res://inbox/_done/mutant_wave3/models_raw/НАСТОЙНИК/Meshy_AI_Steampunk_Tea_Sentinel_20261108_texture_fbx/Meshy_AI_Steampunk_Tea_Sentinel_20261108_texture.fbx"
+dest_files=["res://.godot/imported/Meshy_AI_Steampunk_Tea_Sentinel_20261108_texture.fbx-ebfe15f528278c2ec526e7c1ee67d1d0.scn"]
 
 [params]
 

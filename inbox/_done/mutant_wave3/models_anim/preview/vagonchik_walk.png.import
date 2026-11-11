@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bv8a7be160ii1"
-path="res://.godot/imported/vagonchik_walk.png-b7a0062df590e06988a6f5b38cf15d7e.ctex"
+path="res://.godot/imported/vagonchik_walk.png-c70dd6bdb4b64c5c969ef4358aa0fb1d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_anim/preview/vagonchik_walk.png"
-dest_files=["res://.godot/imported/vagonchik_walk.png-b7a0062df590e06988a6f5b38cf15d7e.ctex"]
+source_file="res://inbox/_done/mutant_wave3/models_anim/preview/vagonchik_walk.png"
+dest_files=["res://.godot/imported/vagonchik_walk.png-c70dd6bdb4b64c5c969ef4358aa0fb1d.ctex"]
 
 [params]
 

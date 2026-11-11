@@ -18,7 +18,7 @@ func _ready() -> void:
 	var had_save: bool = gm.current_save_data != null
 	if gm.current_save_data == null:
 		gm.current_save_data = load("res://data/save_data.gd").new()
-        gm.save_locked = true
+	gm.save_locked = true
 	var sd = gm.current_save_data
 	if sd.lab_data == null:
 		sd.lab_data = load("res://data/lab_data.gd").new()

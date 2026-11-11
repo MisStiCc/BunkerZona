@@ -5398,6 +5398,15 @@ func _build_tasks_ui():
 		left_scroll.add_child(_tasks_lists_box)
 
 		# ---- Низ окна: очки трека + ТРЕК НАГРАД + шкала + ЛЕНТА СУНДУКОВ ----
+		# Баннер пропуска (пак pass_rewards, 11.11): шапка трека
+		if ResourceLoader.exists("res://assets/ui/pass/pass_banner.png"):
+				var pb := TextureRect.new()
+				pb.texture = load("res://assets/ui/pass/pass_banner.png")
+				pb.custom_minimum_size = Vector2(0, 96)
+				pb.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				pb.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+				pb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				root.add_child(pb)
 		var pts_row := HBoxContainer.new()
 		pts_row.add_theme_constant_override("separation", 14)
 		root.add_child(pts_row)
@@ -5783,6 +5792,18 @@ func _make_chest_tile(tier: int) -> Control:
 		num.add_theme_color_override("font_color", BunkerUI.TEXT_FAINT)
 		num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(num)
+		# Иконка сундука (пак pass_rewards, 11.11): силуэт с эмблемой,
+		# забранные приглушены
+		var chest_p := "res://assets/ui/pass/chests/chest_%s.png" % kind
+		if ResourceLoader.exists(chest_p):
+				var chest_ic := TextureRect.new()
+				chest_ic.texture = load(chest_p)
+				chest_ic.custom_minimum_size = Vector2(0, 72)
+				chest_ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				chest_ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+				chest_ic.modulate = Color(1, 1, 1, 0.45) if claimed else Color.WHITE
+				chest_ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				v.add_child(chest_ic)
 		var name_l := Label.new()
 		name_l.text = Prog.chest_name(kind)
 		name_l.add_theme_font_override("font", BunkerUI.font_title())
@@ -5843,6 +5864,30 @@ func _make_chest_tile(tier: int) -> Control:
 ## эксклюзивов/косметики лягут сюда без переделки), низ — сводка и
 ## состояние. Клик: нет пропуска — магазин (CTA); есть — забор ступени
 ## (_on_tile_pressed разруливает сундук+премиум / только премиум).
+## Путь иконки премиум-награды по payload (пак pass_rewards, 11.11);
+## "" - нет иконки, фолбэк-глиф
+func _prem_icon_path(prem: Dictionary) -> String:
+		if prem.has("cos_set"):
+				return "res://assets/ui/pass/rewards/reward_set.png"
+		if prem.has("cos_frame"):
+				return "res://assets/ui/pass/rewards/reward_frame.png"
+		if prem.has("cos_avatar"):
+				return "res://assets/ui/pass/rewards/reward_avatar.png"
+		if prem.has("cos_title"):
+				return "res://assets/ui/pass/rewards/reward_title.png"
+		if prem.has("excl_choice"):
+				return "res://assets/ui/pass/rewards/reward_choice.png"
+		if prem.has("ex_mut_name") or prem.has("excl_mut") or prem.has("ex_an_name") or prem.has("excl_art"):
+				return "res://assets/ui/pass/rewards/reward_excl.png"
+		if prem.has("rolls_mut") and int(prem["rolls_mut"]) >= int(prem.get("rolls_art", 0)):
+				return "res://assets/ui/pass/rewards/reward_rolls_mut.png"
+		if prem.has("rolls_art"):
+				return "res://assets/ui/pass/rewards/reward_rolls_art.png"
+		if prem.has("bio"):
+				return "res://assets/ui/pass/rewards/reward_bio.png"
+		return ""
+
+
 func _make_prem_tile(tier: int) -> Control:
 		var prem: Dictionary = StoreData.premium_reward(tier, _tp_cycle)
 		var prem_claimed: bool = _tp_owned.has("prem_%d_%d" % [_tp_cycle, tier])
@@ -5893,9 +5938,18 @@ func _make_prem_tile(tier: int) -> Control:
 		art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		v.add_child(art)
-		if milestone:
-				# пока нет арта — крупный знак ступени; замена на TextureRect
-				# по факту поставки (assets/ui/pass/) без правки остального
+		# Иконка награды (пак pass_rewards, 11.11); без иконки - знак ступени
+		var ipath := _prem_icon_path(prem)
+		if ipath != "" and ResourceLoader.exists(ipath):
+				var ptex := TextureRect.new()
+				ptex.texture = load(ipath)
+				ptex.custom_minimum_size = Vector2(0, 52)
+				ptex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				ptex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+				ptex.modulate = Color(1, 1, 1, 1.0 if _tp_pass and not prem_claimed else 0.5)
+				ptex.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				art.add_child(ptex)
+		elif milestone:
 				var glyph := Label.new()
 				glyph.text = "✦"
 				glyph.add_theme_font_override("font", BunkerUI.font_title())

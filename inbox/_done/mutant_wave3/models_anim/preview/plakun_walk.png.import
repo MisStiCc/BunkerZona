@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cylqx3oa6xjh6"
-path="res://.godot/imported/plakun_walk.png-ea29370d618b272a47bf17f7a6909a2a.ctex"
+path="res://.godot/imported/plakun_walk.png-b13b10d3a7779f90bc412cb2eee801de.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_anim/preview/plakun_walk.png"
-dest_files=["res://.godot/imported/plakun_walk.png-ea29370d618b272a47bf17f7a6909a2a.ctex"]
+source_file="res://inbox/_done/mutant_wave3/models_anim/preview/plakun_walk.png"
+dest_files=["res://.godot/imported/plakun_walk.png-b13b10d3a7779f90bc412cb2eee801de.ctex"]
 
 [params]
 

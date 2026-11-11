@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bkho1mx6yj7wa"
-path="res://.godot/imported/Meshy_AI_Steampunk_Tea_Sentinel_20261108_texture_1.png-7c04afb3dea53ad9858ac70a74ba7abb.ctex"
+path="res://.godot/imported/Meshy_AI_Steampunk_Tea_Sentinel_20261108_texture_1.png-f3e39e6c829dd9213b208f7fffdce5fa.ctex"
 metadata={
 "vram_texture": false
 }
@@ -13,8 +13,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_raw/НАСТОЙНИК/Meshy_AI_Steampunk_Tea_Sentinel_20261108_texture_fbx/Meshy_AI_Steampunk_Tea_Sentinel_20261108_texture_1.png"
-dest_files=["res://.godot/imported/Meshy_AI_Steampunk_Tea_Sentinel_20261108_texture_1.png-7c04afb3dea53ad9858ac70a74ba7abb.ctex"]
+source_file="res://inbox/_done/mutant_wave3/models_raw/НАСТОЙНИК/Meshy_AI_Steampunk_Tea_Sentinel_20261108_texture_fbx/Meshy_AI_Steampunk_Tea_Sentinel_20261108_texture_1.png"
+dest_files=["res://.godot/imported/Meshy_AI_Steampunk_Tea_Sentinel_20261108_texture_1.png-f3e39e6c829dd9213b208f7fffdce5fa.ctex"]
 
 [params]
 

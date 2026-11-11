@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cb726iqmexg7c"
-path="res://.godot/imported/nastoinik_anim.glb-1d5d91cef971fc8269afd6fee691bdb4.scn"
+path="res://.godot/imported/nastoinik_anim.glb-3afc42d574656485fff4ed019359df7f.scn"
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_anim/nastoinik_anim.glb"
-dest_files=["res://.godot/imported/nastoinik_anim.glb-1d5d91cef971fc8269afd6fee691bdb4.scn"]
+source_file="res://inbox/_done/mutant_wave3/models_anim/nastoinik_anim.glb"
+dest_files=["res://.godot/imported/nastoinik_anim.glb-3afc42d574656485fff4ed019359df7f.scn"]
 
 [params]
 

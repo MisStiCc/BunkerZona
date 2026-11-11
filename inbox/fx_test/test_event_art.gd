@@ -7,7 +7,7 @@ func _ready() -> void:
 	await get_tree().create_timer(1.2).timeout
 	var gm = get_tree().get_first_node_in_group("game_manager")
 	gm.current_save_data = load("res://data/save_data.gd").new()
-        gm.save_locked = true
+	gm.save_locked = true
 	var ok_banner := 0
 	var ok_field := false
 	var ok_popup := false

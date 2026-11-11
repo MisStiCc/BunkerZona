@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b32xnmr3hikqh"
-path="res://.godot/imported/plakun_idle.png-002c94f0f228a7f23be01088f658f74e.ctex"
+path="res://.godot/imported/plakun_idle.png-1055ffeff782d26863d46f29d44aeb97.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_anim/preview/plakun_idle.png"
-dest_files=["res://.godot/imported/plakun_idle.png-002c94f0f228a7f23be01088f658f74e.ctex"]
+source_file="res://inbox/_done/mutant_wave3/models_anim/preview/plakun_idle.png"
+dest_files=["res://.godot/imported/plakun_idle.png-1055ffeff782d26863d46f29d44aeb97.ctex"]
 
 [params]
 

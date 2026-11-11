@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://clcbmex7cuvag"
-path="res://.godot/imported/zvonar_walk.png-87cfeb0705d15f12fa09b2d66decfb17.ctex"
+path="res://.godot/imported/zvonar_walk.png-b7ba9ff91dcc271739a3252c61736a9e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_anim/preview/zvonar_walk.png"
-dest_files=["res://.godot/imported/zvonar_walk.png-87cfeb0705d15f12fa09b2d66decfb17.ctex"]
+source_file="res://inbox/_done/mutant_wave3/models_anim/preview/zvonar_walk.png"
+dest_files=["res://.godot/imported/zvonar_walk.png-b7ba9ff91dcc271739a3252c61736a9e.ctex"]
 
 [params]
 

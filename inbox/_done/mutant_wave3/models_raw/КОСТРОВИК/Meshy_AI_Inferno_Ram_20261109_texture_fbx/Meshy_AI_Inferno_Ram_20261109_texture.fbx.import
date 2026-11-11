@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dg7ri6vdm57ox"
-path="res://.godot/imported/Meshy_AI_Inferno_Ram_20261109_texture.fbx-3a5ce277aa06eeb8d8c0b0315dc806f5.scn"
+path="res://.godot/imported/Meshy_AI_Inferno_Ram_20261109_texture.fbx-a3194fdaab9560e64b7abf426e886346.scn"
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_raw/КОСТРОВИК/Meshy_AI_Inferno_Ram_20261109_texture_fbx/Meshy_AI_Inferno_Ram_20261109_texture.fbx"
-dest_files=["res://.godot/imported/Meshy_AI_Inferno_Ram_20261109_texture.fbx-3a5ce277aa06eeb8d8c0b0315dc806f5.scn"]
+source_file="res://inbox/_done/mutant_wave3/models_raw/КОСТРОВИК/Meshy_AI_Inferno_Ram_20261109_texture_fbx/Meshy_AI_Inferno_Ram_20261109_texture.fbx"
+dest_files=["res://.godot/imported/Meshy_AI_Inferno_Ram_20261109_texture.fbx-a3194fdaab9560e64b7abf426e886346.scn"]
 
 [params]
 

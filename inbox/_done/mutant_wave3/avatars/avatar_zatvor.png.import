@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dj3s37eme0ee"
-path="res://.godot/imported/avatar_zatvor.png-196e60576118b55bd45721ff7f6767e4.ctex"
+path="res://.godot/imported/avatar_zatvor.png-459f3024ae2455ccc2cb32bb99b1f0ea.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/avatars/avatar_zatvor.png"
-dest_files=["res://.godot/imported/avatar_zatvor.png-196e60576118b55bd45721ff7f6767e4.ctex"]
+source_file="res://inbox/_done/mutant_wave3/avatars/avatar_zatvor.png"
+dest_files=["res://.godot/imported/avatar_zatvor.png-459f3024ae2455ccc2cb32bb99b1f0ea.ctex"]
 
 [params]
 

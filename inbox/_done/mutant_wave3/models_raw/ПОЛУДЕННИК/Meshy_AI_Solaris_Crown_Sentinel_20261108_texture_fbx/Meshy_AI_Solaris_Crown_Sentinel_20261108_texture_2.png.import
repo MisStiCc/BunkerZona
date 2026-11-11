@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddxuylkai6vx8"
-path="res://.godot/imported/Meshy_AI_Solaris_Crown_Sentinel_20261108_texture_2.png-35f2b2c00c5936bf51ee9d6d6a1156df.ctex"
+path="res://.godot/imported/Meshy_AI_Solaris_Crown_Sentinel_20261108_texture_2.png-24c6831137d546058d80237335bceec3.ctex"
 metadata={
 "vram_texture": false
 }
@@ -13,8 +13,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_raw/ПОЛУДЕННИК/Meshy_AI_Solaris_Crown_Sentinel_20261108_texture_fbx/Meshy_AI_Solaris_Crown_Sentinel_20261108_texture_2.png"
-dest_files=["res://.godot/imported/Meshy_AI_Solaris_Crown_Sentinel_20261108_texture_2.png-35f2b2c00c5936bf51ee9d6d6a1156df.ctex"]
+source_file="res://inbox/_done/mutant_wave3/models_raw/ПОЛУДЕННИК/Meshy_AI_Solaris_Crown_Sentinel_20261108_texture_fbx/Meshy_AI_Solaris_Crown_Sentinel_20261108_texture_2.png"
+dest_files=["res://.godot/imported/Meshy_AI_Solaris_Crown_Sentinel_20261108_texture_2.png-24c6831137d546058d80237335bceec3.ctex"]
 
 [params]
 

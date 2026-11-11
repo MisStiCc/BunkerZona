@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmor4vygpulx5"
-path="res://.godot/imported/plevun_anim_Image_2.jpg-a21c2b471f7a33f6c75998e7548e47e5.ctex"
+path="res://.godot/imported/plevun_anim_Image_2.jpg-d6d5171797fbb6640c0ed2b79fb06198.ctex"
 metadata={
 "vram_texture": false
 }
@@ -13,8 +13,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_anim/plevun_anim_Image_2.jpg"
-dest_files=["res://.godot/imported/plevun_anim_Image_2.jpg-a21c2b471f7a33f6c75998e7548e47e5.ctex"]
+source_file="res://inbox/_done/mutant_wave3/models_anim/plevun_anim_Image_2.jpg"
+dest_files=["res://.godot/imported/plevun_anim_Image_2.jpg-d6d5171797fbb6640c0ed2b79fb06198.ctex"]
 
 [params]
 

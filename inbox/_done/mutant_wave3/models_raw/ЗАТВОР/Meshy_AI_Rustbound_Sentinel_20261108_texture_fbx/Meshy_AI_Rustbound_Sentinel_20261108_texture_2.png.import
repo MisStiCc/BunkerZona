@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cd0e6l1q04y63"
-path="res://.godot/imported/Meshy_AI_Rustbound_Sentinel_20261108_texture_2.png-ef327c80773b4cc611952f71b8b84898.ctex"
+path="res://.godot/imported/Meshy_AI_Rustbound_Sentinel_20261108_texture_2.png-efc5ae3053f5ed6877931e8738733550.ctex"
 metadata={
 "vram_texture": false
 }
@@ -13,8 +13,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_raw/ЗАТВОР/Meshy_AI_Rustbound_Sentinel_20261108_texture_fbx/Meshy_AI_Rustbound_Sentinel_20261108_texture_2.png"
-dest_files=["res://.godot/imported/Meshy_AI_Rustbound_Sentinel_20261108_texture_2.png-ef327c80773b4cc611952f71b8b84898.ctex"]
+source_file="res://inbox/_done/mutant_wave3/models_raw/ЗАТВОР/Meshy_AI_Rustbound_Sentinel_20261108_texture_fbx/Meshy_AI_Rustbound_Sentinel_20261108_texture_2.png"
+dest_files=["res://.godot/imported/Meshy_AI_Rustbound_Sentinel_20261108_texture_2.png-efc5ae3053f5ed6877931e8738733550.ctex"]
 
 [params]
 

@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dign3h0e5ukrr"
-path="res://.godot/imported/Meshy_AI_The_Rusted_Hearth_20261108_texture.fbx-4077bf5fb37825e41cba7522719d529a.scn"
+path="res://.godot/imported/Meshy_AI_The_Rusted_Hearth_20261108_texture.fbx-f3523ed88104cf58cf8dbf31f6f94f5d.scn"
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_raw/ВАГОНЧИК/Meshy_AI_The_Rusted_Hearth_20261108_texture_fbx/Meshy_AI_The_Rusted_Hearth_20261108_texture.fbx"
-dest_files=["res://.godot/imported/Meshy_AI_The_Rusted_Hearth_20261108_texture.fbx-4077bf5fb37825e41cba7522719d529a.scn"]
+source_file="res://inbox/_done/mutant_wave3/models_raw/ВАГОНЧИК/Meshy_AI_The_Rusted_Hearth_20261108_texture_fbx/Meshy_AI_The_Rusted_Hearth_20261108_texture.fbx"
+dest_files=["res://.godot/imported/Meshy_AI_The_Rusted_Hearth_20261108_texture.fbx-f3523ed88104cf58cf8dbf31f6f94f5d.scn"]
 
 [params]
 

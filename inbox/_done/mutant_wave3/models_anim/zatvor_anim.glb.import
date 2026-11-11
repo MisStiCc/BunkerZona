@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cei6lf6gleqvw"
-path="res://.godot/imported/zatvor_anim.glb-5fe4cb79d0e0d94541cdd414ab5764f2.scn"
+path="res://.godot/imported/zatvor_anim.glb-e38181d45edc4b8a21d74aa69f6ce8c3.scn"
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_anim/zatvor_anim.glb"
-dest_files=["res://.godot/imported/zatvor_anim.glb-5fe4cb79d0e0d94541cdd414ab5764f2.scn"]
+source_file="res://inbox/_done/mutant_wave3/models_anim/zatvor_anim.glb"
+dest_files=["res://.godot/imported/zatvor_anim.glb-e38181d45edc4b8a21d74aa69f6ce8c3.scn"]
 
 [params]
 

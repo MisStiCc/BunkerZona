@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dymem6empce26"
-path="res://.godot/imported/vagonchik_anim.glb-28b99faa2103394f540a0c40970e6d8e.scn"
+path="res://.godot/imported/vagonchik_anim.glb-be5e086ee2a0fdf450819ee9b3351c12.scn"
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_anim/vagonchik_anim.glb"
-dest_files=["res://.godot/imported/vagonchik_anim.glb-28b99faa2103394f540a0c40970e6d8e.scn"]
+source_file="res://inbox/_done/mutant_wave3/models_anim/vagonchik_anim.glb"
+dest_files=["res://.godot/imported/vagonchik_anim.glb-be5e086ee2a0fdf450819ee9b3351c12.scn"]
 
 [params]
 

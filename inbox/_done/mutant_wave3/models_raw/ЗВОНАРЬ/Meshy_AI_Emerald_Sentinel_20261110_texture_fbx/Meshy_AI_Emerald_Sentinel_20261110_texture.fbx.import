@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://jgblitbpv6a1"
-path="res://.godot/imported/Meshy_AI_Emerald_Sentinel_20261110_texture.fbx-903d0717b2b8180a25d5524232459994.scn"
+path="res://.godot/imported/Meshy_AI_Emerald_Sentinel_20261110_texture.fbx-d044ac3f275cdda8e29d7410bc7cd3b1.scn"
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_raw/ЗВОНАРЬ/Meshy_AI_Emerald_Sentinel_20261110_texture_fbx/Meshy_AI_Emerald_Sentinel_20261110_texture.fbx"
-dest_files=["res://.godot/imported/Meshy_AI_Emerald_Sentinel_20261110_texture.fbx-903d0717b2b8180a25d5524232459994.scn"]
+source_file="res://inbox/_done/mutant_wave3/models_raw/ЗВОНАРЬ/Meshy_AI_Emerald_Sentinel_20261110_texture_fbx/Meshy_AI_Emerald_Sentinel_20261110_texture.fbx"
+dest_files=["res://.godot/imported/Meshy_AI_Emerald_Sentinel_20261110_texture.fbx-d044ac3f275cdda8e29d7410bc7cd3b1.scn"]
 
 [params]
 

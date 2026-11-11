@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d24dvgganh3gw"
-path="res://.godot/imported/Meshy_AI_Emerald_Marsh_Titan_20261108_texture.fbx-9e9a930d4c1219ee891f8ae0cf0d9573.scn"
+path="res://.godot/imported/Meshy_AI_Emerald_Marsh_Titan_20261108_texture.fbx-b98965973a250549d6eb74e08d8ef5de.scn"
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_raw/ПЛЕВУН/Meshy_AI_Emerald_Marsh_Titan_20261108_texture_fbx/Meshy_AI_Emerald_Marsh_Titan_20261108_texture.fbx"
-dest_files=["res://.godot/imported/Meshy_AI_Emerald_Marsh_Titan_20261108_texture.fbx-9e9a930d4c1219ee891f8ae0cf0d9573.scn"]
+source_file="res://inbox/_done/mutant_wave3/models_raw/ПЛЕВУН/Meshy_AI_Emerald_Marsh_Titan_20261108_texture_fbx/Meshy_AI_Emerald_Marsh_Titan_20261108_texture.fbx"
+dest_files=["res://.godot/imported/Meshy_AI_Emerald_Marsh_Titan_20261108_texture.fbx-b98965973a250549d6eb74e08d8ef5de.scn"]
 
 [params]
 

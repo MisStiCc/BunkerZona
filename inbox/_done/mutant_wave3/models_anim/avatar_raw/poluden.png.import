@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dpetiu0fuq1cx"
-path="res://.godot/imported/poluden.png-00e535d11cde79bf45f1203d079c1d75.ctex"
+path="res://.godot/imported/poluden.png-cfd55ff4359063874f76c8e626c52d3c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_anim/avatar_raw/poluden.png"
-dest_files=["res://.godot/imported/poluden.png-00e535d11cde79bf45f1203d079c1d75.ctex"]
+source_file="res://inbox/_done/mutant_wave3/models_anim/avatar_raw/poluden.png"
+dest_files=["res://.godot/imported/poluden.png-cfd55ff4359063874f76c8e626c52d3c.ctex"]
 
 [params]
 

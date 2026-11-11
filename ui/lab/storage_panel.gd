@@ -104,6 +104,11 @@ func open() -> void:
 		build()
 	_refresh()
 	_root.visible = true
+	# Smart-вход (неон-кит, 11.11)
+	for ch in _root.get_children():
+			if ch is Panel:
+					BunkerUI.popup_enter(ch)
+					break
 
 
 func close() -> void:

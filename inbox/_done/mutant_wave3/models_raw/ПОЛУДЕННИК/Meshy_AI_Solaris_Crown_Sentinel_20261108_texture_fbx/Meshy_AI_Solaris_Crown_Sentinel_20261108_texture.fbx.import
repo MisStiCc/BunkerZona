@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dlq0ak7bwnh3b"
-path="res://.godot/imported/Meshy_AI_Solaris_Crown_Sentinel_20261108_texture.fbx-e4c8b7fcc94f973bddce8a744c5b9768.scn"
+path="res://.godot/imported/Meshy_AI_Solaris_Crown_Sentinel_20261108_texture.fbx-77dbbdde8a6c08769bbaf9c5f0998254.scn"
 
 [deps]
 
-source_file="res://inbox/mutant_wave3/models_raw/ПОЛУДЕННИК/Meshy_AI_Solaris_Crown_Sentinel_20261108_texture_fbx/Meshy_AI_Solaris_Crown_Sentinel_20261108_texture.fbx"
-dest_files=["res://.godot/imported/Meshy_AI_Solaris_Crown_Sentinel_20261108_texture.fbx-e4c8b7fcc94f973bddce8a744c5b9768.scn"]
+source_file="res://inbox/_done/mutant_wave3/models_raw/ПОЛУДЕННИК/Meshy_AI_Solaris_Crown_Sentinel_20261108_texture_fbx/Meshy_AI_Solaris_Crown_Sentinel_20261108_texture.fbx"
+dest_files=["res://.godot/imported/Meshy_AI_Solaris_Crown_Sentinel_20261108_texture.fbx-77dbbdde8a6c08769bbaf9c5f0998254.scn"]
 
 [params]
 
