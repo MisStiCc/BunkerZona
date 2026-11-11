@@ -6729,13 +6729,17 @@ func _cal_make_tile(day: int) -> Dictionary:
 		var dl := BunkerUI.make_mono_label(Loc.t("cal.day", {"n": day}), 11, BunkerUI.TEXT_DIM)
 		dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		vv.add_child(dl)
+		# Монета приза (пак login_calendar_icons, 11.11): holder поверх глифа
+		var prize_holder := CenterContainer.new()
+		prize_holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		vv.add_child(prize_holder)
 		var gl := Label.new()
 		gl.add_theme_font_override("font", BunkerUI.font_title())
 		gl.add_theme_font_size_override("font_size", 26)
 		gl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		gl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		gl.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		vv.add_child(gl)
+		prize_holder.add_child(gl)
 		var rl := Label.new()
 		rl.add_theme_font_override("font", BunkerUI.font_body())
 		rl.add_theme_font_size_override("font_size", 12)
@@ -6772,6 +6776,26 @@ func _cal_refresh() -> void:
 				var sb: StyleBoxFlat = t["sb"]
 				var rew: Dictionary = Prog.CALENDAR_REWARDS[i - 1]
 				(t["reward"] as Label).text = _cal_reward_text(rew)
+				# Монета приза: видна на плитке «сегодня», после забора - глиф
+				var prize_key := "biomass" if int(rew.get("bio", 0)) > 0 else ("super_roll" if int(rew.get("super", 0)) > 0 else ("rolls_mut" if int(rew.get("mut", 0)) > 0 else "rolls_art"))
+				var pp := "res://assets/ui/currency/prize_%s.png" % prize_key
+				var holder: Control = (t["glyph"] as Label).get_parent()
+				var have_prize: TextureRect = null
+				for ch in holder.get_children():
+						if ch is TextureRect:
+								have_prize = ch
+				if done_cycle or i <= shown:
+						if have_prize:
+								have_prize.queue_free()
+				elif i == next_day and avail and ResourceLoader.exists(pp) and have_prize == null:
+						var ptex := TextureRect.new()
+						ptex.texture = load(pp)
+						ptex.custom_minimum_size = Vector2(48, 48)
+						ptex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+						ptex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+						ptex.mouse_filter = Control.MOUSE_FILTER_IGNORE
+						holder.add_child(ptex)
+						(t["glyph"] as Label).text = ""
 				if done_cycle or i <= shown:
 						(t["glyph"] as Label).text = "✓"
 						(t["glyph"] as Label).add_theme_color_override("font_color", BunkerUI.GREEN)

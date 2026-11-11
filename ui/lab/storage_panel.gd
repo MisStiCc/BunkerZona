@@ -197,6 +197,18 @@ func _show_exclusive_choice() -> void:
 	var lab = gm.get_lab_data() if gm else null
 	if lab == null:
 		return
+	# Рамка сундука выбора (пак excl_choice_art, 11.11): 9-патч на список
+	if ResourceLoader.exists("res://assets/ui/lab/choice_frame.png"):
+			var cf := NinePatchRect.new()
+			cf.texture = load("res://assets/ui/lab/choice_frame.png")
+			cf.patch_margin_left = 22
+			cf.patch_margin_right = 22
+			cf.patch_margin_top = 22
+			cf.patch_margin_bottom = 22
+			cf.set_anchors_preset(Control.PRESET_FULL_RECT)
+			cf.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_list.add_child(cf)
+			_list.move_child(cf, 0)
 	var hrow := HBoxContainer.new()
 	hrow.add_theme_constant_override("separation", 8)
 	hrow.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -248,6 +260,17 @@ func _make_excl_row(type: String, is_mutant: bool, owned: bool) -> Control:
 	name_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name_l.add_theme_color_override("font_color", COL_TEXT if not owned else COL_DIM)
 	h.add_child(name_l)
+	# Иконка статуса (пак excl_choice_art): новый - силуэт с плюсой,
+	# повтор - мешок корма
+	var st_icon := "res://assets/ui/lab/icon_new_mutant.png" if not owned else "res://assets/ui/lab/icon_repeat_feed.png"
+	if ResourceLoader.exists(st_icon):
+			var si := TextureRect.new()
+			si.texture = load(st_icon)
+			si.custom_minimum_size = Vector2(36, 36)
+			si.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			si.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			si.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			h.add_child(si)
 	var take := Button.new()
 	take.text = Loc.t("stor.excl_take")
 	take.custom_minimum_size = Vector2(150, 40)
