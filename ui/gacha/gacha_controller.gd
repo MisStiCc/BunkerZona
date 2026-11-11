@@ -157,6 +157,10 @@ func _build_header() -> void:
         _rolls_plate_value = rolls_plate.get_child(0).get_child(0)
 
 
+## Неон-искры над витриной (D31 §3): только ПК, константа-выключатель
+const NEON_SPARKS: bool = true
+
+
 func _build_strips() -> void:
         var box := VBoxContainer.new()
         box.add_theme_constant_override("separation", 12)
@@ -179,6 +183,29 @@ func _build_strips() -> void:
         _strips_row2.add_theme_constant_override("separation", 12)
         _strips_row2.size_flags_vertical = Control.SIZE_EXPAND_FILL
         box.add_child(_strips_row2)
+
+        # Неон-искры над витриной (D31 §3): CPUParticles2D (2D/мобилка-
+        # совместимо), всплывают, blend add; на тачскрине НЕ спавним
+        if NEON_SPARKS and not DisplayServer.is_touchscreen_available():
+                var sparks := CPUParticles2D.new()
+                sparks.amount = 12
+                sparks.lifetime = 1.6
+                sparks.preprocess = 2.0
+                sparks.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+                sparks.emission_rect_extents = Vector2(560, 8)
+                sparks.gravity = Vector2(0, -30)
+                sparks.initial_velocity_min = 10.0
+                sparks.initial_velocity_max = 24.0
+                sparks.scale_amount_min = 0.4
+                sparks.scale_amount_max = 0.8
+                var tex := "res://assets/ui/neon/spark_gold.png"
+                if ResourceLoader.exists(tex):
+                        sparks.texture = load(tex)
+                var cm := CanvasItemMaterial.new()
+                cm.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+                sparks.material = cm
+                sparks.position = Vector2(596, 400)
+                add_child(sparks)
 
         # Ловушка свайпов поверх витрины (те же границы, что у box): полосы сами
         # некликабельны, так что перекрытие ничего не ломает; кнопки шапки/низа

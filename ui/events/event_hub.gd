@@ -14,6 +14,12 @@ var _desc: Label
 var _time: Label
 var _score: Label
 var _shards: Label
+var _news_lbl: Label = null
+var _news_clip: Control = null
+var _cap_badge: TextureRect = null
+var _cap_lbl: Label = null
+var _news_tween: Tween = null
+var _cap_tween: Tween = null
 var _shards_cap: Label
 var _list: VBoxContainer
 var _shop_list: VBoxContainer
@@ -124,6 +130,38 @@ func _build() -> void:
 	_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(_banner)
 
+	# ==== MARQUEE новостей (D31 фаза 2): что скоро по календарю ====
+	var clip := Control.new()
+	clip.clip_contents = true
+	clip.custom_minimum_size = Vector2(0, 28)
+	clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(clip)
+	var mb := Panel.new()
+	mb.set_anchors_preset(Control.PRESET_FULL_RECT)
+	mb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if ResourceLoader.exists("res://assets/ui/neon/marquee_cyan.png"):
+			var msb := StyleBoxTexture.new()
+			msb.texture = load("res://assets/ui/neon/marquee_cyan.png")
+			msb.texture_margin_left = 12.0
+			msb.texture_margin_right = 12.0
+			msb.texture_margin_top = 8.0
+			msb.texture_margin_bottom = 8.0
+			mb.add_theme_stylebox_override("panel", msb)
+	clip.add_child(mb)
+	var news := Label.new()
+	news.text = _news_text() + "      ·      " + _news_text()
+	news.add_theme_font_override("font", BunkerUI.font_mono())
+	news.add_theme_font_size_override("font_size", 12)
+	news.add_theme_color_override("font_color", BunkerUI.TEXT_BRIGHT)
+	news.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	clip.add_child(news)
+	news.position = Vector2(12, 4)
+	# Бег 60 px/с, хвост-копия в тексте делает рестарт бесшовным; старт
+	# deferred - в _build ширин ещё нет
+	_news_lbl = news
+	_news_clip = clip
+	_start_news.call_deferred()
+
 	_desc = Label.new()
 	_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_desc.add_theme_font_override("font", BunkerUI.font_body())
@@ -131,11 +169,27 @@ func _build() -> void:
 	_desc.add_theme_color_override("font_color", BunkerUI.TEXT)
 	v.add_child(_desc)
 
+	# ==== БЕЙДЖ дневного капа осколков (D31 §2) ====
+	_cap_badge = TextureRect.new()
+	_cap_badge.custom_minimum_size = Vector2(158, 34)
+	_cap_badge.stretch_mode = TextureRect.STRETCH_SCALE
+	_cap_badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_cap_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cap_lbl = Label.new()
+	_cap_lbl.add_theme_font_override("font", BunkerUI.font_mono())
+	_cap_lbl.add_theme_font_size_override("font_size", 12)
+	_cap_lbl.add_theme_color_override("font_color", Color(0.05, 0.09, 0.11))
+	_cap_lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_cap_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_cap_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_cap_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cap_badge.add_child(_cap_lbl)
 	_time = Label.new()
 	_time.add_theme_font_override("font", BunkerUI.font_mono())
 	_time.add_theme_font_size_override("font_size", 13)
 	_time.add_theme_color_override("font_color", BunkerUI.HAZARD)
 	v.add_child(_time)
+	v.add_child(_cap_badge)
 
 	_score = Label.new()
 	_score.add_theme_font_override("font", BunkerUI.font_mono())
@@ -226,6 +280,68 @@ func _build() -> void:
 	shop_tab.pressed.connect(func(): toggle.call(shop_tab, _shop_page))
 
 
+## Текст новостей: 3 события вперёд по календарю + финал полугодия
+func _news_text() -> String:
+	var now := int(Time.get_unix_time_from_system())
+	var week := int(now / 604800.0)
+	var parts: Array[String] = []
+	var pair_now: int = week / EventsData.EVENT_LENGTH_WEEKS
+	for k in range(1, 4):
+		var key: String = EventsData.SCHEDULE[(pair_now + k) % EventsData.SCHEDULE.size()]
+		var base: String = key.trim_suffix("2")
+		if base == "finale":
+				base = "zharva"
+		var info: Dictionary = EventsData.EVENTS.get(base, {})
+		var nm: String = str(info.get("title_ru" if Loc.lang == "ru" else "title_en", base))
+		var days: int = k * EventsData.EVENT_LENGTH_WEEKS
+		parts.append(Loc.t("evt.news_soon", {"name": nm, "n": days}))
+	var fin_weeks: int = EventsData.HALF_YEAR_WEEKS - (week % EventsData.HALF_YEAR_WEEKS)
+	parts.append(Loc.t("evt.news_final", {"n": fin_weeks}))
+	return "   ·   ".join(parts)
+
+
+## Запуск бега строки (deferred: ширины готовы после layout-кадра)
+func _start_news() -> void:
+	if _news_lbl == null or _news_clip == null:
+			return
+	await get_tree().process_frame
+	var half: float = _news_lbl.size.x / 2.0
+	if half <= 10.0:
+			return
+	var dur: float = half / 60.0
+	_news_lbl.position.x = 12.0
+	_news_tween = create_tween().set_loops()
+	_news_tween.tween_property(_news_lbl, "position:x", 12.0 - half, dur) 			.from(12.0).set_trans(Tween.TRANS_LINEAR)
+	_news_tween.tween_callback(func(): _news_lbl.position.x = 12.0)
+
+
+## Бейдж капа: cyan до 60%, gold 60-99%, серый статик на капе
+func _refresh_cap_badge(es: Dictionary) -> void:
+	if _cap_badge == null:
+			return
+	var today: int = int(es.get("shards_today", 0))
+	var cap: int = EventsData.DAILY_SHARD_CAP
+	var frac: float = float(mini(today, cap)) / float(cap)
+	_cap_lbl.text = Loc.t("evt.cap_badge", {"n": mini(today, cap), "cap": cap})
+	if frac >= 1.0:
+			# Кап выбран: бейдж статичен и сер (пульс убит по спеке)
+			if _cap_tween != null and _cap_tween.is_running():
+					_cap_tween.kill()
+			_cap_tween = null
+			_cap_badge.texture = load("res://assets/ui/neon/badge_cyan.png")
+			_cap_badge.modulate = Color(0.55, 0.55, 0.55)
+			_cap_badge.scale = Vector2.ONE
+			_cap_lbl.text = Loc.t("evt.cap_done")
+			return
+	_cap_badge.modulate = Color.WHITE
+	_cap_badge.texture = load("res://assets/ui/neon/badge_gold.png") if frac >= 0.6 			else load("res://assets/ui/neon/badge_cyan.png")
+	# Пульс пока кап не выбран (один твин; перезапуск только если мёртв)
+	if _cap_tween == null or not _cap_tween.is_running():
+			_cap_tween = create_tween().set_loops()
+			_cap_tween.tween_property(_cap_badge, "scale", Vector2(1.06, 1.06), 0.9) 					.set_trans(Tween.TRANS_SINE)
+			_cap_tween.tween_property(_cap_badge, "scale", Vector2.ONE, 0.9) 					.set_trans(Tween.TRANS_SINE)
+
+
 func _refresh() -> void:
 	var lang := "ru" if Loc.lang == "ru" else "en"
 	_title.text = Loc.t("evt.banner") % str(_event["title_" + lang])
@@ -236,6 +352,7 @@ func _refresh() -> void:
 	_score.text = Loc.t("evt.score_line") % [int(es.get("score", 0)), int(es.get("best", 0))]
 	# рядом с осколками стоит виньетка-кристалл — ◆ из строки убираем
 	_shards.text = Loc.t("evt.shards_line").replace("◆ ", "") % int(es.get("shards", 0))
+	_refresh_cap_badge(es)
 	if _shards_cap:
 			var today: int = int(es.get("shards_today", 0))
 			_shards_cap.text = Loc.t("evt.shard_cap", {"n": mini(today, EventsData.DAILY_SHARD_CAP), "cap": EventsData.DAILY_SHARD_CAP})
