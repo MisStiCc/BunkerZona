@@ -4515,6 +4515,28 @@ func _make_arena_foe_row(foe: Dictionary, is_me: bool) -> Control:
 		al.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		al.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		ava.add_child(al)
+		# Аватарка соперника (пак arena_rival_avatars, 11.11): фото поверх
+		# круга; имя -> файл (спец. символы -> транслит)
+		if not is_me:
+				var nm: String = str(foe.get("name", "?")).to_lower()
+				var rmap := {"меченый": "mecheny", "стрелок": "strelok", "волк": "volk",
+						"призрак": "prizrak", "лучник": "luchnik", "клык": "klyk",
+						"дегтярёв": "degtyarev", "бармен": "barmen", "штырь": "shtyr",
+						"крот": "krot"}
+				var rp := "res://assets/ui/arena/rival_%s.png" % str(rmap.get(nm, ""))
+				if ResourceLoader.exists(rp):
+						var rava := TextureRect.new()
+						rava.texture = load(rp)
+						rava.set_anchors_preset(Control.PRESET_FULL_RECT)
+						rava.offset_left = 2
+						rava.offset_top = 2
+						rava.offset_right = -2
+						rava.offset_bottom = -2
+						rava.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+						rava.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+						rava.mouse_filter = Control.MOUSE_FILTER_IGNORE
+						ava.add_child(rava)
+						al.visible = false
 		h.add_child(ava)
 
 		# Кто

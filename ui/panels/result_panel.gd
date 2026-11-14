@@ -189,35 +189,73 @@ func show_result(result: Dictionary):
             reward_label.text += "
 " + " · ".join(lines)
 
+    # ИТОГИ С ИКОНКАМИ (пак result_line_icons, 11.11): строка = иконка+текст
+    _clear_stat_rows()
     if result.has("statistics"):
         var stats = result["statistics"]
-        stats_label.text = Loc.t("result.stalkers", {"n": int(stats.get("stalkers_killed", 0))}) + "
-"             + Loc.t("result.anomalies", {"n": int(stats.get("anomalies_created", 0))}) + "
-"             + Loc.t("result.mutants", {"n": int(stats.get("mutants_created", 0))}) + "
-"             + Loc.t("result.stolen", {"n": int(stats.get("artifacts_stolen", 0))})
+        _stat_line("res_stalkers", Loc.t("result.stalkers", {"n": int(stats.get("stalkers_killed", 0))}))
+        _stat_line("res_artifacts", Loc.t("result.anomalies", {"n": int(stats.get("anomalies_created", 0))}))
+        _stat_line("res_wins", Loc.t("result.mutants", {"n": int(stats.get("mutants_created", 0))}))
+        _stat_line("res_artifacts", Loc.t("result.stolen", {"n": int(stats.get("artifacts_stolen", 0))}))
         var kr: Dictionary = result.get("kills_by_rank", {})
         if not kr.is_empty():
-            stats_label.text += "
-" + Loc.t("result.by_rank",
-                {"n": int(kr.get("novice", 0)), "v": int(kr.get("veteran", 0)), "m": int(kr.get("master", 0))})
-    else:
-        stats_label.text = ""
-
+            _stat_line("res_stalkers", Loc.t("result.by_rank",
+                {"n": int(kr.get("novice", 0)), "v": int(kr.get("veteran", 0)), "m": int(kr.get("master", 0))}))
     if result.get("mode", "") == "survival":
-        stats_label.text += "
-" + Loc.t("result.waves", {"n": int(result.get("waves_survived", 0))})
+        _stat_line("res_waves", Loc.t("result.waves", {"n": int(result.get("waves_survived", 0))}))
         var vreason := str(result.get("victory_reason", ""))
         var atarget := int(result.get("arena_target_wave", 0))
         if success and vreason == "arena_target":
-            stats_label.text += "
-" + Loc.t("result.challenge_won", {"n": atarget})
+            _stat_line("res_wins", Loc.t("result.challenge_won", {"n": atarget}))
         elif success and vreason == "waves30":
-            stats_label.text += "
-" + Loc.t("result.legend30")
+            _stat_line("res_wins", Loc.t("result.legend30"))
         elif atarget > 0:
-            stats_label.text += "
-" + Loc.t("result.challenge_goal", {"n": atarget})
-    stats_label.visible = not stats_label.text.is_empty()
+            _stat_line("res_waves", Loc.t("result.challenge_goal", {"n": atarget}))
+    stats_label.visible = false
+    _render_stat_rows()
+
+var _stat_nodes: Array = []
+
+
+## Строка итогов с иконкой (пак result_line_icons, 11.11)
+func _stat_line(icon_key: String, text: String) -> void:
+    var p := "res://assets/ui/icons/%s.png" % icon_key
+    _stat_lines_cache.append([p, text])
+
+
+## Рендер строк в rows_box (иконка 20px + текст)
+func _render_stat_rows() -> void:
+    for n in _stat_nodes:
+        if is_instance_valid(n):
+            n.queue_free()
+    _stat_nodes.clear()
+    for item in _stat_lines_cache:
+        var h := HBoxContainer.new()
+        h.add_theme_constant_override("separation", 8)
+        var ic := TextureRect.new()
+        if ResourceLoader.exists(item[0]):
+            ic.texture = load(item[0])
+        ic.custom_minimum_size = Vector2(20, 20)
+        ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+        ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+        ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        h.add_child(ic)
+        var l := Label.new()
+        l.text = item[1]
+        l.add_theme_font_override("font", BunkerUI.font_mono())
+        l.add_theme_font_size_override("font_size", 12)
+        l.add_theme_color_override("font_color", BunkerUI.TEXT)
+        h.add_child(l)
+        _rows_box.add_child(h)
+        _stat_nodes.append(h)
+
+
+func _clear_stat_rows() -> void:
+    _stat_lines_cache.clear()
+
+
+var _stat_lines_cache: Array = []
+
 
 func _on_continue_pressed():
     close()

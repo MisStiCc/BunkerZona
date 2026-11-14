@@ -729,9 +729,21 @@ func _war_block(war: Dictionary) -> Control:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 10)
 	panel.add_child(h)
-	# Багровое знамя войны (глиф-молния)
+	# ГЕРБ ВРАГА (пак war_heraldry, 11.11): 8 гербов по хешу имени врага;
+	# фолбэк - багровое знамя
+	var enemy_name: String = str(war.get("enemy", ""))
+	var heraldry := ["war_fang", "war_raven", "war_storm", "war_legion",
+			"war_arc", "war_acid", "war_night", "war_iron"]
+	var h_file: String = str(heraldry[abs(enemy_name.hash()) % heraldry.size()])
 	var banner := TextureRect.new()
-	if ResourceLoader.exists("res://assets/ui/guild/guild_banner_crimson.png"):
+	if ResourceLoader.exists("res://assets/ui/guild/%s.png" % h_file):
+			banner.texture = load("res://assets/ui/guild/%s.png" % h_file)
+			banner.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			banner.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			banner.custom_minimum_size = Vector2(64, 64)
+			banner.tooltip_text = Loc.t("guild.war_heraldry")
+			h.add_child(banner)
+	elif ResourceLoader.exists("res://assets/ui/guild/guild_banner_crimson.png"):
 			banner.texture = load("res://assets/ui/guild/guild_banner_crimson.png")
 			banner.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			banner.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

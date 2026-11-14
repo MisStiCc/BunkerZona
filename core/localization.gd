@@ -901,6 +901,7 @@ const STRINGS := {
         "guild.war_flag": {"ru": "⚔ vs {name} · счёт {a}-{b}", "en": "⚔ vs {name} · score {a}-{b}"},
         "guild.war_flag_won": {"ru": "⚔ ПОБЕДА - держим рубеж", "en": "⚔ VICTORY - holding the line"},
         "guild.war_flag_lost": {"ru": "⚔ Война проиграна", "en": "⚔ War lost"},
+        "guild.war_heraldry": {"ru": "Герб вражеской гильдии", "en": "Enemy guild heraldry"},
         "guild.war_block_title": {"ru": "ВОЙНА НЕДЕЛИ", "en": "WAR OF THE WEEK"},
         "guild.war_score": {"ru": "счёт {a}-{b}", "en": "score {a}-{b}"},
         "guild.war_enemy_power": {"ru": "сила {n}", "en": "power {n}"},
