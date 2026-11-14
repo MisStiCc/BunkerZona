@@ -618,6 +618,27 @@ func spin_mutant_gacha(times: int) -> Array:
         var level := get_campaign_level()
         for i in range(times):
                 var roll: Dictionary = GachaData.roll_mutant_gacha(level)
+                # ==== Гарант Химеры (правило владельца 14.11): 50-я крутка ====
+                lab.chimera_pity += 1
+                if lab.chimera_pity >= GachaData.CHIMERA_PITY:
+                        var odd_guarantee: bool = lab.chimera_guarantees % 2 == 0
+                        # нечётный гарант (1-й, 3-й...) = 100% Химера; чётный =
+                        # 50% Химера / 50% другая легенда (веса пула легендарок)
+                        if odd_guarantee or randi() % 2 == 0:
+                                roll = {"type": "chimera", "rarity": "legendary", "guaranteed": true}
+                        else:
+                                var legend_pool: Array = (GachaData.MUTANT_POOL["legendary"] as Array).duplicate(true)
+                                for e in legend_pool:
+                                        if e[0] == "chimera":
+                                                legend_pool.erase(e)
+                                                break
+                                var lt: String = GachaData._pick_weighted(legend_pool)
+                                roll = {"type": lt, "rarity": "legendary", "guaranteed": true, "alt_legend": true}
+                        lab.chimera_pity = 0
+                        lab.chimera_guarantees += 1
+                elif roll["type"] == "chimera":
+                        # Химера выпала обычной круткой - счётчик до гаранта обнуляется
+                        lab.chimera_pity = 0
                 if lab.unlocked_mutants.has(roll["type"]):
                         lab.add_farm_copy(roll["type"])
                         roll["status"] = "dup"

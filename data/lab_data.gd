@@ -93,6 +93,11 @@ const DEV_ROLLS: int = 1000000
 # обнулить (0 = честный старт).
 @export var gacha_rolls_mutants: int = DEV_ROLLS
 @export var gacha_rolls_artifacts: int = 0
+## Гарант Химеры (правило владельца 14.11): 50-я крутка без Химеры =
+## гарант. Нечётный гарант = 100% Химера, чётный = 50% Химера / 50%
+## другая легенда. Любое выпадение Химеры обнуляет счётчик круток.
+@export var chimera_pity: int = 0
+@export var chimera_guarantees: int = 0
 # Супер-гача: прогресс бонуса обычных круток и доступные супер-крутки
 # (каждые GachaData.SUPER_PITY обычных призывов = +1 супер-крутка).
 @export var super_pull_progress: int = 0

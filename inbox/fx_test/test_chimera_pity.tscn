@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://chimera_pity_t1"]
+
+[ext_resource type="Script" path="res://inbox/fx_test/test_chimera_pity.gd" id="1"]
+
+[node name="ChimeraPityTest" type="Node"]
+script = ExtResource("1")

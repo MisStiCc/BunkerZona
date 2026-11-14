@@ -723,7 +723,7 @@ func _refresh_header() -> void:
         var unlocked := 0
         if lab:
                 unlocked = lab.unlocked_mutants.size() + lab.won_artifacts.size()
-        var jack_line := "джекпот: Химера · гарантия на 50-м уровне · хранилище %d/%d · дубликаты идут в копии и звёзды" % [unlocked, GachaData.total_collection_size()]
+        var jack_line := "джекпот: Химера · гарант на 50-й крутке (нечётный 100%, чётный 50%) · хранилище %d/%d · дубликаты идут в копии и звёзды" % [unlocked, GachaData.total_collection_size()]
         if _arm == "artifacts":
                 jack_line = "артефактный рукав · бонусы энергии и биомассы · хранилище %d/28" % unlocked
         if _arm == "super":
@@ -762,11 +762,14 @@ func _refresh_bottom() -> void:
         if _arm == "super":
                 _tries_label.text = "Супер-крутки: %d · бонус обычных: %d/%d · ВЫБОР приза: %d/%d" % [rolls, prog, GachaData.SUPER_PITY, int(lab.super_choice_progress) if lab else 0, GachaData.SUPER_CHOICE_PITY]
         elif _arm == "mutants":
-                var to_guarantee: int = maxi(GachaData.CHIMERA_GUARANTEE_LEVEL - _level(), 0)
-                if to_guarantee > 0:
-                        _tries_label.text = "Попытки: %s · до гаранта Химеры ещё %d ур." % [_rolls_text(rolls), to_guarantee]
-                else:
-                        _tries_label.text = "Попытки: %s · гарант Химеры АКТИВЕН" % _rolls_text(rolls)
+                # Гарант Химеры по КРУТКАМ (правило владельца 14.11)
+                var pity: int = int(lab.chimera_pity) if lab else 0
+                var gn: int = int(lab.chimera_guarantees) if lab else 0
+                var left: int = maxi(GachaData.CHIMERA_PITY - pity, 0)
+                var next_odd: bool = gn % 2 == 0
+                var kind_txt: String = "100% Химера" if next_odd else "50% Химера / 50% легенда"
+                _tries_label.text = "Попытки: %s · до гаранта: %d/%d кру. · гарант №%d: %s" % [
+                        _rolls_text(rolls), pity, GachaData.CHIMERA_PITY, gn + 1, kind_txt]
         else:
                 _tries_label.text = "Попытки: %s · артефакты дают энергию и биомассу" % _rolls_text(rolls)
 
