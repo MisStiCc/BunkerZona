@@ -11,6 +11,17 @@ const SHOTS := [
 
 func _ready() -> void:
 	await get_tree().create_timer(1.2).timeout
+	DirAccess.make_dir_recursive_absolute("C:/tmp/panels")
+	# АКТ 0: экраны вне лабы (отдельные сцены, инстансятся напрямую)
+	for pair in [["scene_menu", "res://scenes/ui/main_menu.tscn"],
+			["scene_profile", "res://scenes/ui/profile.tscn"],
+			["scene_gacha", "res://scenes/ui/gacha.tscn"]]:
+		var sc: Node = load(pair[1]).instantiate()
+		add_child(sc)
+		await get_tree().create_timer(0.6).timeout
+		await _shot(pair[0])
+		sc.queue_free()
+		await get_tree().create_timer(0.2).timeout
 	var gm = get_tree().get_first_node_in_group("game_manager")
 	gm.current_save_data = load("res://data/save_data.gd").new()
 	gm.save_locked = true
