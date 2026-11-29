@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://vlsfbskvprtj"
-path="res://.godot/imported/war_night.png-1d0672e35eb308d47fd3773e390e5c16.ctex"
+path="res://.godot/imported/war_night.png-928b2fb8396ea0b3efe70c098b6944eb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/war_heraldry/war_night.png"
-dest_files=["res://.godot/imported/war_night.png-1d0672e35eb308d47fd3773e390e5c16.ctex"]
+source_file="res://inbox/_done/war_heraldry/war_night.png"
+dest_files=["res://.godot/imported/war_night.png-928b2fb8396ea0b3efe70c098b6944eb.ctex"]
 
 [params]
 

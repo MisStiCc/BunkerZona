@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c84e5ns6wt2iw"
-path="res://.godot/imported/war_legion.png-7381e9d25c34052b46a994ed83b21097.ctex"
+path="res://.godot/imported/war_legion.png-63b1f1df3aaf0fce0985bfc7bfd51d39.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/war_heraldry/war_legion.png"
-dest_files=["res://.godot/imported/war_legion.png-7381e9d25c34052b46a994ed83b21097.ctex"]
+source_file="res://inbox/_done/war_heraldry/war_legion.png"
+dest_files=["res://.godot/imported/war_legion.png-63b1f1df3aaf0fce0985bfc7bfd51d39.ctex"]
 
 [params]
 

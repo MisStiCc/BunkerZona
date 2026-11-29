@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bmlhl5gqsj2uf"
-path="res://.godot/imported/res_stalkers.png-6f5aaf073919b5b9c45071adab6eb5b6.ctex"
+path="res://.godot/imported/res_stalkers.png-40d95ca9bf3da50b2865d7b8f49f2ac4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/result_line_icons/res_stalkers.png"
-dest_files=["res://.godot/imported/res_stalkers.png-6f5aaf073919b5b9c45071adab6eb5b6.ctex"]
+source_file="res://inbox/_done/result_line_icons/res_stalkers.png"
+dest_files=["res://.godot/imported/res_stalkers.png-40d95ca9bf3da50b2865d7b8f49f2ac4.ctex"]
 
 [params]
 

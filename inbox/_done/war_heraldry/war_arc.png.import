@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cf668lfp7b7eh"
-path="res://.godot/imported/war_arc.png-5e1540736afbb49560dff81318ddb1d3.ctex"
+path="res://.godot/imported/war_arc.png-cac60f5c98d4d81bb0313746370fcc93.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/war_heraldry/war_arc.png"
-dest_files=["res://.godot/imported/war_arc.png-5e1540736afbb49560dff81318ddb1d3.ctex"]
+source_file="res://inbox/_done/war_heraldry/war_arc.png"
+dest_files=["res://.godot/imported/war_arc.png-cac60f5c98d4d81bb0313746370fcc93.ctex"]
 
 [params]
 

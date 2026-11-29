@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c1ffdb3ssk4me"
-path="res://.godot/imported/rival_barmen.png-1a05f0349283404afcde9ae63c1d21f8.ctex"
+path="res://.godot/imported/rival_barmen.png-15e14d7eaa9afc00222910b76feca919.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/arena_rival_avatars/rival_barmen.png"
-dest_files=["res://.godot/imported/rival_barmen.png-1a05f0349283404afcde9ae63c1d21f8.ctex"]
+source_file="res://inbox/_done/arena_rival_avatars/rival_barmen.png"
+dest_files=["res://.godot/imported/rival_barmen.png-15e14d7eaa9afc00222910b76feca919.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://f34awwott3lr"
-path="res://.godot/imported/rival_prizrak.png-59abe4a4954dd6204d541c1cba983467.ctex"
+path="res://.godot/imported/rival_prizrak.png-0743df9f1dc2d9d2efa7d322f3570a5a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/arena_rival_avatars/rival_prizrak.png"
-dest_files=["res://.godot/imported/rival_prizrak.png-59abe4a4954dd6204d541c1cba983467.ctex"]
+source_file="res://inbox/_done/arena_rival_avatars/rival_prizrak.png"
+dest_files=["res://.godot/imported/rival_prizrak.png-0743df9f1dc2d9d2efa7d322f3570a5a.ctex"]
 
 [params]
 

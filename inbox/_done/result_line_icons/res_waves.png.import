@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d1dciv5u5rnm5"
-path="res://.godot/imported/res_waves.png-aba7ef1e75732d46199f0f87b70cff8f.ctex"
+path="res://.godot/imported/res_waves.png-1d7d9cdb31c96845e6e1c87cf36084cf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/result_line_icons/res_waves.png"
-dest_files=["res://.godot/imported/res_waves.png-aba7ef1e75732d46199f0f87b70cff8f.ctex"]
+source_file="res://inbox/_done/result_line_icons/res_waves.png"
+dest_files=["res://.godot/imported/res_waves.png-1d7d9cdb31c96845e6e1c87cf36084cf.ctex"]
 
 [params]
 

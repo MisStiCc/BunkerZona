@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://chlc24o40ioma"
-path="res://.godot/imported/rival_degtyarev.png-a6ea5d70b804c8f74694c77d0650c0be.ctex"
+path="res://.godot/imported/rival_degtyarev.png-23a2605afbec72d3387a3bbb83a80532.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/arena_rival_avatars/rival_degtyarev.png"
-dest_files=["res://.godot/imported/rival_degtyarev.png-a6ea5d70b804c8f74694c77d0650c0be.ctex"]
+source_file="res://inbox/_done/arena_rival_avatars/rival_degtyarev.png"
+dest_files=["res://.godot/imported/rival_degtyarev.png-23a2605afbec72d3387a3bbb83a80532.ctex"]
 
 [params]
 

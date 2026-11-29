@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cjjh4d073v2vg"
-path="res://.godot/imported/rival_luchnik.png-1cd0b97c8fe3f8fa4abe70f9bd0e7160.ctex"
+path="res://.godot/imported/rival_luchnik.png-35dd15c384ebf9f8b8f4ff80548d4eca.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://inbox/arena_rival_avatars/rival_luchnik.png"
-dest_files=["res://.godot/imported/rival_luchnik.png-1cd0b97c8fe3f8fa4abe70f9bd0e7160.ctex"]
+source_file="res://inbox/_done/arena_rival_avatars/rival_luchnik.png"
+dest_files=["res://.godot/imported/rival_luchnik.png-35dd15c384ebf9f8b8f4ff80548d4eca.ctex"]
 
 [params]
 
