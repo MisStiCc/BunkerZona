@@ -15,3 +15,11 @@ keystore/
 *.keystore.asc
 models/bloodsucker.zip
 .zcode/
+inbox/hunt_bosses_v2/models_raw/
+inbox/hunt_bosses_v2/models_anim/
+inbox/hunt_bosses_v2/models/
+inbox/hunt_bosses_v2/models_raw/
+inbox/hunt_bosses_v2/preview_raw/
+inbox/hunt_bosses_v2/__pycache__/
+new/
+__pycache__/
